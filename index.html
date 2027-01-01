@@ -9,7 +9,7 @@ header .wrap{gap:2%}nav{gap:12px}nav button{white-space:nowrap}.tools,.scale{dis
 @media(max-width:840px){header .wrap{flex-wrap:wrap;height:auto;padding-top:9px}nav{order:3;overflow:auto;width:100%;height:46px;justify-content:space-between}nav button{font-size:12px;padding:0 5px}.akpis{padding:0 10px 12px;gap:6px}.akpis article{padding:10px}.tools button{font-size:12px;padding:7px}.tools{gap:2px}#heat td:first-child button{white-space:normal;max-width:125px}#insights .row{min-width:0}#insights select{max-width:75vw}.profit{padding:14px}.netplot{min-width:640px}#insights section:has(.netplot){overflow:auto}}
 #heat td:nth-child(3){padding:0 10px;text-align:left}#heat td:nth-child(3) small{display:block}#heat th:nth-child(4){background:#dfeefc}#heat td:nth-child(4) button{font-weight:800}#insights .row{min-width:0}#insights button:focus-visible{outline:2px solid #1372c8}
 
-.metricSwitch{display:inline-flex;gap:3px;background:#ebf0f5;border-radius:9px;padding:3px}.metricSwitch button{font-size:13px;color:#58697e;background:transparent;border:0}.metricSwitch button.chosen{color:white;background:#11776f}.loadbox{display:grid;grid-template-columns:minmax(270px,1fr) 2fr;gap:4%;align-items:center;padding:20px 24px;background:#f4f9fa;border:1px solid #dce8ec;border-radius:12px;margin:0 20px 10px}.bigload{font:bold 40px/1.3 Arial;color:#163856;letter-spacing:-1px}.loadtrack{height:11px;border-radius:6px;background:#dae4ea;position:relative;margin:15px 0 5px}.loadtrack:after{content:'';position:absolute;left:66.666%;top:-4px;height:19px;border-left:2px solid #1d344b}.loadtrack i{height:100%;display:block;border-radius:6px}.ticks{display:flex;justify-content:space-between;position:relative;font-size:11px;color:#51637b}.ticks b{position:absolute;left:66.666%;transform:translateX(-50%)}.loadform{margin:12px 0;gap:6px}.loadform label{font-size:12px;max-width:100%}.loadform input{border:none;width:89px;font-size:15px;font-weight:700;text-align:right;padding:9px 4px}.loadform button{font-size:13px}.modelnote{padding:6px 22px 16px}.modelnote summary{cursor:pointer;color:#08786f;font-weight:600}.modelnote p{max-width:950px;line-height:1.8}.loadbox p{color:#50637a}#mapkey .scale{margin:0;padding:0}
+.metricSwitch{display:inline-flex;gap:3px;background:#ebf0f5;border-radius:9px;padding:3px}.metricSwitch button{font-size:13px;color:#58697e;background:transparent;border:0}.metricSwitch button.chosen{color:white;background:#11776f}.loadbox{display:grid;grid-template-columns:minmax(270px,1fr) 2fr;gap:4%;align-items:center;padding:20px 24px;background:#f4f9fa;border:1px solid #dce8ec;border-radius:12px;margin:0 20px 10px}.bigload{font:bold 40px/1.3 Arial;color:#163856;letter-spacing:-1px}.loadtrack{height:11px;border-radius:6px;background:#dae4ea;position:relative;margin:15px 0 5px}.loadtrack:after{content:'';position:absolute;left:33.333%;top:-4px;height:19px;border-left:2px solid #1d344b}.loadtrack i{height:100%;display:block;border-radius:6px}.ticks{display:flex;justify-content:space-between;position:relative;font-size:11px;color:#51637b}.ticks b{position:absolute;left:33.333%;transform:translateX(-50%)}.loadform{margin:12px 0;gap:6px}.loadform label{font-size:12px;max-width:100%}.loadform input{border:none;width:89px;font-size:15px;font-weight:700;text-align:right;padding:9px 4px}.loadform button{font-size:13px}.modelnote{padding:6px 22px 16px}.modelnote summary{cursor:pointer;color:#08786f;font-weight:600}.modelnote p{max-width:950px;line-height:1.8}.loadbox p{color:#50637a}#mapkey .scale{margin:0;padding:0}.loadfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.loadfacts div{background:#fff;border:1px solid #dfe8ee;border-radius:9px;padding:9px 12px}.loadfacts small{display:block;font-size:12px}.loadfacts b{font-size:17px}.loadbox .relief{margin-top:12px;padding:10px 13px;border-radius:9px;background:#e7f5f1;color:#1d5b50;line-height:1.65}.loadbox .relief.warn{background:#fff3e3;color:#7a4310}.profilebox{padding:10px 22px}.profile{margin-top:8px}.watchgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 20px 20px}.watchgrid button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;text-align:left;padding:13px 14px;border-radius:11px}.watchgrid span,.watchgrid small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.watchgrid b{font-size:18px}.watchgrid small{grid-column:1/-1;font-weight:400}.watchgrid i{grid-column:1/-1;height:6px;border-radius:4px;background:#e8edf3;overflow:hidden}.watchgrid em{display:block;height:100%}#watch{margin-bottom:18px}@media(max-width:1100px){.watchgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.watchgrid{grid-template-columns:1fr;padding:0 12px 14px}.loadfacts{grid-template-columns:repeat(2,minmax(0,1fr))}.profilebox{padding:10px 12px;overflow:auto}.profile{min-width:560px}}
 @media(max-width:920px){.loadbox{grid-template-columns:1fr;gap:20px;padding:16px;margin:0 10px 8px}.bigload{font-size:34px}}
 
 .metricSwitch{flex-wrap:wrap} .board .tag{display:inline-block;margin-top:10px}
@@ -44,7 +44,7 @@ function stats(){
 const route=()=>'<button class="route" onclick="choose()">'+esc(g.n)+'</button>'
 function modal(html){$('#modal').innerHTML=html;if(!$('dialog').open)$('dialog').showModal()}
 $('#close').onclick=()=>$('dialog').close()
-$('#info').onclick=()=>modal('<h2>데이터 정보</h2><br>Asia Railroad Network · 회계 최근일 '+iso(latest)+'<p>게임에서 내보낸 철도망, 시간표, 회계 자료를 사용합니다. 실시간 연동은 지원하지 않습니다.</p><br><b>'+fmt(ids.length)+'개 여객역 · '+fmt(T.length)+'편성 · '+G.length+'개 계통</b><p>단일 정차 지점은 계통 목록에서 제외하고, 같은 이름의 상·하행과 내·외선을 묶었습니다. 운행 다이어는 배정된 편성의 주간 계획을 UTC+9로 환산합니다. 방향은 표시된 역 순서 기준입니다. 회차 지점에서 운행을 분리하며 순환선의 끝과 시작을 잇는 구간은 생략합니다.</p><br><b>회계 집계 기준</b><p>'+iso(days[0])+'부터 보존한 일별 기록입니다. 가장 최근 날짜는 부분 집계로 취급합니다. 과거 날짜의 다이어도 최신 시간표의 해당 요일을 표시합니다. 승차 인원은 환승을 포함하고, 출발 횟수는 각 역의 출발을 합산합니다. 순현금흐름은 게임의 cash_total로, 회사 전체에는 건설비와 차량 구입비도 반영됩니다. 추세는 선택일까지의 일별 수치입니다.</p>')
+$('#info').onclick=()=>modal('<h2>데이터 정보</h2><br>Asia Railroad Network · 회계 최근일 '+iso(latest)+'<p>게임에서 내보낸 철도망, 시간표, 회계 자료를 사용합니다. 실시간 연동은 지원하지 않습니다.</p><br><b>'+fmt(ids.length)+'개 여객역 · '+fmt(T.length)+'편성 · '+G.length+'개 계통</b><p>단일 정차 지점은 계통 목록에서 제외하고, 같은 이름의 상·하행과 내·외선을 묶었습니다. 운행 다이어는 배정된 편성의 주간 계획을 UTC+9로 환산합니다. 방향은 표시된 역 순서 기준입니다. 회차 지점에서 운행을 분리하며 순환선의 끝과 시작을 잇는 구간은 생략합니다.</p><br><b>회계 집계 기준</b><p>'+iso(days[0])+'부터 보존한 일별 기록입니다. 가장 최근 날짜는 부분 집계로 취급합니다. 과거 날짜의 다이어도 최신 시간표의 해당 요일을 표시합니다. 승차 인원은 환승을 포함하고, 출발 횟수는 각 역의 출발을 합산합니다. 순현금흐름은 게임의 cash_total로, 회사 전체에는 건설비와 차량 구입비도 반영됩니다. 추세는 선택일까지의 일별 수치입니다. 게임 회계는 UTC 날짜로 집계되어 한국 시각 오전 9시에 날짜가 바뀝니다.</p>')
 function choose(){
  modal('<h2>운행계통 선택</h2><input id="query" placeholder="노선명 또는 역 검색"><div id="choices"></div>')
  let q=$('#query');q.oninput=()=>$('#choices').innerHTML=G.map((x,i)=>match(x,q.value)?'<button onclick="pick('+i+')">'+esc(x.n)+'<p>'+ends(x)+(x.r.length?'':' · 시간표 없음')+'</p></button>':'').join('')||'검색 결과가 없습니다.';q.oninput();q.focus()
@@ -54,15 +54,16 @@ function pick(i){$('dialog').close();g=G[i];filter=-1;selected=null;if(page>=3||
 function render(){clearMap();hide();
  $('nav').innerHTML=names.map((n,i)=>'<button class="'+(i==page?'active':'')+'" onclick="page='+i+';wide=false;render()">'+icon(i)+n+'</button>').join('')
  $('h1').textContent=names[page]
- $('#subtitle').textContent=['전체 네트워크의 일별 실적과 열차 운행 계획','색상선은 역 간 연결도입니다. 실제 선로 버튼으로 게임 선형을 확인하세요.','주간 운행 계획 · 역별 도착 및 출발 시각','계통별 일일 실적 · 순현금흐름 기준','노선별 만차 기록과 역별 수요, 배차 및 경영 실적을 비교합니다.'][page]
+ $('#subtitle').textContent=['전체 네트워크의 일별 실적과 열차 운행 계획 · 회계 집계일은 한국 시각 09시 기준','색상선은 역 간 연결도입니다. 실제 선로 버튼으로 게임 선형을 확인하세요.','주간 운행 계획 · 역별 도착 및 출발 시각','계통별 일일 실적 · 집계일은 한국 시각 09시부터 다음 날 09시까지','노선별 만차 기록과 역별 수요, 배차 및 경영 실적을 비교합니다.'][page]
  $('#date').innerHTML=icon(4)+'<select aria-label="집계일" onchange="day=+this.value;selected=null;render()">'+days.map(d=>'<option value="'+d+'" '+(d==day?'selected':'')+'>'+iso(d).replaceAll('-','. ')+' ('+'월화수목금토일'[dow(d)]+')'+(d==latest?' · 일부':'')+'</option>').join('')+'</select>'
  stats();$('#stats').style.display=page==0||page==3?'grid':'none'
  $('#date').style.display=page===4&&panelIndex>=4?'none':'flex'
  if(page===4)return analysisView()
  if(page==1)return mapView()
  if(page==3)return accounts()
- $('#body').innerHTML='<div class="grid '+(wide?'wide':'')+'"><section><div class="bar"><div class="row"><h2>운행 다이어</h2>　'+route()+'</div><div class="legend" id="legend"></div></div><div class="controls"><div class="row"><button aria-label="이전 시간대" onclick="move(-1)">‹</button><select id="time" aria-label="시작 시각" onchange="start=+this.value;draw()"></select><b id="to"></b><button aria-label="다음 시간대" onclick="move(1)">›</button></div><div class="row"><select aria-label="표시 범위" onchange="span=+this.value;start=Math.min(start,1440-span);draw()">'+[30,60,120,240,720,1440].map(v=>'<option value="'+v+'" '+(span==v?'selected':'')+'>'+(v<60?'30분':v/60+'시간')+'</option>').join('')+'</select><button aria-label="다이어 확대 또는 복원" onclick="wide=!wide;render()">'+icon(9)+(wide?'복원':'확대')+'</button></div></div><div id="chart"></div><div class="hint" id="hint"></div></section><section><div class="bar"><h2>열차 상세</h2><span class="tag" id="dir"></span></div><div class="detail"></div></section></div><section id="summary"></section>'
+ $('#body').innerHTML='<div class="grid '+(wide?'wide':'')+'"><section><div class="bar"><div class="row"><h2>운행 다이어</h2>　'+route()+'</div><div class="legend" id="legend"></div></div><div class="controls"><div class="row"><button aria-label="이전 시간대" onclick="move(-1)">‹</button><select id="time" aria-label="시작 시각" onchange="start=+this.value;draw()"></select><b id="to"></b><button aria-label="다음 시간대" onclick="move(1)">›</button></div><div class="row"><select aria-label="표시 범위" onchange="span=+this.value;start=Math.min(start,1440-span);draw()">'+[30,60,120,240,720,1440].map(v=>'<option value="'+v+'" '+(span==v?'selected':'')+'>'+(v<60?'30분':v/60+'시간')+'</option>').join('')+'</select><button aria-label="다이어 확대 또는 복원" onclick="wide=!wide;render()">'+icon(9)+(wide?'복원':'확대')+'</button></div></div><div id="chart"></div><div class="hint" id="hint"></div></section><section><div class="bar"><h2>열차 상세</h2><span class="tag" id="dir"></span></div><div class="detail"></div></section></div>'+(page===0?'<section id="watch"><p class="empty">혼잡도를 계산하고 있습니다.</p></section>':'')+'<section id="summary"></section>'
  draw();summary()
+ if(page===0)setTimeout(()=>{if(page===0&&$('#watch'))watchList()},30)
 }
 function move(k){start=Math.min(1440-span,Math.max(0,start+k*span));draw()}
 function runs(source=g){let gLine=source;
@@ -196,11 +197,11 @@ function mapView(){
  const mapColor=i=>heatMap?(rateFor(G[i],day)==null?'#a1aab8':heatColor(rateFor(G[i],day))):pal[i%8]
  $('#mapheat').textContent=heatMap?'노선 색상':'혼잡도'
  $('#mapheat').onclick=()=>{heatMap=!heatMap;render()}
- if(heatMap)$('#mapkey').innerHTML='<div class="bar">'+metricToggle()+heatLegend()+'</div><div class="hint">'+(useWait?'정차역 전체 승차와 장기 대기 인원 기준이며 환승역에는 다른 노선도 포함됩니다. ':useEstimate?'노선별 가정에 따른 추정치입니다. 노선 현황에서 정원과 평균 승차 구간을 조정할 수 있습니다. ':'')+'회색은 출발 기록이 없는 계통입니다.</div>'
+ if(heatMap)$('#mapkey').innerHTML='<div class="bar">'+metricToggle()+heatLegend()+'</div><div class="hint">'+(useWait?'정차역 전체 승차와 장기 대기 인원 기준이며 환승역에는 다른 노선도 포함됩니다. ':useEstimate?'구간마다 혼잡 시간대의 추정 혼잡도를 색으로 나타냅니다. 구간을 누르면 노선이 강조됩니다. ':'')+'회색은 출발 기록이 없는 계통입니다.</div>'
  const pos=i=>[(S[i][1]-125.2)*60,(38.9-S[i][2])*74],xy=i=>pos(i).map((n,k)=>n*z+(k?v:u)),major=i=>['서울','대전','동대구','부산','광주송정','전주','강릉','목포','하카타','나가사키','카고시마츄오','히로시마','오카야마','신오사카','나고야','도쿄','교토','가나자와','아타미','타카오카'].includes(S[i][0])
  function paint(){
  let seen=[]
- svg.innerHTML=G.map((x,i)=>'<polyline fill="none" stroke="'+mapColor(i)+'" stroke-width="'+(idx===i?5:2.6)+'" opacity="'+(idx<0||idx===i?.9:.13)+'" data-i="'+i+'" points="'+x.s.map(a=>xy(a).join(',')).join(' ')+'"/>').join('')+S.map(([n],i)=>{
+ svg.innerHTML=(heatMap&&useEstimate?G.map((x,i)=>(demand(x,day).seg||[]).map(e=>'<polyline fill="none" stroke="'+demandColor(e.peak)+'" stroke-width="'+(idx===i?5:2.6)+'" opacity="'+(idx<0||idx===i?.9:.13)+'" data-i="'+i+'" points="'+xy(e.i).join()+' '+xy(e.j).join()+'"><title>'+esc(x.n)+' · '+segName(e)+' '+pct(e.peak)+'</title></polyline>').join('')).join(''):'')+G.map((x,i)=>heatMap&&useEstimate?'':'<polyline fill="none" stroke="'+mapColor(i)+'" stroke-width="'+(idx===i?5:2.6)+'" opacity="'+(idx<0||idx===i?.9:.13)+'" data-i="'+i+'" points="'+x.s.map(a=>xy(a).join(',')).join(' ')+'"/>').join('')+S.map(([n],i)=>{
  if(!passenger(i)&&!signal(i))return ''
  let [x,y]=xy(i);if(x<0||y<0||x>950||y>570)return ''
  let label=(z>5||major(i)||G[idx]?.s.includes(i))&&!seen.some(([a,b])=>Math.abs(x-a)<69&&Math.abs(y-b)<20)
@@ -243,7 +244,7 @@ function mapView(){
  if(!root.isConnected)return
  try{
  const feature=(type,coordinates,properties)=>({type:'Feature',geometry:{type,coordinates},properties}),source=(id,features)=>M.addSource(id,{type:'geojson',data:{type:'FeatureCollection',features}})
- source('lines',G.map((x,i)=>feature('LineString',x.s.map(loc),{id:i,color:mapColor(i),name:x.n+(heatMap?' · '+rateTitle()+' '+rateLabel(x,day):'')})).filter(f=>f.geometry.coordinates.length>1))
+ source('lines',heatMap&&useEstimate?G.flatMap((x,i)=>(demand(x,day).seg||[]).slice().sort((a,b)=>a.peak-b.peak).map(e=>feature('LineString',[loc(e.i),loc(e.j)],{id:i,color:demandColor(e.peak),name:x.n+' · '+S[e.i][0]+' ↔ '+S[e.j][0]+' '+pct(e.peak)}))):G.map((x,i)=>feature('LineString',x.s.map(loc),{id:i,color:mapColor(i),name:x.n+(heatMap?' · '+rateTitle()+' '+rateLabel(x,day):'')})).filter(f=>f.geometry.coordinates.length>1))
  source('stops',S.flatMap(([name],i)=>passenger(i)||signal(i)?[feature('Point',loc(i),{id:i,name,signal:signal(i),rank:major(i)?0:linked(i).length>1?1:2})]:[]))
  source('tracks',[feature('MultiLineString',tracks,{})])
  M.addLayer({id:'rails',type:'line',source:'tracks',layout:{visibility:'none'},paint:{'line-color':'#1a508e','line-width':['interpolate',['linear'],['zoom'],5,1,15,2.6]}})
@@ -324,88 +325,197 @@ function waitPanel(){
  return sec('정차역 장기 대기·환불','<button onclick="rankLine=G.indexOf(g);rankKey=5;panelIndex=1;analysisView()">역별 순위</button>',content+tab(['역명','승차','장기 대기','장기 대기 비율','전체 환불','만차 출발률'],list.map(x=>'<tr onclick="station('+x.i+')"><td>'+esc(S[x.i][0])+(linked(x.i).length>1?' <small>혼합</small>':'')+'</td><td>'+fmt(x.boarded)+'</td><td>'+fmt(x.long)+'</td><td><b class="rate" style="border-color:'+colRate(x.value)+'">'+percent(x.value)+'</b></td><td>'+fmt(x.refund)+'</td><td>'+percent(fullRate(stationData[day][x.i]))+'</td></tr>').join('')),'장기 대기 비율 = 장기 대기 인원 ÷ (승차 인원 + 장기 대기 인원). 전체 환불과 중복 합산하지 않습니다. 혼합 역에는 타 계통 실적이 포함되므로 노선 간 합산할 수 없습니다. 배차 간격과 환승 등에도 영향을 받습니다.')
 }
 
-const configKey='arn-capacity-v1:'+location.pathname
+// 혼잡도 모형: 승하차 기록으로 구간별 재차 인원을 복원하고, 만차 출발률로 편성의 유효 정원을 역산한다.
+const CROWD={sigma:.85,decay:10,peakZ:1.2816}
+function crowdModel(G,T,days,stations,isStop){
+ const {sigma,decay,peakZ}=CROWD
+ const erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x<0?-y:y},Phi=x=>.5*(1+erf(x/Math.SQRT2))
+ // 수요/정원 ~ 로그정규. 정원에서 잘린 평균 재차율 r → 만차 확률, 로그 중앙값
+ const grid=[];for(let m=-9;m<6;m+=.02)grid.push([Math.exp(m+sigma*sigma/2)*Phi(-m/sigma-sigma)+Phi(m/sigma),Phi(m/sigma),m])
+ const look=(r,k,by=0)=>{let a=0,b=grid.length-1;if(r<=grid[0][by])return grid[0][k];if(r>=grid[b][by])return grid[b][k];while(b-a>1){const c=(a+b)>>1;if(grid[c][by]<r)a=c;else b=c}const t=(r-grid[a][by])/(grid[b][by]-grid[a][by]||1);return grid[a][k]+t*(grid[b][k]-grid[a][k])}
+ const fullOf=r=>look(r,1),peakAt=m=>100*Math.exp(m+peakZ*sigma)
+ const base=days.slice(0,-1).slice(-7),use=base.length?base:days,zero=()=>Array(17).fill(0)
+ const avgS={};for(const d of use)for(const [i,v] of Object.entries(stations[d]||{})){const a=avgS[i]??=zero();v.forEach((x,k)=>a[k]+=x/use.length)}
+ const info=[]
+ for(const g of G){
+  const a=zero();let n=0;for(const d of use)if(g.a[d]?.[3]>0){g.a[d].forEach((x,k)=>a[k]+=x);n++}
+  if(!n||!g.r.length)continue
+  a.forEach((x,k)=>a[k]=x/n)
+  const seqs=new Map(),fleet=new Map()
+  for(const [,id,p] of g.r){
+   const q=g.p[p].map(x=>x[0]).filter(isStop);if(q.length<2)continue
+   const key=q.join();let e=seqs.get(key);if(!e)seqs.set(key,e={q,n:0});e.n++
+   const c=T[id][0]+'|'+(T[id][2]??'');fleet.set(c,(fleet.get(c)||0)+1)
+  }
+  const P=[...seqs.values()];if(!P.length)continue
+  const dep=new Map();for(const e of P)for(const i of e.q.slice(0,-1))dep.set(i,(dep.get(i)||0)+e.n)
+  info.push({g,P,a,dep,plan:[...dep.values()].reduce((s,v)=>s+v,0),st:[...new Set(P.flatMap(e=>e.q))],ring:g.codes.some(c=>/내선순환|외선순환/.test(c)),cls:[...fleet].sort((x,y)=>y[1]-x[1])[0][0]})
+ }
+ const serves={};for(const x of info)for(const i of x.st)serves[i]=(serves[i]||0)+1
+ // 1) 환승역의 승하차를 노선별로 배분: 역 합계와 노선 합계를 함께 만족시키는 반복 비례 배분
+ function split(ofStation,ofLine){
+  const m=info.map(x=>new Map(x.st.map(i=>[i,(x.dep.get(i)||1e-3)*ofLine(x.a)/x.a[3]])))
+  for(let it=0;it<20;it++){
+   const t={};for(const q of m)q.forEach((v,i)=>t[i]=(t[i]||0)+v)
+   m.forEach((q,l)=>{let s=0;q.forEach((v,i)=>{v*=t[i]>0&&avgS[i]?ofStation(avgS[i])/t[i]:0;q.set(i,v);s+=v});if(s)q.forEach((v,i)=>q.set(i,v*ofLine(info[l].a)/s))})
+  }
+  return m
+ }
+ const on=split(a=>a[0],a=>a[0]),off=split(a=>a[11]+a[12],a=>a[0]),filled=split(a=>a[8],a=>a[8]),left=split(a=>a[3],a=>a[3])
+ // 2) 노선별 승차역→하차역 표를 만들고 구간 재차 인원을 구한다
+ info.forEach((x,l)=>{
+  const pairs=[],at=new Map(x.st.map((i,k)=>[i,k])),N=x.st.length
+  x.P.forEach((e,p)=>{
+   const q=e.q.map(i=>at.get(i)),n=q.length
+   for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    if(q[i]===q[j])continue
+    let k=j-i;if(k<0){if(!x.ring||n<N)continue;k+=n-1;if(k<=0)continue}
+    if(x.ring&&k>n/2)continue
+    pairs.push([p,i,j,e.n*Math.exp(-k/decay),q[i],q[j],k])
+   }
+  })
+  const u=Array(N).fill(1),v=Array(N).fill(1),b=x.st.map(i=>on[l].get(i)),a=x.st.map(i=>off[l].get(i))
+  for(let it=0;it<12;it++){
+   const r=Array(N).fill(0);for(const t of pairs)r[t[4]]+=t[3]*v[t[5]];for(let i=0;i<N;i++)u[i]=r[i]>0?b[i]/r[i]:0
+   const c=Array(N).fill(0);for(const t of pairs)c[t[5]]+=t[3]*u[t[4]];for(let i=0;i<N;i++)v[i]=c[i]>0?Math.min(1e6,a[i]/c[i]):0
+   const mx=Math.max(...v)||1;for(let i=0;i<N;i++)v[i]/=mx
+  }
+  let total=0;for(const t of pairs)total+=t[3]*u[t[4]]*v[t[5]]
+  const even=!(total>0);if(even){total=0;for(const t of pairs)total+=t[3]}
+  const load=x.P.map(e=>new Float64Array(e.q.length));let legs=0
+  for(const [p,i,j,w,s,e,k] of pairs){
+   const t=(even?w:w*u[s]*v[e])/total*x.a[0],L=load[p],n=L.length;legs+=t*k
+   if(j>i)for(let m=i;m<j;m++)L[m]+=t;else{for(let m=i;m<n-1;m++)L[m]+=t;for(let m=0;m<j;m++)L[m]+=t}
+  }
+  x.legs=legs/x.a[0]
+  const seg=new Map(),trips=x.a[3]/x.plan
+  x.P.forEach((e,p)=>{for(let m=0;m<e.q.length-1;m++){const i=e.q[m],j=e.q[m+1],key=i<j?i+'-'+j:j+'-'+i;let s=seg.get(key);if(!s)seg.set(key,s={i,j,pax:0,n:0});s.pax+=load[p][m];s.n+=e.n*trips}})
+  x.seg=[...seg.values()].map(s=>{const hit=(filled[l].get(s.i)||0)+(filled[l].get(s.j)||0),all=(left[l].get(s.i)||0)+(left[l].get(s.j)||0);return {i:s.i,j:s.j,n:s.n,load:s.pax/s.n,hit,all,shared:serves[s.i]>1||serves[s.j]>1}})
+ })
+ // 3) 예측 만차율이 실제 만차율과 같아지는 정원을 역산한다
+ const predict=(x,C)=>{let f=0,n=0;for(const s of x.seg){f+=s.n*fullOf(Math.min(1,s.load/C));n+=s.n}return f/n}
+ function solve(list){
+  const err=C=>{let d=0;for(const x of list){const w=Math.sqrt(x.a[3]);d+=w*(Math.sqrt(predict(x,C))-Math.sqrt(x.a[8]/x.a[3]))}return d}
+  let a=Math.log(30),b=Math.log(40000);for(let k=0;k<28;k++){const m=(a+b)/2;if(err(Math.exp(m))>0)a=m;else b=m}
+  return Math.exp((a+b)/2)
+ }
+ const groups=new Map(),cars=x=>+x.cls.split('|')[1]
+ for(const x of info){if(!groups.has(x.cls))groups.set(x.cls,[]);groups.get(x.cls).push(x)}
+ const commuter=x=>cars(x)>0&&cars(x)<=35
+ const pool=[...groups.values()].filter(a=>commuter(a[0])&&a.reduce((s,x)=>s+x.a[8],0)>=30).map(a=>solve(a)/cars(a[0])).sort((a,b)=>a-b),unit=pool[pool.length>>1]
+ const byLine=new Map()
+ for(const list of groups.values()){
+  const hits=list.reduce((s,x)=>s+x.a[8],0),est=hits>0?solve(list):0,prior=commuter(list[0])&&unit?unit*cars(list[0]):0
+  const w0=hits/(hits+20),group=est&&prior?Math.exp(w0*Math.log(est)+(1-w0)*Math.log(prior)):est&&hits>=5?est:prior||4000
+  for(const x of list){
+   const own=x.a[8]>0?solve([x]):0,w=x.a[8]/(x.a[8]+10),cap=own?Math.exp(w*Math.log(own)+(1-w)*Math.log(group)):group
+   byLine.set(x.g,{cap:Math.round(cap),legs:x.legs,seg:x.seg,boarded:x.a[0]/x.a[3],ring:x.ring,fleet:x.cls.split('|')[0],trust:x.a[8]*use.length>=50?2:hits*use.length>=50||prior?1:0,info:x})
+  }
+ }
+ // 4) 하루 결과. 재차 인원으로 본 혼잡도와 양 끝 역 만차율로 본 혼잡도를 함께 반영한다
+ function daily(g,a,cap){
+  const m=byLine.get(g);if(!m||!(a?.[3]>0))return null
+  const k=a[0]/a[3]/m.boarded,C=cap||m.cap,most=Math.max(...m.seg.map(s=>s.n))
+  let sum=0,n=0
+  const seg=m.seg.map(s=>{
+   const riders=s.load*k,mean=Math.min(1,riders/C),rate=s.all>0?Math.min(.6,s.hit/s.all):0
+   let at=look(mean,2)
+   if(!cap&&s.hit>0){const w=(s.shared?.3:.5)*s.hit/(s.hit+5);at=(1-w)*Math.min(at,1.5)+w*(look(rate,2,1)+Math.log(k||1))}
+   sum+=mean*s.n;n+=s.n
+   return {i:s.i,j:s.j,n:s.n,riders,mean:100*mean,peak:Math.min(300,peakAt(at)),rate:100*rate}
+  })
+  const main=seg.filter(s=>s.n>=most*.1),top=main.reduce((x,s)=>s.peak>x.peak?s:x)
+  return {value:top.peak,top,mean:Math.max(100*sum/n,100*a[8]/a[3]),seg,cap:C,trust:m.trust,legs:m.legs,fleet:m.fleet,custom:!!cap}
+ }
+ return {byLine,fullOf,predict,groups,unit,solve,daily}
+}
+
+let crowdCache=null
+const crowd=()=>crowdCache??=crowdModel(G,T,days,stationData,passenger)
+const configKey='arn-capacity-v2:'+location.pathname
 let scenarios=new Map(),canSave=true
 try{scenarios=new Map(JSON.parse(localStorage.getItem(configKey)||'[]'))}catch{canSave=false}
-const lineDefaults=new Map(G.map(line=>{
- const n=Math.max(2,line.s.length),ring=line.codes.some(n=>/내선순환|외선순환/.test(n))
- const cap=({'JR 동일본 야마노테선':4157,'JR 큐슈 한일고속철도':3955,'KR 경부선 KTX':3955,'KR 경부선 광역전철':4000,'KR 경부선':4000,'KR 수도권 전철 1호선(경인선계통)':6600,'KR 수도권 광역급행철도 C선':5692})[line.n]
- const mean=ring?Math.floor(n*n/4)/(n-1):(n+1)/3
- return [line,{cap:Number.isInteger(cap)?cap:4000,mean:+mean.toFixed(2),limit:n-1,ring,known:Number.isInteger(cap)}]
-}))
+const customCap=line=>{const c=scenarios.get(line.n)?.cap;return Number.isInteger(c)&&c>0&&c<=100000?c:0}
 function observed(line){
  const setting=scenarios.get(line.n)
  if(setting&&Object.hasOwn(setting,'ref'))return Number.isFinite(setting.ref)&&setting.ref>=0&&setting.ref<=300?setting.ref:null
  return ['JR 큐슈 한일고속철도','JR 서일본 산요신칸센'].includes(line.n)?90:null
 }
-function paramsFor(line){
- const def=lineDefaults.get(line),p=scenarios.get(line.n)
- if(p&&Number.isInteger(p.cap)&&p.cap>0&&p.cap<=100000&&Number.isFinite(p.mean)&&p.mean>=1&&p.mean<=def.limit)return {...def,cap:p.cap,mean:p.mean,custom:true}
- return def
-}
+const loadMemo=new Map()
 function demand(line,d){
- const a=line.a[d],floor=fullRate(a)
- if(floor==null)return {value:null}
- const {cap,mean}=paramsFor(line)
- const riders=a[0]*mean/a[3],raw=100*riders/cap
- const lower=raw<floor
- return {value:lower?floor:raw,lower,raw,riders,floor}
+ const cap=customCap(line),key=G.indexOf(line)+'/'+d+'/'+cap
+ if(!loadMemo.has(key))loadMemo.set(key,crowd().daily(line,line.a[d],cap)||{value:null})
+ return loadMemo.get(key)
 }
-function demandText(m){
- if(m.value==null)return '—'
- return (m.lower?'≥ ':'')+(m.lower?Math.floor(m.value*10)/10:m.value).toFixed(1)+'%'
-}
+const pct=v=>v==null?'—':v>=299.5?'300%+':Math.round(v)+'%'
+const demandText=m=>pct(m.value)
 const rateFor=(line,d)=>useWait?routeWait(line,d).value:useEstimate?demand(line,d).value:fullRate(line.a[d])
 const rateLabel=(line,d)=>useWait?percent(routeWait(line,d).value):useEstimate?demandText(demand(line,d)):percent(fullRate(line.a[d]))
-const rateTitle=()=>useWait?'정차역 장기 대기 비율':useEstimate?'추정 혼잡도':'만차 출발률'
-const demandColor=n=>n==null?'#c9d1da':n<30?'#b8e9e0':n<60?'#76d1ba':n<80?'#ffe098':n<100?'#ffaa75':n<130?'#f77d70':'#ac3343'
+const rateTitle=()=>useWait?'정차역 장기 대기 비율':useEstimate?'혼잡도':'만차 출발률'
+const demandColor=n=>n==null?'#c9d1da':n<50?'#b8e9e0':n<80?'#76d1ba':n<100?'#ffe098':n<150?'#ffaa75':n<200?'#ee6352':'#9c2740'
 const heatColor=v=>useEstimate?demandColor(v):colRate(v)
+const trustText=['낮음','보통','높음']
+const segName=x=>esc(S[x.i][0])+' ↔ '+esc(S[x.j][0])
 function metricToggle(){
- return '<div class="metricSwitch"><button class="'+(useEstimate?'chosen':'')+'" onclick="switchMetric(true)">추정 혼잡도</button><button class="'+(!useEstimate?'chosen':'')+'" onclick="switchMetric(false)">만차 출발률</button><button class="'+(useWait?'chosen':'')+'" onclick="switchMetric(2)">장기 대기</button></div>'
+ return '<div class="metricSwitch"><button class="'+(useEstimate?'chosen':'')+'" onclick="switchMetric(true)">혼잡도</button><button class="'+(!useEstimate&&!useWait?'chosen':'')+'" onclick="switchMetric(false)">만차 출발률</button><button class="'+(useWait?'chosen':'')+'" onclick="switchMetric(2)">장기 대기</button></div>'
 }
 function switchMetric(b){useWait=b===2;useEstimate=b===true;if(page===1)render();else crowding()}
 function heatLegend(){
- const breaks=useEstimate?[0,30,60,80,100,130]:[0,1,2,5,10,20]
- const labels=useEstimate?['30% 미만','30~60%','60~80%','80~100%','100~130%','130% 이상']:['0%','2% 미만','2~5%','5~10%','10~20%','20% 이상']
- return '<div class="scale"><b>'+rateTitle()+'</b>'+breaks.map((n,i)=>'<span><i style="background:'+heatColor(n)+'"></i>'+labels[i]+'</span>').join('')+(useEstimate?'<span>≥ 만차 기록에 따른 하한</span>':'')+'</div>'
+ const breaks=useEstimate?[0,50,80,100,150,200]:[0,1,2,5,10,20]
+ const labels=useEstimate?['50% 미만','50~80%','80~100%','100~150%','150~200%','200% 이상']:['0%','2% 미만','2~5%','5~10%','10~20%','20% 이상']
+ return '<div class="scale"><b>'+rateTitle()+'</b>'+breaks.map((n,i)=>'<span><i style="background:'+heatColor(n)+'"></i>'+labels[i]+'</span>').join('')+'</div>'
 }
 function applyLoad(reset){
- const cap=Number($('#basecap').value),mean=Number($('#avgtrip').value)
  if(reset)scenarios.delete(g.n)
  else{
-  if(!Number.isInteger(cap)||cap<=0||cap>100000||!Number.isFinite(mean)||mean<1||mean>lineDefaults.get(g).limit){$('#loaderror').textContent='정원은 1~100,000명, 평균 구간은 1~'+lineDefaults.get(g).limit+' 사이로 입력하세요.';return}
+  const text=$('#basecap').value,cap=text===''?0:Number(text)
+  if(!Number.isInteger(cap)||cap<0||cap>100000){$('#loaderror').textContent='정원은 1~100,000명으로 입력하거나 비워 두세요.';return}
   const ref=$('#seenLoad').value===''?null:Number($('#seenLoad').value)
   if(ref!==null&&(!Number.isFinite(ref)||ref<0||ref>300)){$('#loaderror').textContent='관찰값은 0~300% 또는 빈칸으로 입력하세요.';return}
-  scenarios.set(g.n,{cap,mean,ref})
+  scenarios.set(g.n,{cap,ref})
  }
  try{localStorage.setItem(configKey,JSON.stringify([...scenarios]));canSave=true}catch{canSave=false}
  crowding()
 }
+function profile(m){
+ const at=i=>g.s.indexOf(i),seg=m.seg.map(x=>at(x.i)<=at(x.j)?x:{...x,i:x.j,j:x.i}).sort((a,b)=>at(a.i)-at(b.i)||at(a.j)-at(b.j))
+ const W=1000,step=(W-50)/seg.length,H=150,y=v=>H-Math.min(v,300)/300*(H-12)
+ const bars=seg.map((x,k)=>'<rect x="'+(45+k*step)+'" y="'+y(x.peak)+'" width="'+Math.max(1,step-Math.min(3,step*.2))+'" height="'+(H-y(x.peak))+'" rx="2" fill="'+demandColor(x.peak)+'" onclick="station('+x.i+')"><title>'+segName(x)+' · 혼잡 시간대 '+pct(x.peak)+' · 하루 평균 '+pct(x.mean)+'</title></rect>').join('')
+ const gap=Math.max(1,Math.ceil(78/step)),names=seg.map((x,k)=>k%gap?'':'<text x="'+(45+k*step)+'" y="'+(H+18)+'" style="font-size:11px">'+esc(S[x.i][0].slice(0,7))+'</text>').join('')
+ return '<svg class="plot profile" viewBox="0 0 '+W+' '+(H+28)+'" role="img" aria-label="구간별 혼잡도">'+[100,200].map(v=>'<path d="M45 '+y(v)+'H'+(W-5)+'" stroke="'+(v===100?'#1d344b':'#cbd5e1')+'" stroke-dasharray="5 4"/><text x="38" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>').join('')+bars+names+'</svg>'
+}
+function relief(m,a){
+ if(!(m.value>100))return '<p class="relief">혼잡 시간대에도 수요가 정원 안에 들어옵니다. 증편이 급한 노선은 아닙니다.</p>'
+ const sets=new Set(g.r.map(r=>r[1])).size,need=m.value/100
+ return '<p class="relief warn"><b>증편 참고</b> 가장 붐비는 구간을 100%로 낮추려면 혼잡 시간대 수송력이 지금의 '+(m.value>=299.5?'3배 이상':'약 '+need.toFixed(1)+'배')+' 필요합니다. 편성을 늘려 맞춘다면 현재 '+fmt(sets)+'편성에서 최대 '+fmt(Math.ceil(sets*(need-1)))+'편성을 더하는 규모입니다. 혼잡한 시간대와 구간에만 넣으면 더 적게 듭니다.</p>'
+}
 function loadPanel(){
- const p=paramsFor(g),m=demand(g,day),a=g.a[day],ref=observed(g)
- const desc=m.value==null?'출발 기록 없음':m.lower?'평균 탑승 하한':m.value>100?'정원 초과 시나리오':'편성당 추정 재차 인원'
- const note=m.lower?'계산치 '+m.raw.toFixed(1)+'%가 만차 출발률보다 낮습니다. 모든 편성의 정원이 같다고 보고 하한만 표시합니다.':m.value>100?'가정한 수요가 정원을 초과합니다. 실제 초과 탑승을 의미하지 않습니다. 평균 승차 구간과 정원을 확인하세요.':'선택일의 전 시간대와 양방향을 합친 추정치입니다. 최대 혼잡 시간대의 수치는 알 수 없습니다.'
- const value=m.value==null?'—':(m.lower?'≥ '+fmt(Math.floor(p.cap*m.floor/100)):fmt(m.riders))+'명'
- return '<div class="loadbox"><div><div class="cap">하루 평균 추정 혼잡도</div><div class="bigload">'+demandText(m)+'</div><b>'+desc+'　'+value+'</b><div class="loadtrack">'+(ref!=null&&ref<=150?'<em title="관찰 참고 '+ref+'%" style="position:absolute;left:'+ref/1.5+'%;top:-4px;border-left:3px solid #784fc2;height:19px;z-index:1"></em>':'')+'<i style="width:'+Math.min(100,(m.value||0)/1.5)+'%;background:'+demandColor(m.value)+'"></i></div><div class="ticks"><span>0</span><b>정원 100%</b><span>150%+</span></div>'+(ref!=null?'<p style="color:#6b43ac;font-weight:600">◆ 게임 내 관찰 참고　약 '+ref+'% <small>· 시각 및 구간 미지정</small></p>':'')+'</div><div><div class="row"><b>계산 기준</b><span class="tag">'+(p.custom?'직접 설정':p.known?'기존 운행 제원 가정':'공통 정원 가정')+'</span></div><div class="row loadform"><label>편성 정원 <input id="basecap" type="number" min="1" max="100000" value="'+p.cap+'"> 명</label><label>평균 승차 <input id="avgtrip" type="number" step="0.01" min="1" max="'+p.limit+'" value="'+p.mean+'"> 구간</label><label>관찰값 <input id="seenLoad" type="number" min="0" max="300" step="0.1" placeholder="선택" value="'+(ref??'')+'"> %</label><button onclick="applyLoad(false)">적용</button><button onclick="applyLoad(true)">기본값</button></div><p id="loaderror" role="status">'+(canSave?'설정은 이 브라우저에 노선별로 저장됩니다.':'설정은 현재 화면에서만 유지됩니다.')+'</p><p>'+note+'</p></div></div><details class="modelnote"><summary>계산식과 가정 보기</summary><p>승차 인원 × 평균 승차 구간 ÷ 전체 출발 횟수 ÷ 편성 정원 × 100</p><p>'+(m.value!=null?fmt(a[0])+'명 × '+p.mean+'구간 ÷ '+fmt(a[3])+'회 ÷ '+fmt(p.cap)+'명 × 100 = '+m.raw.toFixed(1)+'%':'출발 기록 없음')+'</p><p>관찰값은 플레이 중 확인한 혼잡도를 비교하기 위한 메모입니다. 날짜별 계산과 순위에는 반영하지 않습니다. 게임 원본에는 정원과 승객별 이동 구간이 없습니다. 기본 정원은 기존 운행 제원을 참고하고 정보가 없는 계통에는 4,000명을 가정합니다. 기본 승차 구간은 모든 역 쌍의 이용 가능성이 같다고 가정한 평균입니다. 일반 노선은 (정차 지점 수 + 1) ÷ 3, 순환선은 두 방향 중 짧은 경로를 사용합니다. 실제 이용 패턴·직결·회차·열차별 정원 차이로 오차가 발생합니다. 구간 순위는 아래 역별 만차 출발 기록으로 별도 계산합니다.</p></details>'
+ const m=demand(g,day),a=g.a[day],ref=observed(g),cap=customCap(g)
+ if(m.value==null)return '<p class="empty">선택일의 출발 기록이나 시간표가 없어 혼잡도를 계산할 수 없습니다.</p>'
+ return '<div class="loadbox"><div><div class="cap">혼잡도 · 가장 붐비는 구간과 시간대</div><div class="bigload" style="color:'+(m.value>=150?'#b3263c':m.value>=100?'#b8541a':'#163856')+'">'+demandText(m)+'</div><b>'+segName(m.top)+'</b><div class="loadtrack"><i style="width:'+Math.min(100,m.value/3)+'%;background:'+demandColor(m.value)+'"></i></div><div class="ticks"><span>0</span><b>정원 100%</b><span>300%</span></div></div><div><div class="loadfacts"><div><small>하루 평균 재차율</small><b>'+pct(m.mean)+'</b></div><div><small>만차 출발률</small><b>'+percent(fullRate(a))+'</b></div><div><small>평균 승차 구간</small><b>'+m.legs.toFixed(1)+'구간</b></div><div><small>유효 정원 '+(m.custom?'(직접 입력)':'(역산)')+'</small><b>'+fmt(m.cap)+'명</b></div><div><small>신뢰도</small><b>'+trustText[m.trust]+'</b></div>'+(ref!=null?'<div><small>게임 내 관찰 참고</small><b>약 '+ref+'%</b></div>':'')+'</div>'+relief(m,a)+'</div></div><div class="profilebox"><b>구간별 혼잡도</b> <small>혼잡 시간대 기준. 막대를 누르면 역 시간표가 열립니다.</small>'+profile(m)+'</div><details class="modelnote"><summary>계산 방법과 설정</summary><p>1. 역별 승차·하차 기록을 노선별로 나누고, 구간마다 몇 명이 타고 있는지 복원합니다.</p><p>2. 편성 구성(차종과 구매가)이 같은 노선을 묶어, 실제 만차 출발률이 나오려면 정원이 얼마여야 하는지 역산합니다. 승차 구간 추정의 오차까지 흡수한 값이라 게임에 표시되는 정원과 다를 수 있습니다.</p><p>3. 재차 인원과 양 끝 역의 만차 기록을 함께 써서, 수요 상위 10% 시점의 혼잡도를 구합니다. 100%를 넘는 값은 정원보다 타려는 사람이 많다는 뜻이며, 실제 초과 탑승은 아닙니다.</p><p>시간대별 승객 기록은 원본에 없어서, 하루 중 수요 변동 폭은 모든 노선에 같은 값을 적용했습니다. 신뢰도는 정원 역산에 쓸 만차 기록이 충분한지를 나타냅니다.</p><div class="row loadform"><label>편성 정원 <input id="basecap" type="number" min="1" max="100000" placeholder="'+m.cap+'" value="'+(cap||'')+'"> 명</label><label>관찰값 <input id="seenLoad" type="number" min="0" max="300" step="0.1" placeholder="선택" value="'+(ref??'')+'"> %</label><button onclick="applyLoad(false)">적용</button><button onclick="applyLoad(true)">기본값</button></div><p id="loaderror" role="status">'+(canSave?'설정은 이 브라우저에 노선별로 저장됩니다.':'설정은 현재 화면에서만 유지됩니다.')+'</p></details>'
+}
+function watchList(){
+ const list=G.map((x,k)=>({x,k,m:demand(x,day)})).filter(r=>r.m.value!=null).sort((a,b)=>b.m.value-a.m.value||b.m.mean-a.m.mean),over=list.filter(r=>r.m.value>=100).length
+ $('#watch').innerHTML='<div class="bar"><div><h2>혼잡 주의 노선</h2><p>혼잡 시간대 수요가 정원을 넘는 노선이 '+list.length+'개 중 '+over+'개입니다.</p></div><button onclick="page=4;panelIndex=0;useEstimate=true;useWait=false;render()">전체 보기</button></div><div class="watchgrid">'+list.slice(0,8).map(r=>'<button onclick="useEstimate=true;useWait=false;showLine('+r.k+')"><span>'+esc(r.x.n)+'</span><b style="color:'+(r.m.value>=150?'#b3263c':'#b8541a')+'">'+pct(r.m.value)+'</b><small>'+segName(r.m.top)+'</small><i><em style="width:'+Math.min(100,r.m.value/3)+'%;background:'+demandColor(r.m.value)+'"></em></i></button>').join('')+'</div>'
 }
 
 function crowding(){
  const a=g.a[day],r=fullRate(a),segments=r===null?[]:corridors(g,day),top=segments[0],label=x=>esc(S[x.i][0])+' ↔ '+esc(S[x.j][0])
  const w=routeWait(g,day)
- const heatDays=days.filter(d=>d<=day).slice(-14).reverse(),peakByLine=G.map(x=>fullRate(x.a[day])==null?null:corridors(x,day)[0])
+ const heatDays=days.filter(d=>d<=day).slice(-14).reverse(),peakByLine=G.map(x=>fullRate(x.a[day])==null?null:useEstimate?demand(x,day).top:corridors(x,day)[0])
  $('#insights').innerHTML=sec('노선별 혼잡도',metricToggle()+routeSelect()+'<button onclick="pick('+G.indexOf(g)+')">다이어 열기</button><button onclick="heatMap=true;page=1;render()">혼잡 지도</button>',
- (useEstimate?loadPanel():'')+'<div class="akpis">'+infoTile('만차 출발률',percent(r),'전체 출발 중 만차 비율')+infoTile('하루 승차',a?fmt(a[0])+'명':'—',a?'만차 '+fmt(a[8])+' / '+fmt(a[3])+'회':'기록 없음')+infoTile('정차역 장기 대기',percent(w.value),w.n?fmt(w.long)+'명 · 타 계통 포함 가능':'자료 없음')+infoTile('최고 혼잡 구간 후보',top?label(top):'자료 부족',top?'양 끝 역 합산 '+percent(top.rate)+(top.shared?' · 타 노선 포함':''):'양 끝 역 출발 기록 필요')+'</div>',
- '만차 출발률은 만차로 출발한 횟수를 전체 출발 횟수로 나눈 값입니다. 정원 대비 탑승률은 원본에 없습니다.'+(day===latest?' 선택일은 부분 집계입니다.':''))+
+ (useEstimate?loadPanel():'')+'<div class="akpis">'+infoTile('만차 출발률',percent(r),'전체 출발 중 만차 비율')+infoTile('하루 승차',a?fmt(a[0])+'명':'—',a?'만차 '+fmt(a[8])+' / '+fmt(a[3])+'회':'기록 없음')+infoTile('정차역 장기 대기',percent(w.value),w.n?fmt(w.long)+'명 · 타 계통 포함 가능':'자료 없음')+infoTile('만차 기준 혼잡 구간',top?label(top):'자료 부족',top?'양 끝 역 합산 '+percent(top.rate)+(top.shared?' · 타 노선 포함':''):'양 끝 역 출발 기록 필요')+'</div>',
+ '만차 출발률은 만차로 출발한 횟수를 전체 출발 횟수로 나눈 값입니다. 회계 집계일은 한국 시각 오전 9시에 바뀝니다.'+(day===latest?' 선택일은 부분 집계입니다.':''))+
  waitPanel()+
- '<div class="duo">'+sec('구간별 혼잡 추정','<span class="tag">역 기준</span>',tab(['인접 여객역','만차 / 출발','합산 비율'],segments.map(x=>'<tr onclick="station('+x.i+')"><td>'+label(x)+(x.shared?' <small>혼합</small>':'')+'</td><td>'+fmt(x.full)+' / '+fmt(x.total)+'</td><td><b class="rate" style="border-color:'+colRate(x.rate)+'">'+percent(x.rate)+'</b></td></tr>').join('')),'두 역의 만차 출발 합계 ÷ 두 역의 전체 출발 합계입니다. 양방향을 포함하며 혼합 표시는 다른 계통도 정차하는 역입니다. 실제 구간 재차 인원은 알 수 없습니다.')+
+ '<div class="duo">'+(useEstimate?sec('구간별 혼잡도','<span class="tag">추정</span>',tab(['구간','혼잡 시간대','하루 평균','평균 재차'],(demand(g,day).seg||[]).slice().sort((a,b)=>b.peak-a.peak).map(x=>'<tr onclick="station('+x.i+')"><td>'+segName(x)+'</td><td><b class="rate" style="border-color:'+demandColor(x.peak)+'">'+pct(x.peak)+'</b></td><td>'+pct(x.mean)+'</td><td>'+fmt(x.riders)+'명</td></tr>').join('')),'양방향을 합친 추정치입니다. 운행이 드문 구간은 노선 대표값에서 제외합니다.'):sec('구간별 혼잡 추정','<span class="tag">역 기준</span>',tab(['인접 여객역','만차 / 출발','합산 비율'],segments.map(x=>'<tr onclick="station('+x.i+')"><td>'+label(x)+(x.shared?' <small>혼합</small>':'')+'</td><td>'+fmt(x.full)+' / '+fmt(x.total)+'</td><td><b class="rate" style="border-color:'+colRate(x.rate)+'">'+percent(x.rate)+'</b></td></tr>').join('')),'두 역의 만차 출발 합계 ÷ 두 역의 전체 출발 합계입니다. 양방향을 포함하며 혼합 표시는 다른 계통도 정차하는 역입니다. 실제 구간 재차 인원은 알 수 없습니다.'))+
  sec('정차역별 만차 출발','<button onclick="rankLine=G.indexOf(g);panelIndex=1;analysisView()">승하차 순위</button>',tab(['역명','만차 출발','출발률'],g.s.filter(passenger).map(i=>{let b=stationData[day]?.[i],v=fullRate(b);return '<tr onclick="station('+i+')"><td>'+esc(S[i][0])+'</td><td>'+(b?fmt(b[8]):'—')+'</td><td><span class="rate" style="border-color:'+colRate(v)+'">'+percent(v)+'</span></td></tr>'}).join('')),'역 전체 실적입니다. 역을 선택하면 통합 시간표가 열립니다.')+'</div>'+
- sec('노선별 '+rateTitle()+' 히트맵','<input placeholder="노선 · 역 검색" id="heatquery" value="'+esc(heatQuery)+'">'+sel('heatSort=+this.value;heatRows()', [rateTitle()+'순','만차 횟수순','승차 인원순','노선명순'].map((n,i)=>opt(i,n,i===heatSort)).join(''),'노선 정렬'),heatLegend()+'<div id="heat"></div>','선택일부터 최근 14개 기록일을 역순으로 표시합니다. 구간 후보는 양 끝 역의 전체 출발 기준이며 *는 부분 집계입니다. 색상 구간은 표시용이며 빈 기록은 —로 구분합니다. 날짜별 칸을 선택하면 해당 노선과 날짜로 이동합니다.')
+ sec('노선별 '+rateTitle()+' 히트맵','<input placeholder="노선 · 역 검색" id="heatquery" value="'+esc(heatQuery)+'">'+sel('heatSort=+this.value;heatRows()', [rateTitle()+'순','만차 횟수순','승차 인원순','노선명순'].map((n,i)=>opt(i,n,i===heatSort)).join(''),'노선 정렬'),heatLegend()+'<div id="heat"></div>','선택일부터 최근 14개 기록일을 역순으로 표시합니다. *는 부분 집계입니다. 색상 구간은 표시용이며 빈 기록은 —로 구분합니다. 날짜별 칸을 선택하면 해당 노선과 날짜로 이동합니다.')
  window.heatRows=()=>{
  let arr=G.filter(x=>match(x,heatQuery)),score=x=>[rateFor(x,day),x.a[day]?.[8],x.a[day]?.[0]][heatSort]??-1
  arr.sort((a,b)=>heatSort===3?a.n.localeCompare(b.n):score(b)-score(a))
- $('#heat').innerHTML=tab(['노선','만차 / 출발','혼잡 후보 · 만차 기준',...heatDays.map(d=>iso(d).slice(5)+(d===latest?'*':''))],arr.map(x=>{
+ $('#heat').innerHTML=tab(['노선','만차 / 출발',useEstimate?'가장 붐비는 구간':'혼잡 후보 · 만차 기준',...heatDays.map(d=>iso(d).slice(5)+(d===latest?'*':''))],arr.map(x=>{
  let k=G.indexOf(x),a=x.a[day],peak=peakByLine[k]
- return '<tr><td><button onclick="showLine('+k+')">'+esc(x.n)+'</button></td><td>'+(a?fmt(a[8])+' / '+fmt(a[3]):'—')+'</td><td>'+(peak?label(peak)+' <small>'+percent(peak.rate)+(peak.shared?' 혼합':'')+'</small>':'—')+'</td>'+heatDays.map(d=>{let v=rateFor(x,d);return '<td><button title="'+esc(x.n)+' · '+iso(d)+' · '+rateTitle()+' '+rateLabel(x,d)+'" style="background:'+heatColor(v)+';color:'+(v>=(useEstimate?130:20)?'white':'#213548')+'" onclick="day='+d+';showLine('+k+')">'+rateLabel(x,d)+'</button></td>'}).join('')+'</tr>'
+ return '<tr><td><button onclick="showLine('+k+')">'+esc(x.n)+'</button></td><td>'+(a?fmt(a[8])+' / '+fmt(a[3]):'—')+'</td><td>'+(peak?label(peak)+' <small>'+(useEstimate?'하루 평균 '+pct(demand(x,day).mean):percent(peak.rate)+(peak.shared?' 혼합':''))+'</small>':'—')+'</td>'+heatDays.map(d=>{let v=rateFor(x,d);return '<td><button title="'+esc(x.n)+' · '+iso(d)+' · '+rateTitle()+' '+rateLabel(x,d)+'" style="background:'+heatColor(v)+';color:'+(v>=(useEstimate?150:20)?'white':'#213548')+'" onclick="day='+d+';showLine('+k+')">'+rateLabel(x,d)+'</button></td>'}).join('')+'</tr>'
  }).join(''))
  }
  $('#heatquery').oninput=e=>{heatQuery=e.target.value;window.heatRows()};window.heatRows()
@@ -568,10 +678,12 @@ function parseTimetable(t,stamp,metaOnly=false){
    if(!trains.has(h.id))continue
    for(const r of h.runs){
     if(!lines.has(r.line_id))continue
-    const {g,s}=lines.get(r.line_id),ps=patterns.get(g),times=r.arrival_departure,seq=[]
-    for(let i=0;i<times.length/2;i++){
-     let a=s[(i+r.enter_stop_idx)%s.length];seq.push(a)
-     if(a>=0&&!g.s.includes(a))g.s.push(a)
+    const {g,s}=lines.get(r.line_id),ps=patterns.get(g),raw=r.arrival_departure,times=[],seq=[]
+    for(let i=0;i<raw.length/2;i++){
+     const a=s[(i+r.enter_stop_idx)%s.length]
+     if(a<0)continue // 경유점은 정차역이 아니므로 회차 판정 전에 제외
+     seq.push(a);times.push(raw[i*2],raw[i*2+1])
+     if(!g.s.includes(a))g.s.push(a)
     }
     function save(i,j){
      if(j-i<2)return
@@ -593,7 +705,7 @@ function parseTimetable(t,stamp,metaOnly=false){
  }
  for(const g of G)g.r.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2])
  if(!S.length||!G.length||(!metaOnly&&!T.length))throw Error('시간표 JSON에서 역, 노선 또는 열차를 찾지 못했습니다.')
- return {S,T,G,ids,lines,tracks:[],D:{},scheduleDate:stamp.slice(0,8)}
+ return {S,T,G,ids,lines,trainIDs:tt.map(x=>x.id),tracks:[],D:{},scheduleDate:stamp.slice(0,8)}
 }
 function parseGeo(o,f){
  if(!Array.isArray(f.features))throw Error('철도망 JSON의 형식을 확인해 주세요.')
@@ -615,9 +727,11 @@ function parseLedger(raw,stamp,ledger){
  const rows=raw.replace(/^\uFEFF/,'').split(/\r?\n(?=\d+\t(?:station|company|line|train)\t)/),head=rows.shift().split('\t')
  const keys='pax_boarded ticketing_fares cash_total trains_departures ticketing_refunds trains_running trains_maintenance trains_collisions train_departed_full trains_signal_stop_time ticketing_compensations pax_reached_transfer pax_reached_destination pax_waited_too_long train_arrived_full pax_refunded pax_lost'.split(' ')
  const [kind,id,period,date,...cols]=['kind','id','period','timestamp',...keys].map(n=>{let i=head.indexOf(n);if(i<0)throw Error('회계 TSV에 '+n+' 열이 없습니다.');return i})
+ const buy=head.indexOf('trains_purchases'),fleet=ledger.fleet??={}
  let company=0,line=0
  for(const row of rows){
   const a=row.split('\t');if(a.length>head.length)a.splice(2,1+a.length-head.length,a.slice(2,3+a.length-head.length).join(' '))
+  if(buy>=0&&a[kind]==='train'&&a[period]==='lifetime'&&+a[buy])fleet['0x'+BigInt(a[id]).toString(16)]=Math.round(-a[buy]/1e5)/10
   if(a[period]!=='daily'||!['line','company','station'].includes(a[kind]))continue
   const [y,m,d]=a[date].split('-').map(Number),day=Date.UTC(y,m-1,d)/86400000
   if(!Number.isInteger(day)||a.length<=Math.max(...cols))throw Error('회계 파일이 불완전합니다.')
@@ -633,6 +747,8 @@ function parseLedger(raw,stamp,ledger){
 }
 function mergeLedger(o,ledger){
  o.stations={};o.stationIDs=[...o.ids.keys()]
+ o.trainIDs.forEach((k,i)=>{const price=ledger.fleet?.[k];if(price)o.T[i][2]=price})
+ delete o.trainIDs
  for(const [d,rows] of Object.entries(ledger)){
   if(!rows.company)continue
   o.D[d]=rows.company[1]
@@ -651,6 +767,38 @@ function mergeLedger(o,ledger){
 function networkOf(o){
  const keys=[...o.ids.keys()]
  return {points:Object.fromEntries(keys.map((k,i)=>[k,o.S[i]])),lines:o.G.map(x=>[x.n,x.s.map(i=>keys[i])])}
+}
+// ARN_publish.py가 만든 압축본을 원본과 같은 구조로 되돌린다
+async function readPack(base,progress){
+ const root=new URL('data/pack/',base),head=await fetch(new URL('manifest.json',root),{cache:'no-cache'})
+ if(head.status===404)return null
+ if(!head.ok)throw Error('데이터 목록 요청 실패 ('+head.status+')')
+ const list=await head.json()
+ const get=async e=>{
+  const url=new URL(e.file,root);url.searchParams.set('v',e.v)
+  const r=await fetch(url);if(!r.ok)throw Error(e.file+' 요청 실패 ('+r.status+')')
+  const bytes=new Uint8Array(await r.arrayBuffer())
+  if(bytes[0]!==31||bytes[1]!==139)return JSON.parse(new TextDecoder().decode(bytes))
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ }
+ await progress('운행 데이터를 내려받고 있습니다.')
+ const dayKeys=Object.keys(list.days),past=list.showHistory.filter(k=>k!==list.timetable.slice(0,8))
+ const [core,tracks,ledger,stations,old]=await Promise.all([get(list.core),get(list.tracks),get(list.accounts),Promise.all(dayKeys.map(k=>get(list.days[k]))),Promise.all(past.map(k=>get(list.history[k])))])
+ await progress('운행 계획을 펼치고 있습니다.')
+ const meta=x=>[...x.stations.map(([id,name,lonlat])=>({class:'Station',id,name,lonlat})),...x.lines.map(([id,name,stops])=>({class:'Line',id,name,stops:stops.map(station_id=>({station_id}))}))]
+ const schedules=core.schedules.map(([tz_delta_s,trains,shifts])=>({class:'Schedule',tz_delta_s,trains,shifts:shifts.map(([id,r])=>{
+  const runs=[]
+  for(let i=0;i<r.length;i+=4){let t=r[i+3];const times=[t];for(const d of core.shapes[r[i+2]])times.push(t+=d);runs.push({line_id:core.lines[r[i]][0],enter_stop_idx:r[i+1],arrival_departure:times})}
+  return {id,runs}
+ })}))
+ const o=parseTimetable([...meta(core),...core.trains.map(([id,name,code])=>({class:'Train',id,name,code})),...schedules],list.timetable)
+ o.tracks=tracks
+ const all={fleet:Object.fromEntries(core.trains.filter(x=>x[3]).map(x=>[x[0],x[3]]))}
+ for(const [d,rows] of Object.entries(ledger))all[d]=Object.fromEntries(Object.entries(rows).map(([k,v])=>[k,[list.dayStamps[d],v]]))
+ dayKeys.forEach((d,i)=>{for(const [k,v] of Object.entries(stations[i]))all[d][k]=[list.dayStamps[d],v]})
+ o.history={};past.forEach((k,i)=>o.history[k]=networkOf(parseTimetable(meta(old[i]),k,true)))
+ o.history[list.timetable.slice(0,8)]=networkOf(o)
+ return mergeLedger(o,all)
 }
 async function readARN(files,ledger,progress,snapshots={}){
  const byType={Accounting:[],Timetable:[]}
@@ -707,12 +855,25 @@ function cache(mode,k,v){
  })
 }
 const get=k=>cache('readonly',k).catch(()=>null)
+function show(data){
+ window.arnSnapshot=data
+ document.body.classList.remove('starting')
+ el('raw').remove()
+ const app=document.createElement('script')
+ app.textContent='const {G,S,T,D,scheduleDate,tracks}=window.arnSnapshot;\n'+el('application').textContent
+ document.body.append(app)
+}
 async function load(files,handle=null){
  if(busy)return
  busy=true
  const buttons=document.querySelectorAll('#raw button')
  buttons.forEach(b=>b.disabled=true)
  try{
+  if(!files){
+   const data=await readPack(new URL('./',location.href),s=>{note(s);return new Promise(r=>setTimeout(r,20))})
+   if(data)return show(data)
+   files=await catalog()
+  }
   const ledgerKey=remote&&!handle&&!manual?'pages-ledger':'ledger'
   const ledger=await get(ledgerKey)||{}
   const progress=s=>{note(s);return new Promise(r=>setTimeout(r,20))}
@@ -720,12 +881,7 @@ async function load(files,handle=null){
   const data=await readARN(files,ledger,progress,snapshots)
   let saved=true
   try{await cache('readwrite',ledgerKey,ledger);await cache('readwrite',ledgerKey+'-networks',snapshots);if(!remote)await cache('readwrite','directory',handle)}catch{saved=false}
-  window.arnSnapshot=data
-  document.body.classList.remove('starting')
-  el('raw').remove()
-  const app=document.createElement('script')
-  app.textContent='const {G,S,T,D,scheduleDate,tracks}=window.arnSnapshot;\n'+el('application').textContent
-  document.body.append(app)
+  show(data)
   if(!saved)document.querySelector('footer').prepend('브라우저 저장 불가 · 과거 TSV를 계속 보관하세요. ')
  }catch(e){
   state('');note('불러오지 못했습니다. '+e.message)
@@ -796,7 +952,7 @@ async function catalog(){
 }
 if(remote&&!manual){
  state('data 폴더에서 파일 목록을 읽고 있습니다.')
- catalog().then(files=>load(files)).catch(e=>{state('');note(e.message)})
+ load(null)
 }else if(!manual){
  get('directory').then(async h=>{
   if(!h||busy)return
