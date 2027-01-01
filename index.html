@@ -4,6 +4,10 @@
 @media(max-width:650px){header .wrap{height:auto;flex-wrap:wrap;padding-top:10px;gap:4px}nav{order:3;width:100%;justify-content:space-between;height:44px}nav button{padding:0 4px}nav svg{display:none}h1{font-size:21px}.title{flex-wrap:wrap;margin:16px 0}.title p{font-size:12px}.spark{display:none}.value{font-size:19px}.cap{font-size:12px}.controls{padding:10px}.route{max-width:220px}footer{flex-wrap:wrap}.delta{font-size:11px}.bar input{width:100%}.map svg{min-height:330px}.tag{font-size:11px}}
 #stationButton{margin-left:auto;color:#64edce;white-space:nowrap}#info{margin-left:0}#atlas{height:clamp(450px,68vh,900px);position:relative;background:#edf4f8}#base,#rail{position:absolute;inset:0}#rail svg{height:100%}#atlas .maplibregl-ctrl button{padding:0}#atlas .maplibregl-ctrl-attrib{font-size:11px}#atlas .maplibregl-ctrl-attrib a{color:#294e77}.board{width:930px}.boardctrl{margin:16px 0}.boardctrl select{max-width:100%}#list{margin-top:14px;max-height:55vh}#ml{max-width:min(340px,70vw)}#choices small{font-weight:400}#choices button{padding-block:11px}#choices button:hover{background:#eff6ff}
 @media(max-width:1050px){header .wrap{gap:1%}nav button{padding:0 5px}}@media(max-width:820px){nav svg{display:none}header button{font-size:12px}#ml{max-width:55vw}.board{padding:14px}}
+header .wrap{gap:2%}nav{gap:12px}nav button{white-space:nowrap}.tools,.scale{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}.tools button{border-color:transparent;background:transparent;color:#56687d}.tools button:hover{background:#dee7f1}.tools .on,.tools .on:hover{background:#173654;color:#fff}.akpis,.duo{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}.akpis{padding:0 20px 16px}.akpis article{background:#f7f9fc;border:0}.akpis .value{font:700 clamp(17px,1.55vw,24px) Arial,sans-serif;overflow-wrap:anywhere;word-break:keep-all}.akpis article:last-child .value{font-size:18px}.duo{grid-template-columns:repeat(2,minmax(0,1fr))}#insights{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}#insights select{font-size:13px;max-width:min(330px,78vw)}.empty{padding:30px;text-align:center}.rate{display:inline-block;border-left:5px solid;padding-left:8px}.atable{max-height:55vh}.duo .atable{max-height:315px}.atable tr:hover td{background-color:#f1f6fa}.scale{padding:0 20px;font-size:12px;color:#536178;gap:16px}.scale i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px;border-radius:3px}#heat td{padding:2px}#heat td:nth-child(2){padding-inline:10px}#heat button{font-size:12px;border:0;padding:9px;width:100%}#heat button:hover{box-shadow:inset 0 0 0 2px #193b5b}#heat td:first-child,#heat th:first-child{position:sticky;left:0;background:white;z-index:2;text-align:left}#heat th:first-child{z-index:3}#heat td:first-child button{text-align:left}#heat th{min-width:66px}#stationrank td:nth-child(2){text-align:left}.plot,.netplot{width:100%;display:block}.plot rect,.compareplot text,.jointline{cursor:pointer}.jointline:hover{stroke-width:5}.compareplot{max-height:62vh}.profit{padding:20px;max-height:340px;overflow:auto}.cashrow{display:grid;grid-template-columns:48px 1fr 125px;align-items:center;font-size:12px;gap:10px;margin:10px 0}.cashrow b{text-align:right}.cashrow i{height:9px;display:block;border-radius:3px}.netplot{background:#f3f7fb;max-height:560px}.netplot text{paint-order:stroke;stroke:white;stroke-width:4px;font-weight:bold;fill:#20394f}
+@media(max-width:1100px){nav button svg{display:none}nav{gap:4px}header .wrap{gap:1%}.akpis{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}}
+@media(max-width:840px){header .wrap{flex-wrap:wrap;height:auto;padding-top:9px}nav{order:3;overflow:auto;width:100%;height:46px;justify-content:space-between}nav button{font-size:12px;padding:0 5px}.akpis{padding:0 10px 12px;gap:6px}.akpis article{padding:10px}.tools button{font-size:12px;padding:7px}.tools{gap:2px}#heat td:first-child button{white-space:normal;max-width:125px}#insights .row{min-width:0}#insights select{max-width:75vw}.profit{padding:14px}.netplot{min-width:640px}#insights section:has(.netplot){overflow:auto}}
+#heat td:nth-child(3){padding:0 10px;text-align:left}#heat td:nth-child(3) small{display:block}#heat th:nth-child(4){background:#dfeefc}#heat td:nth-child(4) button{font-weight:800}#insights .row{min-width:0}#insights button:focus-visible{outline:2px solid #1372c8}
 </style><style>
 .starting>header,.starting>main{display:none}
 #raw{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#0d1b32,#123451)}
@@ -24,7 +28,7 @@
 const paths=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z M9 3v15m6-12v15','M4 6h16M4 12h16M4 18h16 M8 4v4m8 2v4m-6 2v4','M4 20V10m7 10V4m7 16v-7M2 20h20','M4 5h16v16H4zM4 10h16M8 3v4m8-4v4','M15 21v-2q0-4-6-4t-6 4v2 M12.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 5q6 3 0 6m1 5q4 0 4 5','M3 5h18v14H3z M3 9h18m-5 4h2','M3 18l6-7 4 3 8-10M15 4h6v6','M5 16V6Q5 3 12 3t7 3v10q0 2-2 2H7q-2 0-2-2M5 11h14M12 5v6M8 14h1m6 0h1M8 18l-3 3m11-3 3 3','M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6']
 const icon=i=>'<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[i]+'"/></svg>'
 let day=+Object.keys(D).at(-2)||+Object.keys(D).at(-1),page=0,g=G[0],start=480,span=60,selected,shown=[],filter=-1,wide=false,sort=2,sign=-1
-const colors=['#0876dd','#ef7635'],names=['운영 현황','철도망 지도','운행 다이어','수익 분석'],labels=['승차 인원','운임 수입','순현금흐름','출발 횟수'],days=Object.keys(D).map(Number),dow=d=>(d+3)%7,iso=d=>new Date(d*86400000).toISOString().slice(0,10),latest=days.at(-1),week=604800
+const colors=['#0876dd','#ef7635'],names=['운영 현황','철도망 지도','운행 다이어','수익 분석','노선 현황'],labels=['승차 인원','운임 수입','순현금흐름','출발 횟수'],days=Object.keys(D).map(Number),dow=d=>(d+3)%7,iso=d=>new Date(d*86400000).toISOString().slice(0,10),latest=days.at(-1),week=604800
 function stats(){
  $('#stats').innerHTML=labels.map((l,i)=>{
  let c=['#098f80','#3077db','#8155da','#e28625'][i],v=D[day][i],y=D[day-1]?.[i],change=100*(v-y)/Math.abs(y),a=days.filter(d=>d<=day).map(d=>D[d][i]),min=Math.min(...a),max=Math.max(...a)
@@ -41,13 +45,15 @@ function choose(){
  let q=$('#query');q.oninput=()=>$('#choices').innerHTML=G.map((x,i)=>match(x,q.value)?'<button onclick="pick('+i+')">'+esc(x.n)+'<p>'+ends(x)+(x.r.length?'':' · 시간표 없음')+'</p></button>':'').join('')||'검색 결과가 없습니다.';q.oninput();q.focus()
 }
 const match=(x,v)=>[x.n,...x.s.filter(passenger).map(i=>S[i][0])].some(n=>n.toLowerCase().replaceAll(' ','').includes(v.toLowerCase().replaceAll(' ',''))),ends=x=>esc(S[x.s[0]]?.[0]||'')+' ↔ '+esc(S[x.s.at(-1)]?.[0]||'')
-function pick(i){$('dialog').close();g=G[i];filter=-1;selected=null;if(page==3||page==1)page=2;render()}
+function pick(i){$('dialog').close();g=G[i];filter=-1;selected=null;if(page>=3||page==1)page=2;render()}
 function render(){clearMap();hide();
  $('nav').innerHTML=names.map((n,i)=>'<button class="'+(i==page?'active':'')+'" onclick="page='+i+';wide=false;render()">'+icon(i)+n+'</button>').join('')
  $('h1').textContent=names[page]
- $('#subtitle').textContent=['전체 네트워크의 일별 실적과 열차 운행 계획','색상선은 역 간 연결도입니다. 실제 선로 버튼으로 게임 선형을 확인하세요.','주간 운행 계획 · 역별 도착 및 출발 시각','계통별 일일 실적 · 순현금흐름 기준'][page]
+ $('#subtitle').textContent=['전체 네트워크의 일별 실적과 열차 운행 계획','색상선은 역 간 연결도입니다. 실제 선로 버튼으로 게임 선형을 확인하세요.','주간 운행 계획 · 역별 도착 및 출발 시각','계통별 일일 실적 · 순현금흐름 기준','노선별 만차 기록과 역별 수요, 배차 및 경영 실적을 비교합니다.'][page]
  $('#date').innerHTML=icon(4)+'<select aria-label="집계일" onchange="day=+this.value;selected=null;render()">'+days.map(d=>'<option value="'+d+'" '+(d==day?'selected':'')+'>'+iso(d).replaceAll('-','. ')+' ('+'월화수목금토일'[dow(d)]+')'+(d==latest?' · 일부':'')+'</option>').join('')+'</select>'
  stats();$('#stats').style.display=page==0||page==3?'grid':'none'
+ $('#date').style.display=page===4&&panelIndex>=4?'none':'flex'
+ if(page===4)return analysisView()
  if(page==1)return mapView()
  if(page==3)return accounts()
  $('#body').innerHTML='<div class="grid '+(wide?'wide':'')+'"><section><div class="bar"><div class="row"><h2>운행 다이어</h2>　'+route()+'</div><div class="legend" id="legend"></div></div><div class="controls"><div class="row"><button aria-label="이전 시간대" onclick="move(-1)">‹</button><select id="time" aria-label="시작 시각" onchange="start=+this.value;draw()"></select><b id="to"></b><button aria-label="다음 시간대" onclick="move(1)">›</button></div><div class="row"><select aria-label="표시 범위" onchange="span=+this.value;start=Math.min(start,1440-span);draw()">'+[30,60,120,240,720,1440].map(v=>'<option value="'+v+'" '+(span==v?'selected':'')+'>'+(v<60?'30분':v/60+'시간')+'</option>').join('')+'</select><button aria-label="다이어 확대 또는 복원" onclick="wide=!wide;render()">'+icon(9)+(wide?'복원':'확대')+'</button></div></div><div id="chart"></div><div class="hint" id="hint"></div></section><section><div class="bar"><h2>열차 상세</h2><span class="tag" id="dir"></span></div><div class="detail"></div></section></div><section id="summary"></section>'
@@ -116,7 +122,7 @@ function departures(){
 function summary(){
  let a=g.a[day],r=runs().filter(x=>x.s>=0),rows=[0,1].map(i=>{let v=r.filter(x=>x.dir==i),b=v.filter(x=>x.path[0][0]==v[0]?.path[0][0]),int=b.slice(1).map((x,j)=>x.s-b[j].s).sort((a,b)=>a-b)
  return v.length?'<tr><td>'+directions()[i]+' · '+esc(S[b[0].path[0][0]][0])+' 출발</td><td>'+b.length+'회</td><td>'+tm(b[0].s)+'</td><td>'+tm(b.at(-1).s)+'</td><td>'+(int.length?dur(int[Math.floor(int.length/2)]):'—')+'</td><td>'+new Set(v.map(x=>x.id)).size+'편성</td></tr>':''}).join('')
- $('#summary').innerHTML='<div class="bar"><h2>'+esc(g.n)+' 운행 요약</h2><button onclick="departures()">역별 출발 시각</button><span>'+(a?'승차 '+fmt(a[0])+'명　 ·　 순현금흐름 <b>'+cash(a[2])+'</b>':'회계 기록 없음')+'</span></div><div class="scroll"><table><thead><tr><th>기준역</th><th>출발 횟수</th><th>첫 출발</th><th>마지막 출발</th><th>배차간격 중앙값</th><th>방향별 투입</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="hint">선택일 00~24시의 계획 기준입니다. 방향별 투입 편성은 중복될 수 있습니다.</div>'
+ $('#summary').innerHTML='<div class="bar"><h2>'+esc(g.n)+' 운행 요약</h2><button onclick="departures()">역별 출발 시각</button><button onclick="showLine(G.indexOf(g))">노선 혼잡도</button><span>'+(a?'승차 '+fmt(a[0])+'명　 ·　 순현금흐름 <b>'+cash(a[2])+'</b>':'회계 기록 없음')+'</span></div><div class="scroll"><table><thead><tr><th>기준역</th><th>출발 횟수</th><th>첫 출발</th><th>마지막 출발</th><th>배차간격 중앙값</th><th>방향별 투입</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="hint">선택일 00~24시의 계획 기준입니다. 방향별 투입 편성은 중복될 수 있습니다.</div>'
 }
 function accounts(){
  $('#body').innerHTML='<section><div class="bar"><h2>계통별 실적 <span id="count" class="tag"></span></h2><div class="row"><input id="find" placeholder="노선명 또는 역 검색"><select id="kind"><option>전체</option><option>흑자</option><option>적자</option></select><button id="csv">CSV 저장</button></div></div><div class="scroll" style="max-height:64vh"><table id="ledger"></table></div><div class="hint">열 제목을 누르면 정렬됩니다. 행을 선택하면 운행 다이어로 이동합니다. 금액 단위는 게임 달러입니다.</div></section>'
@@ -178,14 +184,18 @@ function stationSearch(){
  q.oninput();q.focus()
 }
 function mapView(){
- $('#body').innerHTML='<section><div class="bar"><div class="row"><button onclick="stationSearch()">역 검색 · 시간표</button><select id="ml" aria-label="노선 강조"><option value="-1">전체 노선</option>'+G.map((x,j)=>'<option value="'+j+'">'+esc(x.n)+'</option>').join('')+'</select><button id="md" disabled>다이어 보기</button></div><div class="row"><button id="all">전체</button><button id="kr">수도권</button><button id="busan">부산</button><button id="osaka">오사카</button><button id="tokyo">도쿄</button></div></div><div id="atlas"><div id="base"></div><div id="rail" class="map"><svg id="map" viewBox="0 0 950 570"></svg><div class="row"><button id="plus">＋</button><button id="minus">−</button></div></div></div><div class="controls"><span>🔵 여객역　 ◆ 신호장　 ·　 역을 누르면 시간표를 볼 수 있습니다.</span><div class="row"><span id="status">배경지도 연결 중…</span><button id="toggle">노선도만</button><button id="track">실제 선로</button></div></div></section>'
+ $('#body').innerHTML='<section><div class="bar"><div class="row"><button onclick="stationSearch()">역 검색 · 시간표</button><select id="ml" aria-label="노선 강조"><option value="-1">전체 노선</option>'+G.map((x,j)=>'<option value="'+j+'">'+esc(x.n)+'</option>').join('')+'</select><button id="md" disabled>다이어 보기</button><button id="mc" disabled>노선 현황</button></div><div class="row"><button id="mapheat">혼잡도</button><button id="all">전체</button><button id="kr">수도권</button><button id="busan">부산</button><button id="osaka">오사카</button><button id="tokyo">도쿄</button></div></div><div id="mapkey"></div><div id="atlas"><div id="base"></div><div id="rail" class="map"><svg id="map" viewBox="0 0 950 570"></svg><div class="row"><button id="plus">＋</button><button id="minus">−</button></div></div></div><div class="controls"><span>🔵 여객역　 ◆ 신호장　 ·　 역을 누르면 시간표를 볼 수 있습니다.</span><div class="row"><span id="status">배경지도 연결 중…</span><button id="toggle">노선도만</button><button id="track">실제 선로</button></div></div></section>'
  let root=$('#base'),preview=$('#rail'),offline=true,ready=false,failed=false,M=null,idx=-1,actual=false
  const pal=['#1369dc','#00a085','#9e4ecc','#e36e22','#d53568','#227782','#926417','#455ad8']
  let svg=$('#map'),z=1,u=0,v=0,drag=null,dist=0
+ const mapColor=i=>heatMap?(fullRate(G[i].a[day])==null?'#a1aab8':fullRate(G[i].a[day])===0?'#299488':colRate(fullRate(G[i].a[day]))):pal[i%8]
+ $('#mapheat').textContent=heatMap?'노선 색상':'혼잡도'
+ $('#mapheat').onclick=()=>{heatMap=!heatMap;render()}
+ if(heatMap)$('#mapkey').innerHTML='<div class="scale"><b>만차 출발률</b>'+[0,1,2,5,10,20,null].map((n,i)=>'<span><i style="background:'+(n===null?'#a1aab8':n===0?'#299488':colRate(n))+'"></i>'+['0%','2% 미만','2~5%','5~10%','10~20%','20% 이상','기록 없음'][i]+'</span>').join('')+'</div>'
  const pos=i=>[(S[i][1]-125.2)*60,(38.9-S[i][2])*74],xy=i=>pos(i).map((n,k)=>n*z+(k?v:u)),major=i=>['서울','대전','동대구','부산','광주송정','전주','강릉','목포','하카타','나가사키','카고시마츄오','히로시마','오카야마','신오사카','나고야','도쿄','교토','가나자와','아타미','타카오카'].includes(S[i][0])
  function paint(){
  let seen=[]
- svg.innerHTML=G.map((x,i)=>'<polyline fill="none" stroke="'+pal[i%8]+'" stroke-width="'+(idx===i?5:2.6)+'" opacity="'+(idx<0||idx===i?.9:.13)+'" data-i="'+i+'" points="'+x.s.map(a=>xy(a).join(',')).join(' ')+'"/>').join('')+S.map(([n],i)=>{
+ svg.innerHTML=G.map((x,i)=>'<polyline fill="none" stroke="'+mapColor(i)+'" stroke-width="'+(idx===i?5:2.6)+'" opacity="'+(idx<0||idx===i?.9:.13)+'" data-i="'+i+'" points="'+x.s.map(a=>xy(a).join(',')).join(' ')+'"/>').join('')+S.map(([n],i)=>{
  if(!passenger(i)&&!signal(i))return ''
  let [x,y]=xy(i);if(x<0||y<0||x>950||y>570)return ''
  let label=(z>5||major(i)||G[idx]?.s.includes(i))&&!seen.some(([a,b])=>Math.abs(x-a)<69&&Math.abs(y-b)<20)
@@ -205,11 +215,11 @@ function mapView(){
  if(M)M.fitBounds([[a,b],[c,d]],{padding:50,maxZoom:14,duration:400})
  }
  function highlight(i){
- idx=i;$('#ml').value=i;$('#md').disabled=i<0
+ idx=i;$('#ml').value=i;$('#mc').disabled=$('#md').disabled=i<0
  if(ready){M.setFilter('focus',['==',['get','id'],i]);M.setPaintProperty('routes','line-opacity',i<0?.85:.14)}
  fit(i<0?[[126.3,31.5],[140.2,38.3]]:G[i].s.map(loc))
  }
- $('#ml').onchange=e=>highlight(+e.target.value);$('#md').onclick=()=>pick(idx);$('#all').onclick=()=>highlight(-1)
+ $('#ml').onchange=e=>highlight(+e.target.value);$('#md').onclick=()=>pick(idx);$('#mc').onclick=()=>showLine(idx);$('#all').onclick=()=>highlight(-1)
  for(let [id,x,y] of [['kr',126.98,37.54],['busan',129.05,35.16],['osaka',135.49,34.7],['tokyo',139.73,35.68]])$('#'+id).onclick=()=>fit([[x-.23,y-.14],[x+.23,y+.14]])
  paint()
  function view(off,msg){
@@ -218,7 +228,7 @@ function mapView(){
  function fallback(){if(root.isConnected){failed=true;view(true,'배경지도 연결 불가 · 오프라인 노선도')}}
  $('#toggle').onclick=()=>{if(!ready||failed){render();return}view(!offline,offline?'OpenStreetMap · OpenFreeMap':'오프라인 노선도')}
  $('#track').disabled=true
- $('#track').onclick=()=>{actual=!actual;M.setLayoutProperty('rails','visibility',actual?'visible':'none');M.setLayoutProperty('routes','visibility',actual?'none':'visible');$('#track').textContent=actual?'계통별 색상':'실제 선로'}
+ $('#track').onclick=()=>{actual=!actual;$('#mapkey').hidden=actual;M.setLayoutProperty('rails','visibility',actual?'visible':'none');M.setLayoutProperty('routes','visibility',actual?'none':'visible');$('#track').textContent=actual?'계통별 색상':'실제 선로'}
  function init(){
  if(!root.isConnected)return
  try{
@@ -228,7 +238,7 @@ function mapView(){
  if(!root.isConnected)return
  try{
  const feature=(type,coordinates,properties)=>({type:'Feature',geometry:{type,coordinates},properties}),source=(id,features)=>M.addSource(id,{type:'geojson',data:{type:'FeatureCollection',features}})
- source('lines',G.map((x,i)=>feature('LineString',x.s.map(loc),{id:i,color:pal[i%8],name:x.n})).filter(f=>f.geometry.coordinates.length>1))
+ source('lines',G.map((x,i)=>feature('LineString',x.s.map(loc),{id:i,color:mapColor(i),name:x.n+(heatMap?' · '+percent(fullRate(x.a[day])):'')})).filter(f=>f.geometry.coordinates.length>1))
  source('stops',S.flatMap(([name],i)=>passenger(i)||signal(i)?[feature('Point',loc(i),{id:i,name,signal:signal(i),rank:major(i)?0:linked(i).length>1?1:2})]:[]))
  source('tracks',[feature('MultiLineString',tracks,{})])
  M.addLayer({id:'rails',type:'line',source:'tracks',layout:{visibility:'none'},paint:{'line-color':'#1a508e','line-width':['interpolate',['linear'],['zoom'],5,1,15,2.6]}})
@@ -253,13 +263,197 @@ function mapView(){
  let script=document.createElement('script');script.src='https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js';script.onload=init;script.onerror=fallback;document.head.append(script)
  }
 }
+const stationData=window.arnSnapshot?.stations||{},networkLog=window.arnSnapshot?.history||{}
+const panelNames=['혼잡도','역별 승하차','배차 이상','다이어 비교','기간별 실적','철도망 변천']
+let heatMap=false,panelIndex=0,rankKey=0,rankLine=-1,heatSort=0,heatQuery='',gapStation=null,gapDir=0,gapFactor=1.5,otherLine=-1,compareTime=480,compareSpan=60
+const opt=(v,l,b)=>'<option value="'+v+'" '+(b?'selected':'')+'>'+esc(l)+'</option>'
+const sel=(change,content,label)=>'<select aria-label="'+label+'" onchange="'+change+'">'+content+'</select>'
+const linesSelect=(idx,fn,all=false,arr=G)=>(sel(fn,(all?opt(-1,'전체 노선',idx<0):'')+arr.map(x=>opt(G.indexOf(x),x.n,idx===G.indexOf(x))).join(''),'노선 선택'))
+const routeSelect=()=>linesSelect(G.indexOf(g),'g=G[+this.value];gapStation=null;otherLine=-1;analysisView()')
+const infoTile=(l,v,s)=>'<article><div class="cap">'+l+'</div><div class="value">'+v+'</div><small>'+s+'</small></article>'
+const metric=(a,k)=>a?.[k]??0,fullRate=a=>a?.[3]>0?100*a[8]/a[3]:null
+const percent=n=>n==null?'—':n.toFixed(2)+'%',colRate=n=>n==null?'#f3f5f8':n===0?'#e1f5ef':n<2?'#99ddca':n<5?'#ffe0a2':n<10?'#ffad78':n<20?'#fb765e':'#b73341'
+const tab=(heads,body)=>'<div class="scroll atable"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>'+(body?'':'<p class="empty">해당 조건에 맞는 기록이 없습니다.</p>')+'</div>'
+const sec=(title,controls,body,hint='')=>'<section><div class="bar"><h2>'+title+'</h2><div class="row">'+controls+'</div></div>'+body+(hint?'<div class="hint">'+hint+'</div>':'')+'</section>'
+function showLine(i){g=G[i];gapStation=null;otherLine=-1;panelIndex=0;page=4;render();window.scrollTo(0,0)}
+function analysisView(){
+ $('#date').style.display=panelIndex>=4?'none':'flex'
+ $('#body').innerHTML='<div class="tools">'+panelNames.map((n,i)=>'<button class="'+(panelIndex==i?'on':'')+'" onclick="panelIndex='+i+';analysisView()">'+n+'</button>').join('')+'</div><div id="insights"></div>'
+ ;[crowding,stationRanking,gapAnalysis,compareDiagram,financial,expansion][panelIndex]()
+}
+function corridors(line,d){
+ const result=[],seen=new Set(),route=line.s.filter(passenger)
+ function add(i,j){
+  if(i===j)return
+  const k=[i,j].sort().join('-')
+  if(seen.has(k))return
+  seen.add(k)
+  const a=stationData[d]?.[i],b=stationData[d]?.[j]
+  if(!a?.[3]||!b?.[3])return
+  result.push({i,j,full:a[8]+b[8],total:a[3]+b[3],rate:100*(a[8]+b[8])/(a[3]+b[3]),shared:linked(i).length>1||linked(j).length>1})
+ }
+ for(const pattern of line.p){let stops=pattern.map(p=>p[0]).filter(passenger);stops.slice(1).forEach((j,k)=>add(stops[k],j))}
+ if(line.codes.some(n=>/내선순환|외선순환/.test(n))&&route.length>1)add(route[0],route.at(-1))
+ return result.sort((a,b)=>b.rate-a.rate||b.full-a.full)
+}
+function crowding(){
+ const a=g.a[day],r=fullRate(a),segments=r===null?[]:corridors(g,day),top=segments[0],label=x=>esc(S[x.i][0])+' ↔ '+esc(S[x.j][0])
+ const heatDays=days.filter(d=>d<=day).slice(-14).reverse(),peakByLine=G.map(x=>fullRate(x.a[day])==null?null:corridors(x,day)[0])
+ $('#insights').innerHTML=sec('노선별 혼잡도',routeSelect()+'<button onclick="pick('+G.indexOf(g)+')">다이어 열기</button><button onclick="heatMap=true;page=1;render()">혼잡 지도</button>',
+ '<div class="akpis">'+infoTile('만차 출발률',percent(r),'전체 출발 중 만차 비율')+infoTile('만차 출발',a?fmt(a[8])+'회':'—',a?'전체 '+fmt(a[3])+'회':'기록 없음')+infoTile('하루 승차',a?fmt(a[0])+'명':'—','환승 포함')+infoTile('최고 혼잡 구간 후보',top?label(top):'자료 부족',top?'양 끝 역 합산 '+percent(top.rate)+(top.shared?' · 타 노선 포함':''):'양 끝 역 출발 기록 필요')+'</div>',
+ '만차 출발률은 만차로 출발한 횟수를 전체 출발 횟수로 나눈 값입니다. 정원 대비 탑승률은 원본에 없습니다.'+(day===latest?' 선택일은 부분 집계입니다.':''))+
+ '<div class="duo">'+sec('구간별 혼잡 추정','<span class="tag">역 기준</span>',tab(['인접 여객역','만차 / 출발','합산 비율'],segments.map(x=>'<tr onclick="station('+x.i+')"><td>'+label(x)+(x.shared?' <small>혼합</small>':'')+'</td><td>'+fmt(x.full)+' / '+fmt(x.total)+'</td><td><b class="rate" style="border-color:'+colRate(x.rate)+'">'+percent(x.rate)+'</b></td></tr>').join('')),'두 역의 만차 출발 합계 ÷ 두 역의 전체 출발 합계입니다. 양방향을 포함하며 혼합 표시는 다른 계통도 정차하는 역입니다. 실제 구간 재차 인원은 알 수 없습니다.')+
+ sec('정차역별 만차 출발','<button onclick="rankLine=G.indexOf(g);panelIndex=1;analysisView()">승하차 순위</button>',tab(['역명','만차 출발','출발률'],g.s.filter(passenger).map(i=>{let b=stationData[day]?.[i],v=fullRate(b);return '<tr onclick="station('+i+')"><td>'+esc(S[i][0])+'</td><td>'+(b?fmt(b[8]):'—')+'</td><td><span class="rate" style="border-color:'+colRate(v)+'">'+percent(v)+'</span></td></tr>'}).join('')),'역 전체 실적입니다. 역을 선택하면 통합 시간표가 열립니다.')+'</div>'+
+ sec('노선별 혼잡도 히트맵','<input placeholder="노선 · 역 검색" id="heatquery" value="'+esc(heatQuery)+'">'+sel('heatSort=+this.value;heatRows()', ['만차 출발률순','만차 횟수순','승차 인원순','노선명순'].map((n,i)=>opt(i,n,i===heatSort)).join(''),'노선 정렬'),'<div class="scale">'+[0,1,2,5,10,20].map((n,i)=>'<span><i style="background:'+colRate(n)+'"></i>'+['0%','2% 미만','2~5%','5~10%','10~20%','20% 이상'][i]+'</span>').join('')+'</div><div id="heat"></div>','선택일부터 최근 14개 기록일을 역순으로 표시합니다. 구간 후보는 양 끝 역의 전체 출발 기준이며 *는 부분 집계입니다. 색상 구간은 표시용이며 빈 기록은 —로 구분합니다. 날짜별 칸을 선택하면 해당 노선과 날짜로 이동합니다.')
+ window.heatRows=()=>{
+ let arr=G.filter(x=>match(x,heatQuery)),score=x=>[fullRate(x.a[day]),x.a[day]?.[8],x.a[day]?.[0]][heatSort]??-1
+ arr.sort((a,b)=>heatSort===3?a.n.localeCompare(b.n):score(b)-score(a))
+ $('#heat').innerHTML=tab(['노선','만차 / 출발','최고 혼잡 구간 후보',...heatDays.map(d=>iso(d).slice(5)+(d===latest?'*':''))],arr.map(x=>{
+ let k=G.indexOf(x),a=x.a[day],peak=peakByLine[k]
+ return '<tr><td><button onclick="showLine('+k+')">'+esc(x.n)+'</button></td><td>'+(a?fmt(a[8])+' / '+fmt(a[3]):'—')+'</td><td>'+(peak?label(peak)+' <small>'+percent(peak.rate)+(peak.shared?' 혼합':'')+'</small>':'—')+'</td>'+heatDays.map(d=>{let v=fullRate(x.a[d]);return '<td><button title="'+esc(x.n)+' · '+iso(d)+' · '+percent(v)+'" style="background:'+colRate(v)+';color:'+(v>=20?'white':'#213548')+'" onclick="day='+d+';showLine('+k+')">'+(v==null?'—':v.toFixed(1)+'%')+'</button></td>'}).join('')+'</tr>'
+ }).join(''))
+ }
+ $('#heatquery').oninput=e=>{heatQuery=e.target.value;window.heatRows()};window.heatRows()
+}
+function stationRanking(){
+ const delta=D[day][0]-Object.values(stationData[day]||{}).reduce((s,v)=>s+v[0],0)
+ const warning=delta?'<div class="hint" style="color:#92400e;background:#fff6df">전체 역 승차 합계가 회사 기록보다 '+fmt(Math.abs(delta))+'명 '+(delta>0?'적습니다.':'많습니다.')+' 역별 집계값을 그대로 표시합니다.</div>':''
+ let options=['승차','추정 하차','승하차 합계','환승 도착','목적지 도착','장기 대기']
+ $('#insights').innerHTML=sec('역별 승하차 순위',linesSelect(rankLine,'rankLine=+this.value;stationRanking()',true)+sel('rankKey=+this.value;stationRanking()',options.map((n,i)=>opt(i,n+'순',i==rankKey)).join(''),'정렬 기준')+'<input id="rankq" placeholder="역 이름 검색">',warning+'<div id="stationrank"></div>','추정 하차 = 환승 도착 + 목적지 도착. 도보 환승과 집계 시점에 따라 실제 하차와 다를 수 있습니다. 노선 선택 시 해당 역 전체의 수치를 비교합니다.')
+ function fill(q){
+ let r=ids.filter(i=>stationData[day]?.[i]&&(rankLine<0||G[rankLine].s.includes(i))).map(i=>{let a=stationData[day][i];return {i,v:[a[0],a[11]+a[12],a[0]+a[11]+a[12],a[11],a[12],a[13]]}}).sort((a,b)=>b.v[rankKey]-a.v[rankKey])
+ let max=r[0]?.v[rankKey]||1
+ $('#stationrank').innerHTML=tab(['순위','역명',...options],r.map(({i,v},j)=>!stationName(i).includes(q)?'':'<tr onclick="station('+i+')"><td>'+(j+1)+'</td><td>'+esc(S[i][0])+'</td>'+v.map((n,k)=>'<td '+(rankKey===k?'style="font-weight:bold;background:linear-gradient(90deg,#ccf2ec '+100*n/max+'%,transparent 0)"':'')+'>'+fmt(n)+'</td>').join('')+'</tr>').join(''))
+ }
+ $('#rankq').oninput=e=>fill(e.target.value.trim());fill('')
+}
+
+function jumpDiagram(i,key,t){
+ g=G[i];selected=key;filter=-1;span=60;start=Math.max(0,Math.min(1380,Math.floor((t-600)/1800)*30));wide=false;page=2;render();window.scrollTo(0,0)
+}
+function detectGaps(line,st,dir,factor){
+ let rows=stationRows(st).filter(a=>a.x===line&&a.r.dir===dir&&a.dep!=null).sort((a,b)=>a.dep-b.dep)
+ let gaps=rows.slice(1).map((a,i)=>({a,prev:rows[i],gap:a.dep-rows[i].dep}))
+ let normal=gaps.map(x=>x.gap).filter(v=>v>0&&v<=7200).sort((a,b)=>a-b)
+ const median=normal.length?(normal[Math.floor(normal.length/2)]+normal[Math.floor((normal.length-1)/2)])/2:null
+ for(const x of gaps)x.flag=x.gap===0?'동시 출발':x.gap>7200?'장시간 공백':normal.length<3?'표본 부족':x.gap>=median*factor?'장간격':x.gap<=median/factor?'단간격':'정상'
+ return {gaps,median,rows}
+}
+let onlyFlags=true
+function gapAnalysis(){
+ let stops=g.s.filter(passenger),dirs=directions()
+ if(!stops.includes(gapStation))gapStation=gapDir?stops.at(-1):stops[0]
+ let {gaps,median,rows}=detectGaps(g,gapStation,gapDir,gapFactor)
+ let flags=gaps.filter(x=>!['정상','표본 부족'].includes(x.flag)),max=Math.max(0,...gaps.map(x=>x.gap))
+ let controls=routeSelect()+sel('gapDir=+this.value;gapStation=null;gapAnalysis()',dirs.map((d,i)=>opt(i,d,i===gapDir)).join(''),'방향')+sel('gapStation=+this.value;gapAnalysis()',stops.map(i=>opt(i,S[i][0],gapStation===i)).join(''),'출발역')+sel('gapFactor=+this.value;gapAnalysis()',[1.25,1.5,2,3].map(v=>opt(v,v+'배',gapFactor===v)).join(''),'이상 기준')
+ let bars=gaps.map((x,j)=>{let h=Math.min(118,Math.max(3,60*x.gap/(median||max||1)));return '<rect onclick="gapJump('+j+')" x="'+(18+x.a.dep/86400*960)+'" y="'+(132-h)+'" width="'+Math.min(12,Math.max(2,640/gaps.length))+'" height="'+h+'" fill="'+(x.flag==='정상'?'#17a99a':x.flag==='단간격'?'#438ae0':'#ef7348')+'"><title>'+tm(x.a.dep)+' · '+dur(x.gap)+' · '+x.flag+'</title></rect>'}).join('')
+ $('#insights').innerHTML=sec('계획 배차간격',controls,'<div class="akpis">'+infoTile('출발',rows.length+'회',esc(S[gapStation]?.[0]||'')+' 기준')+infoTile('간격 중앙값',median?dur(Math.round(median)):'—','0초 및 2시간 초과 제외')+infoTile('이상 후보',flags.length+'건','장시간 공백 포함')+infoTile('최대 간격',max?dur(max):'—','선택일 내 기록')+'</div><svg class="plot" viewBox="0 0 1000 165"><path stroke="#cbd5e1" d="M18 132H978 M18 72H978" stroke-dasharray="5 4"/>'+bars+Array.from({length:9},(_,i)=>'<text x="'+(18+i*120)+'" y="153" text-anchor="middle">'+pad(i*3)+'시</text>').join('')+'</svg>','주황은 긴 간격·동시 출발, 파랑은 짧은 간격, 청록은 정상입니다. 중앙값의 '+gapFactor+'배 이상 또는 1/'+gapFactor+' 이하를 표시합니다. 운휴·시간대별 계획 차이가 포함될 수 있습니다.')+
+ sec('출발 간격 목록','<button onclick="onlyFlags=!onlyFlags;gapAnalysis()">'+(onlyFlags?'전체 간격 보기':'이상만 보기')+'</button>',tab(['앞 열차','다음 열차','간격','구분','열차','도착역'],gaps.map((x,j)=>onlyFlags&&!flags.includes(x)?'':'<tr onclick="gapJump('+j+')"><td>'+tm(x.prev.dep)+'</td><td>'+tm(x.a.dep)+'</td><td><b>'+dur(x.gap)+'</b></td><td>'+x.flag+'</td><td>'+esc(T[x.a.r.id][1])+'</td><td>'+esc(x.a.to)+'</td></tr>').join('')),'행을 누르면 해당 열차의 다이어로 이동합니다. 실제 지연이나 신호 충돌을 판정하는 기능은 아닙니다.')
+ window.gapJump=j=>jumpDiagram(G.indexOf(g),gaps[j].a.r.key,gaps[j].a.dep)
+}
+function commonStations(a,b){return a.s.filter(i=>passenger(i)&&b.s.includes(i))}
+function compareDiagram(){
+ const choices=G.filter(x=>x!==g&&x.r.length&&commonStations(g,x).length>=2).sort((a,b)=>commonStations(g,b).length-commonStations(g,a).length)
+ if(!choices.includes(G[otherLine]))otherLine=G.indexOf(choices[0])
+ const h=G[otherLine],common=h?commonStations(g,h):[]
+ let controls=routeSelect()+(h?linesSelect(otherLine,'otherLine=+this.value;compareDiagram()',false,choices):'')
+ if(!h){$('#insights').innerHTML=sec('다이어 비교',controls,'<p class="empty">공통 여객역이 두 곳 이상인 다른 운행계통이 없습니다.</p>');return}
+ compareTime=Math.min(compareTime,1440-compareSpan)
+ const A=compareTime*60,B=A+compareSpan*60,H=Math.max(290,common.length*42),x=t=>145+900*(t-A)/(B-A),y=i=>40+(H-65)*i/(common.length-1),items=[]
+ let svg='<svg width="1070" height="'+H+'" viewBox="0 0 1070 '+H+'"><defs><clipPath id="joint"><rect x="145" y="30" width="900" height="'+(H-40)+'"/></clipPath></defs>'
+ for(let j=0;j<=10;j++){let t=A+j*(B-A)/10;svg+='<path d="M'+x(t)+' 29V'+(H-14)+'" stroke="#e0e6ef"/><text x="'+x(t)+'" y="18" text-anchor="middle">'+(t===86400?'24:00':tm(t,false))+'</text>'}
+ common.forEach((id,i)=>svg+='<text x="132" y="'+(y(i)+4)+'" text-anchor="end" onclick="station('+id+')">'+esc(S[id][0])+'</text><path d="M145 '+y(i)+'H1045" stroke="#dce3ed"/>')
+ svg+='<g clip-path="url(#joint)">'
+ const legend=[g,h].map((line,k)=>{
+ let count=0
+ for(const r of runs(line)){
+ const pts=r.path.filter(p=>common.includes(p[0]))
+ if(pts.length<2||r.s+pts[0][1]>=B||r.s+pts.at(-1)[2]<=A)continue
+ let d='',prev=null
+ for(const [st,b,e] of pts){const j=common.indexOf(st);d+=((prev===null||common.length>3&&Math.abs(prev-j)>common.length/2)?'M':'L')+x(r.s+b)+' '+y(j)+'H'+x(r.s+e);prev=j}
+ const key=items.push([G.indexOf(line),r.key,Math.max(A,r.s+pts[0][1])])-1
+ count++
+ svg+='<path class="jointline" d="'+d+'" stroke="'+colors[k]+'" stroke-width="2" fill="none" '+(k?'stroke-dasharray="6 3"':'')+' onclick="jointJump('+key+')"><title>'+esc(line.n)+' · '+esc(T[r.id][1])+' · '+tm(r.s+pts[0][1])+'</title></path>'
+ }
+ return '<b style="color:'+colors[k]+'">'+(k?'┄ ':'━ ')+esc(line.n)+' · '+count+'편</b>'
+ }).join('　')
+ svg+='</g></svg>'
+ window.jointJump=j=>jumpDiagram(...items[j])
+ $('#insights').innerHTML=sec('공통역 다이어 비교',controls,'<div class="controls"><div>'+legend+'</div><div class="row">'+sel('compareTime=+this.value;compareDiagram()',Array.from({length:1+(1440-compareSpan)/30},(_,j)=>opt(j*30,tm(j*1800,false),j*30===compareTime)).join(''),'시작 시간')+sel('compareSpan=+this.value;compareDiagram()',[30,60,120,240].map(v=>opt(v,v+'분',v===compareSpan)).join(''),'표시 범위')+'</div></div><div class="scroll compareplot">'+svg+'</div>',common.length+'개 공통역만 첫 번째 노선 순서로 연결합니다. 두 색은 노선을 구분하며 선의 교차가 실제 선로 공유나 충돌을 뜻하지 않습니다. 열차를 누르면 상세 다이어가 열립니다.')
+}
+let periods=null,financeLine=-1
+function financial(){
+ let n=days.length-1,k=Math.max(1,Math.min(7,Math.floor(n/2)))
+ if(!periods)periods=[days[Math.max(0,n-2*k)],days[Math.max(0,n-k-1)],days[Math.max(0,n-k)],days[Math.max(0,n-1)]]
+ let source=financeLine<0?D:G[financeLine].a
+ let ranges=[0,2].map(i=>days.filter(d=>d>=periods[i]&&d<=periods[i+1]&&source[d]))
+ let dates=[0,2].map((i,j)=>'<div class="row"><b style="color:'+colors[j]+'">'+(j?'B':'A')+'</b>'+[i,i+1].map(m=>sel('periods['+m+']=+this.value;financial()',days.map(d=>opt(d,iso(d)+(d===latest?'*':''),d===periods[m])).join(''),'기간 '+(m%2?'종료':'시작'))).join(' ~ ')+'</div>').join('')
+ let html='<div class="controls">'+dates+'</div>'
+ if(ranges.some(a=>!a.length))html+='<p class="empty">기간 순서와 선택 노선의 실적 유무를 확인하세요.</p>'
+ else{
+ const rows=['승차 인원','운임 수입','순현금흐름','열차 출발','환불','운행비','유지비','충돌','만차 출발','신호 대기(초)','보상','만차 출발률'].map((l,i)=>{
+ let total=ranges.map(a=>i===11?fullRate(a.reduce((p,d)=>p.map((v,j)=>v+source[d][j]),Array(11).fill(0))):a.reduce((s,d)=>s+source[d][i],0))
+ let mean=total.map((v,j)=>i===11?v:v/ranges[j].length),change=mean.includes(null)?null:mean[1]-mean[0]
+ let f=i===11?percent:[1,2,4,5,6,10].includes(i)?cash:fmt
+ return '<tr><td>'+l+'</td><td>'+f(total[0])+'</td><td>'+f(total[1])+'</td><td>'+(i===11?'—':f(mean[0]))+'</td><td>'+(i===11?'—':f(mean[1]))+'</td><td><b>'+(change===null?'—':(change>0?'+':'')+(i===11?change.toFixed(2)+'%p':f(change)))+'</b></td></tr>'
+ }).join('')
+ const max=Math.max(1,...ranges.flatMap(a=>a.map(d=>Math.abs(source[d][2]))))
+ html+='<div class="duo profit">'+ranges.map((a,j)=>'<div><b>'+(j?'B':'A')+' · 일별 순현금흐름</b>'+a.map(d=>'<div class="cashrow"><span>'+iso(d).slice(5)+'</span><div><i style="width:'+Math.abs(source[d][2])/max*100+'%;background:'+(source[d][2]<0?'#ca4551':colors[j])+'"></i></div><b>'+cash(source[d][2])+'</b></div>').join('')+'</div>').join('')+'</div>'+tab(['지표','A · '+ranges[0].length+'일','B · '+ranges[1].length+'일','A 일평균','B 일평균','일평균 차이 B−A'],rows)
+ }
+ $('#insights').innerHTML=sec('경영실적 비교',linesSelect(financeLine,'financeLine=+this.value;financial()',true).replace('전체 노선','회사 전체'),html,'기록이 있는 날만 집계합니다. *는 부분 집계입니다. 만차 출발률은 기간 합계 기준이며 차이는 퍼센트포인트입니다. 회사 순현금흐름에는 건설과 차량 구매가 포함됩니다.')
+}
+
+let networkAt=null,networkBase=null,region=0
+function topology(snapshot){
+ const nodes=new Set(),edges=new Map(),routes=new Set()
+ for(const [n,points] of snapshot.lines){
+ let prev=null
+ for(let k of points){
+ if(!snapshot.points[k])continue
+ nodes.add(k)
+ if(prev!==null&&prev!==k)edges.set([prev,k].sort().join(':'),[prev,k])
+ prev=k
+ }
+ routes.add(n)
+ }
+ return {nodes,edges,routes}
+}
+function expansion(){
+ let keys=Object.keys(networkLog).sort(),date=t=>t.slice(0,4)+'.'+t.slice(4,6)+'.'+t.slice(6),regions=['전체','한국','일본','수도권','간사이','도쿄']
+ if(!keys.length){$('#insights').innerHTML='<section class="empty">시간표 원본을 다시 불러오면 철도망 기록이 생성됩니다.</section>';return}
+ networkAt??=keys.length-1;networkBase??=Math.max(0,networkAt-1)
+ networkBase=Math.min(networkAt,networkBase)
+ let A=networkLog[keys[networkBase]],B=networkLog[keys[networkAt]],a=topology(A),b=topology(B),newNodes=[...b.nodes].filter(k=>!a.nodes.has(k)),newLines=[...b.routes].filter(k=>!a.routes.has(k)),removed=[...a.routes].filter(k=>!b.routes.has(k)),added=[...b.edges].filter(([k])=>!a.edges.has(k))
+ let coords=[...a.nodes].map(k=>A.points[k]).concat([...b.nodes].map(k=>B.points[k]))
+ let xs=coords.map(s=>s[1]),ys=coords.map(s=>s[2])
+ const [west,east,south,north]=[[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)],[126,130,34,38.5],[129,140.6,31.2,37.6],[126.4,127.6,36.95,38.05],[134.9,136.1,34.2,35.1],[139.35,140.18,35.32,35.95]][region]
+ let scale=Math.min(930/(east-west||1),415/(north-south||1)*.82)
+ function pos(p){return [490+(p[1]-(east+west)/2)*scale,230+((north+south)/2-p[2])*scale/.82]}
+ let svg='<svg viewBox="0 0 980 460" class="netplot">'
+ function edge(s,[i,j],color,width){svg+='<path stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" d="M'+pos(s.points[i]).join(' ')+'L'+pos(s.points[j]).join(' ')+'"><title>'+esc(s.points[i][0])+' ↔ '+esc(s.points[j][0])+'</title></path>'}
+ for(const [k,v] of a.edges)if(!b.edges.has(k))edge(A,v,'#e97350',3)
+ for(const [k,v] of b.edges)if(a.edges.has(k))edge(B,v,'#7891ae',2)
+ for(const [,v] of added)edge(B,v,'#008a70',4)
+ let occupied=[]
+ for(let k of [...newNodes,...[...b.nodes].filter(k=>a.nodes.has(k))]){
+ let p=B.points[k],[x,y]=pos(p),fresh=!a.nodes.has(k)
+ if(x<0||x>980||y<0||y>460)continue
+ let show=fresh||region>2||['서울','부산','대전','동대구','목포','하카타','나고야','신오사카','도쿄','히로시마','강릉','가나자와'].includes(p[0])
+ svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(fresh?4:1.6)+'" fill="'+(fresh?'#008a70':'#41607e')+'"><title>'+esc(p[0])+'</title></circle>'
+ if(show&&!occupied.some(([a,b])=>Math.abs(x-a)<79&&Math.abs(y-b)<17)){occupied.push([x,y]);svg+='<text x="'+(x+(x>880?-7:7))+'" text-anchor="'+(x>880?'end':'start')+'" y="'+(y+4)+'">'+esc(p[0])+'</text>'}
+ }
+ const chooseDate=(i,idx)=>sel(i?'networkAt=+this.value;expansion()':'networkBase=+this.value;expansion()',keys.slice(0,i?keys.length:networkAt+1).map((t,j)=>opt(j,date(t),j===idx)).join(''),i?'비교일':'기준일')
+ $('#insights').innerHTML=sec('철도망 변화',chooseDate(0,networkBase)+' → '+chooseDate(1,networkAt)+sel('region=+this.value;expansion()',regions.map((v,j)=>opt(j,v,region===j)).join(''),'지도 범위'),'<div class="akpis">'+infoTile('기록일',keys.length+'일','같은 날은 최신본')+infoTile('운행계통',b.routes.size+'개','추가 '+newLines.length+' · 제외 '+removed.length)+infoTile('정차 지점',fmt(b.nodes.size)+'곳','신규 '+newNodes.length+'곳 · 신호장 포함')+infoTile('인접역 연결',fmt(b.edges.size)+'개','추가 '+added.length+'개')+'</div><div class="controls">'+(keys.length>1?'<input aria-label="기록일 이동" type="range" min="0" max="'+(keys.length-1)+'" value="'+networkAt+'" onchange="networkAt=+this.value;expansion()">':'첫 기록입니다. 다른 날짜의 시간표가 추가되면 비교할 수 있습니다.')+'<b style="color:#008a70">신규 연결</b><b style="color:#516582">기존 연결</b><b style="color:#c45831">사라진 연결</b></div>'+svg+'</svg>','시간표 원본의 정차 순서를 연결한 도식입니다. 비영업 구간이나 실제 개통·폐선일은 판정하지 않습니다. 지표는 전체 철도망 기준입니다.')+
+ sec('변경 내역','',tab(['유형','대상'],[['계통 추가',newLines],['계통 제외',removed],['정차 지점 추가',newNodes.map(k=>B.points[k][0])],['신규 연결',added.map(([,v])=>v.map(k=>B.points[k][0]).join(' ↔ '))]].flatMap(([n,list])=>list.map(s=>'<tr><td>'+n+'</td><td>'+esc(s)+'</td></tr>')).join('')))
+}
+
 let timer;window.onresize=()=>{clearTimeout(timer);timer=setTimeout(()=>{if($('#chart'))draw()},150)}
 render()
 
 $('footer span').textContent='시간표 '+scheduleDate+' · 회계 '+iso(latest)+' · UTC+9'
 </script>
 <script>
-function parseTimetable(t,stamp){
+function parseTimetable(t,stamp,metaOnly=false){
  const C=k=>t.filter(x=>x.class===k),ss=C('Station'),tt=C('Train'),W=604800
  const S=ss.map(x=>[x.name,...x.lonlat]),T=tt.map(x=>[x.name,x.code]),G=[]
  const ids=new Map(ss.map((x,i)=>[x.id,i])),tr=new Map(tt.map((x,i)=>[x.id,i])),lines=new Map(),names=new Map(),patterns=new Map()
@@ -303,7 +497,7 @@ function parseTimetable(t,stamp){
   }
  }
  for(const g of G)g.r.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2])
- if(!S.length||!G.length||!T.length)throw Error('시간표 JSON에서 역, 노선 또는 열차를 찾지 못했습니다.')
+ if(!S.length||!G.length||(!metaOnly&&!T.length))throw Error('시간표 JSON에서 역, 노선 또는 열차를 찾지 못했습니다.')
  return {S,T,G,ids,lines,tracks:[],D:{},scheduleDate:stamp.slice(0,8)}
 }
 function parseGeo(o,f){
@@ -323,30 +517,32 @@ function parseGeo(o,f){
  }
 }
 function parseLedger(raw,stamp,ledger){
- const rows=raw.replace(/^\uFEFF/,'').split(/\r?\n/),head=rows.shift().split('\t')
- const keys='pax_boarded ticketing_fares cash_total trains_departures ticketing_refunds trains_running trains_maintenance trains_collisions train_departed_full trains_signal_stop_time ticketing_compensations'.split(' ')
+ const rows=raw.replace(/^\uFEFF/,'').split(/\r?\n(?=\d+\t(?:station|company|line|train)\t)/),head=rows.shift().split('\t')
+ const keys='pax_boarded ticketing_fares cash_total trains_departures ticketing_refunds trains_running trains_maintenance trains_collisions train_departed_full trains_signal_stop_time ticketing_compensations pax_reached_transfer pax_reached_destination pax_waited_too_long train_arrived_full'.split(' ')
  const [kind,id,period,date,...cols]=['kind','id','period','timestamp',...keys].map(n=>{let i=head.indexOf(n);if(i<0)throw Error('회계 TSV에 '+n+' 열이 없습니다.');return i})
  let company=0,line=0
  for(const row of rows){
-  const a=row.split('\t')
-  if(a[period]!=='daily'||!['line','company'].includes(a[kind]))continue
+  const a=row.split('\t');if(a.length>head.length)a.splice(2,1+a.length-head.length,a.slice(2,3+a.length-head.length).join(' '))
+  if(a[period]!=='daily'||!['line','company','station'].includes(a[kind]))continue
   const [y,m,d]=a[date].split('-').map(Number),day=Date.UTC(y,m-1,d)/86400000
   if(!Number.isInteger(day)||a.length<=Math.max(...cols))throw Error('회계 파일이 불완전합니다.')
-  const k=a[kind]==='company'?'company':'0x'+BigInt(a[id]).toString(16)
-  if(k==='company')company++;else line++
+  const k=a[kind]==='company'?'company':(a[kind]==='station'?'s':'')+'0x'+BigInt(a[id]).toString(16)
+  if(k==='company')company++;else if(a[kind]==='line')line++
   const group=ledger[day]??={}
   if(group[k]&&group[k][0]>stamp)continue
-  const v=cols.map(c=>Math.round(Number(a[c])))
+  const v=cols.map(c=>Math.round(Number(a[c]||0)))
   if(!v.every(Number.isFinite))throw Error('회계 금액을 읽을 수 없습니다.')
   group[k]=[stamp,v]
  }
  if(!company||!line)throw Error('일별 회사 또는 노선 기록이 누락되었습니다.')
 }
 function mergeLedger(o,ledger){
+ o.stations={};o.stationIDs=[...o.ids.keys()]
  for(const [d,rows] of Object.entries(ledger)){
   if(!rows.company)continue
   o.D[d]=rows.company[1]
   for(const [id,[stamp,v]] of Object.entries(rows)){
+   if(id.startsWith('s0x')){const i=o.ids.get(id.slice(1));if(i!==undefined)(o.stations[d]??={})[i]=v;continue}
    let g=o.lines.get(id)?.g
    if(!g)continue
    if(!g.a[d])g.a[d]=v.slice()
@@ -357,7 +553,11 @@ function mergeLedger(o,ledger){
  if(!Object.keys(o.D).length)throw Error('회계 TSV 파일이 필요합니다.')
  return o
 }
-async function readARN(files,ledger,progress){
+function networkOf(o){
+ const keys=[...o.ids.keys()]
+ return {points:Object.fromEntries(keys.map((k,i)=>[k,o.S[i]])),lines:o.G.map(x=>[x.n,x.s.map(i=>keys[i])])}
+}
+async function readARN(files,ledger,progress,snapshots={}){
  const byType={Accounting:[],Timetable:[]}
  let geo
  for(const f of files){
@@ -376,6 +576,22 @@ async function readARN(files,ledger,progress){
   await progress('회계 기록을 합치고 있습니다. '+(i+1)+' / '+byType.Accounting.length)
   parseLedger(await f.text(),stamp,ledger)
  }
+ o.history={}
+ const past=byType.Timetable.slice(0,-1)
+ for(const [file,stamp] of past){
+  if(stamp.slice(0,8)===timetable[1].slice(0,8))continue
+  const date=stamp.slice(0,8)
+  if(!snapshots[stamp]){
+   await progress('이전 철도망을 읽고 있습니다. '+date)
+   const meta=JSON.parse(await file.text()).filter(x=>x.class==='Station'||x.class==='Line')
+   const old=parseTimetable(meta,stamp,true)
+   snapshots[stamp]=networkOf(old)
+  }
+  o.history[date]=snapshots[stamp]
+ }
+ const current=networkOf(o)
+ snapshots[timetable[1]]=current
+ for(const [stamp,v] of Object.entries(snapshots).sort())if(stamp<=timetable[1])o.history[stamp.slice(0,8)]=v
  return mergeLedger(o,ledger)
 }
 
@@ -405,9 +621,10 @@ async function load(files,handle=null){
   const ledgerKey=remote&&!handle&&!manual?'pages-ledger':'ledger'
   const ledger=await get(ledgerKey)||{}
   const progress=s=>{note(s);return new Promise(r=>setTimeout(r,20))}
-  const data=await readARN(files,ledger,progress)
+  const snapshots=await get(ledgerKey+'-networks')||{}
+  const data=await readARN(files,ledger,progress,snapshots)
   let saved=true
-  try{await cache('readwrite',ledgerKey,ledger);if(!remote)await cache('readwrite','directory',handle)}catch{saved=false}
+  try{await cache('readwrite',ledgerKey,ledger);await cache('readwrite',ledgerKey+'-networks',snapshots);if(!remote)await cache('readwrite','directory',handle)}catch{saved=false}
   window.arnSnapshot=data
   document.body.classList.remove('starting')
   el('raw').remove()
