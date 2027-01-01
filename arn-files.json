@@ -1,0 +1,14 @@
+---
+layout: null
+---
+{"version":"{{ site.time | date: '%s' }}","files":[
+{%- assign first_item = true -%}
+{%- for f in site.static_files -%}
+{%- assign folder = f.path | split: '/' -%}
+{%- if folder[-2] == 'data' and f.name contains 'Asia Railroad Network' -%}
+{%- unless first_item -%},{%- endunless -%}
+{"name":{{ f.name | jsonify }}}
+{%- assign first_item = false -%}
+{%- endif -%}
+{%- endfor -%}
+]}
