@@ -1038,6 +1038,20 @@ async function catalog(){
  }
  return files
 }
+// GitHub Pages는 페이지를 10분간 캐시한다. 방문할 때 새 버전을 확인해, 이전 버전이 열렸으면 한 번만 다시 읽는다
+const parts=[el('application').textContent,document.currentScript.textContent]
+async function refresh(){
+ const mark='arn-refresh'
+ try{
+  if(Date.now()-Number(sessionStorage.getItem(mark)||0)<60000)return
+  const r=await fetch(location.href.split('#')[0],{cache:'no-cache'})
+  if(!r.ok)return
+  const html=(await r.text()).replace(/\r\n?/g,'\n')
+  if(!html.includes('id="application"')||parts.every(t=>html.includes(t)))return
+  sessionStorage.setItem(mark,Date.now());location.reload()
+ }catch{}
+}
+if(remote)refresh()
 if(remote&&!manual){
  state('data 폴더에서 파일 목록을 읽고 있습니다.')
  load(null)
