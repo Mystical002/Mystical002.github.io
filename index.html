@@ -63,7 +63,8 @@ function render(){clearMap();hide();
  if(page==3)return accounts()
  $('#body').innerHTML='<div class="grid '+(wide?'wide':'')+'"><section><div class="bar"><div class="row"><h2>운행 다이어</h2>　'+route()+'</div><div class="legend" id="legend"></div></div><div class="controls"><div class="row"><button aria-label="이전 시간대" onclick="move(-1)">‹</button><select id="time" aria-label="시작 시각" onchange="start=+this.value;draw()"></select><b id="to"></b><button aria-label="다음 시간대" onclick="move(1)">›</button></div><div class="row"><select aria-label="표시 범위" onchange="span=+this.value;start=Math.min(start,1440-span);draw()">'+[30,60,120,240,720,1440].map(v=>'<option value="'+v+'" '+(span==v?'selected':'')+'>'+(v<60?'30분':v/60+'시간')+'</option>').join('')+'</select><button aria-label="다이어 확대 또는 복원" onclick="wide=!wide;render()">'+icon(9)+(wide?'복원':'확대')+'</button></div></div><div id="chart"></div><div class="hint" id="hint"></div></section><section><div class="bar"><h2>열차 상세</h2><span class="tag" id="dir"></span></div><div class="detail"></div></section></div>'+(page===0?'<section id="watch"><p class="empty">혼잡도를 계산하고 있습니다.</p></section>':'')+'<section id="summary"></section>'
  draw();summary()
- if(page===0)setTimeout(()=>{if(page===0&&$('#watch'))watchList()},30)
+ if(page===0&&crowdCache)watchList()
+ else if(page===0)setTimeout(()=>{if(page===0&&$('#watch'))watchList()},30)
 }
 function move(k){start=Math.min(1440-span,Math.max(0,start+k*span));draw()}
 function runs(source=g){let gLine=source;
@@ -688,7 +689,59 @@ function expansion(){
 }
 
 let timer;window.onresize=()=>{clearTimeout(timer);timer=setTimeout(()=>{if($('#chart'))draw()},150)}
-render()
+// 브라우저 이전·다음(마우스 엄지버튼, Alt+←/→, 모바일 뒤로 가기) 지원
+const trail=(()=>{
+ const box=$('dialog')
+ let now=null,top=0,wait=false
+ const view=()=>({page,panel:page===4?panelIndex:0,line:page===2||page===4&&[0,2,3].includes(panelIndex)?g.n:'',day,metric:useWait?2:useEstimate?1:0,heat:page===1&&heatMap})
+ const aux=()=>({line:g.n,start,span,filter,wide,selected,gapStation,gapDir,rankLine,rankKey,top})
+ const board=()=>!box.open?'':box.className==='board'&&focusStation!=null?'s'+focusStation+'|'+S[focusStation][0]:'modal'
+ const take=()=>({arn:1,view:view(),board:board(),aux:aux()})
+ const same=(a,b)=>JSON.stringify(a.view)===JSON.stringify(b.view)
+ const put=(how,v)=>{try{history[how](v,'')}catch{}now=v}
+ function keep(){top=scrollY;if(now&&!wait&&same(now,take())&&now.board===board())put('replaceState',{...take(),under:now.under})}
+ function sync(){
+  if(wait||!now)return
+  const next=take()
+  if(same(now,next)&&now.board===next.board)return
+  // 창만 닫았으면 기록을 더하지 않고 창을 열기 전으로 돌아간다
+  if(same(now,next)&&now.board&&!next.board&&now.under){wait=true;history.back();return}
+  next.under=!!next.board&&(same(now,next)&&!now.board)
+  // 검색창에서 역을 고르면 검색창 기록을 역 시간표로 바꿔, 이전 버튼 한 번에 닫히게 한다
+  if(same(now,next)&&now.board==='modal'&&next.board){next.under=now.under;put('replaceState',next);return}
+  put('pushState',next)
+ }
+ const later=()=>setTimeout(sync,0)
+ function open(v){
+  const a=v.aux,line=G.find(x=>x.n===(v.view.line||a.line))
+  const showing=now&&same(now,v)
+  if(box.open)box.close()
+  if(!showing){
+   if(line)g=line
+   page=v.view.page;panelIndex=page===4?v.view.panel:panelIndex;day=days.includes(v.view.day)?v.view.day:day
+   useWait=v.view.metric===2;useEstimate=v.view.metric===1;if(page===1)heatMap=v.view.heat
+   ;({start,span,filter,wide,selected,gapStation,gapDir,rankLine,rankKey}=a)
+   if(rankLine>=G.length)rankLine=-1
+   render();scrollTo(0,a.top||0)
+  }
+  const m=/^s(\d+)\|([\s\S]*)$/.exec(v.board);if(m&&S[m[1]]?.[0]===m[2])station(+m[1])
+  now=v
+ }
+ function start_(){
+  try{history.scrollRestoration='manual'}catch{}
+  const old=history.state
+  if(old?.arn)try{open(old);if(board()!==old.board)put('replaceState',take());return}catch{}
+  render();put('replaceState',take())
+ }
+ addEventListener('click',keep,true);addEventListener('change',keep,true)
+ addEventListener('click',later);addEventListener('change',later);box.addEventListener('close',later)
+ addEventListener('popstate',e=>{
+  if(!e.state?.arn){wait=false;return}
+  wait=true;open(e.state);setTimeout(()=>{wait=false},0)
+ })
+ return {begin:start_}
+})()
+trail.begin()
 
 $('footer span').textContent='시간표 '+scheduleDate+' · 회계 '+iso(latest)+' · UTC+9'
 </script>
