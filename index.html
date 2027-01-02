@@ -1324,11 +1324,30 @@ const setLive=(w,speed=live.speed)=>{live.base=((w%week)+week)%week;live.at=perf
 let fleetRuns=null
 function allRuns(){
  if(fleetRuns)return fleetRuns
- const out=[];G.forEach((g,gi)=>{const dirs=g.p.map(path=>path.slice(1).reduce((s,a,i)=>s+Math.sign(g.s.indexOf(a[0])-g.s.indexOf(path[i][0])),0)>=0?0:1);for(const [b,id,p] of g.r)out.push({b,end:g.p[p].at(-1)[2],id,g,gi,path:g.p[p],dir:dirs[p]})})
+ const out=[];G.forEach((g,gi)=>{const dirs=g.p.map(path=>path.slice(1).reduce((s,a,i)=>s+Math.sign(g.s.indexOf(a[0])-g.s.indexOf(path[i][0])),0)>=0?0:1);for(const [b,id,p,,c,lead=0] of g.r)out.push({c,b,lead,p,end:g.p[p].at(-1)[2],id,g,gi,path:g.p[p],dir:dirs[p]})})
+ /* 시간표의 한 운행은 마지막 역에서 끝나고 첫 역으로 들어가는 길은 다음 운행에 이어진다. 순환선이나 종점 앞에서 열차가 사라지지 않도록
+    같은 편성의 다음 운행 첫 역까지 잇고, 종점에서는 다음 출발까지 서 있게 한다 */
+ const sets=new Map();for(const r of out){const a=sets.get(r.id);a?a.push(r):sets.set(r.id,[r])}
+ for(const l of sets.values()){l.sort((a,b)=>a.b-b.b);l.forEach((r,i)=>{
+  const n=l[(i+1)%l.length],go=((n.b-r.b)%week+week)%week||week,last=r.path.at(-1),into=n.path[0][0],at=go-n.lead
+  if(n.c===r.c&&into!==last[0]&&at>last[1]&&at-last[1]<7200){const d=Math.max(0,Math.min(30,at-last[1]-30));r.path=[...r.path.slice(0,-1),[last[0],last[1],last[1]+d],[into,at,at]];r.end=at}
+  if(r.path.at(-1)[0]===into&&go>r.end)r.end=Math.min(go-.01,r.end+1800)
+ })}
  return fleetRuns=out
 }
 // 역 사이 경로는 처음 필요할 때 조금씩 찾는다. 찾기 전에는 직선으로 잇는다
-const ways=new Map(),todo=[]
+const ways=new Map(),todo=[],routes=arnSnapshot.routes
+// 노선이 실제로 지나는 선로(ARN_publish.py가 시간표의 승강장과 거리로 맞춘 것)를 점 목록으로 편다
+const spotOn=(l,v)=>{const k=Math.min(l.length-2,Math.floor(v/100)),f=v/100-k,a=l[k],b=l[k+1];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+function unfold(r){
+ const out=[];for(let i=0;i<r.length;i+=3){const l=tracks[r[i]],a=r[i+1],b=r[i+2];out.push(spotOn(l,a));if(a<b)for(let k=Math.floor(a/100)+1;k*100<b;k++)out.push(l[k]);else for(let k=Math.ceil(a/100)-1;k*100>b;k--)out.push(l[k]);out.push(spotOn(l,b))}
+ return out
+}
+function route(c,a,b){ // 노선 번호 c가 a역에서 b역까지 지나는 길. 모르면 null
+ const i=routes?.line[c]?.[a+':'+b];if(i==null)return null
+ const k='r'+i;let w=ways.get(k);if(!w){const p=unfold(routes.path[i]);w={p,cum:cumOf(p),real:true};ways.set(k,w)}return w
+}
+const pathOf=(c,a,b)=>route(c,a,b)||way(a,b)
 function way(a,b){
  const k=a+':'+b;let w=ways.get(k);if(w)return w
  const p=[loc(a),loc(b)];w={p,cum:[0,dist(...p)]};ways.set(k,w);todo.push([a,b,w]);return w
@@ -1345,8 +1364,8 @@ function locate(w){ // 지금 달리는 모든 열차의 위치
  for(const r of allRuns()){
   let t=w-r.b;if(t<0)t+=week;if(t>r.end)continue
   const P=r.path;let i=0;while(i<P.length-1&&t>=P[i+1][1])i++
-  const halt=t<=P[i][2]||i===P.length-1,o={r,i,halt,t,w,key:r.gi+'-'+r.id+'-'+r.b,color:r.color??=trainColor(r.g)}
-  if(halt){const [x,y]=loc(P[i][0]);o.x=x;o.y=y}else Object.assign(o,onWay(way(P[i][0],P[i+1][0]),ease(t-P[i][2],P[i+1][1]-P[i][2])))
+  const last=i===P.length-1,halt=t<=P[i][2]||last,o={r,i,halt,t,w,key:'t'+r.id,color:r.color??=trainColor(r.g)}
+  if(halt){const on=(last?null:route(r.c,P[i][0],P[i+1][0])?.p[0])||(i?route(r.c,P[i-1][0],P[i][0])?.p.at(-1):null)||loc(P[i][0]);o.x=on[0];o.y=on[1]}else Object.assign(o,onWay(pathOf(r.c,P[i][0],P[i+1][0]),ease(t-P[i][2],P[i+1][1]-P[i][2])))
   out.push(o)
  }
  return out
@@ -1360,7 +1379,7 @@ const where=(o,c=callsOf(o))=>o.halt?c[o.i].n+(o.i===c.length-1?' 도착':' 정�
 let now=[],frameId=0,lastSide=0,L_=null
 function livePage(){
  cancelAnimationFrame(frameId)
- $('#body').innerHTML='<section><div class="bar"><div class="row clockrow"><b id="lclock"></b><span class="tag" id="lmode"></span></div><div class="row">'+btn('lnow','지금 시각')+btn('lback','−10분')+btn('lfwd','＋10분')+pickr('lday',[...'월화수목금토일'].map((v,i)=>[i,v+'요일']),0,'요일')+'<input type="time" data-c="ltime" aria-label="시각">'+pickr('lspeed',[[0,'멈춤'],[1,'실제 속도'],[10,'10배'],[60,'60배'],[300,'300배']],live.base==null?1:live.speed,'재생 속도')+'</div></div><div class="controls"><div class="row">'+pickr('lline',[[-1,'전체 노선'],...G.map((x,i)=>x.r.length?[i,x.n]:null).filter(Boolean)],live.line,'노선')+'</div><div class="row places">'+[['전체',-1],['수도권',126.98,37.54],['부산',129.05,35.16],['오사카',135.49,34.7],['나고야',136.9,35.15],['도쿄',139.73,35.68]].map(([n,x,y])=>btn('lplace',n,'data-x="'+x+'" data-y="'+(y||0)+'"')).join('')+'</div></div><div class="livegrid"><div id="livemap"></div><div id="liveside"></div></div><div class="hint">시간표로 계산한 계획 위치입니다. 게임에서 생긴 지연은 반영되지 않습니다. 역 사이는 가장 짧은 선로를 따라 움직이므로 실제 운행 선로와 다를 수 있습니다.<span id="lstat"></span></div></section>'
+ $('#body').innerHTML='<section><div class="bar"><div class="row clockrow"><b id="lclock"></b><span class="tag" id="lmode"></span></div><div class="row">'+btn('lnow','지금 시각')+btn('lback','−10분')+btn('lfwd','＋10분')+pickr('lday',[...'월화수목금토일'].map((v,i)=>[i,v+'요일']),0,'요일')+'<input type="time" data-c="ltime" aria-label="시각">'+pickr('lspeed',[[0,'멈춤'],[1,'실제 속도'],[10,'10배'],[60,'60배'],[300,'300배']],live.base==null?1:live.speed,'재생 속도')+'</div></div><div class="controls"><div class="row">'+pickr('lline',[[-1,'전체 노선'],...G.map((x,i)=>x.r.length?[i,x.n]:null).filter(Boolean)],live.line,'노선')+'</div><div class="row places">'+[['전체',-1],['수도권',126.98,37.54],['부산',129.05,35.16],['오사카',135.49,34.7],['나고야',136.9,35.15],['도쿄',139.73,35.68]].map(([n,x,y])=>btn('lplace',n,'data-x="'+x+'" data-y="'+(y||0)+'"')).join('')+'</div></div><div class="livegrid"><div id="livemap"></div><div id="liveside"></div></div><div class="hint">시간표로 계산한 계획 위치입니다. 게임에서 생긴 지연은 반영되지 않습니다. '+(routes?'열차는 시간표의 승강장과 거리로 맞춘 선로 위를 달리며, 맞추지 못한 일부 구간은 가장 짧은 선로로 그립니다.':'역 사이는 가장 짧은 선로를 따라 움직이므로 실제 운행 선로와 다를 수 있습니다.')+'<span id="lstat"></span></div></section>'
  const M=L_=pmap($('#livemap'),{view:live.view,under:(c,m)=>{if(live.line>=0)lineRoute(c,m);drawStations(c,m)},over:drawTrains,click:(x,y)=>{const o=hitTrain(x,y);if(o){live.sel=o.key;live.follow=true;side(true);M.top();return}const i=nearStation(M,x,y);if(i>=0)return station(i);live.sel=null;live.follow=false;side(true);M.top()},hover:(x,y,e)=>{const o=hitTrain(x,y);if(o)tip(e,'<b>'+esc(nameOf(o))+'</b><br>'+esc(codeOf(o))+', '+esc(where(o)));else hide();return !!o||nearStation(M,x,y)>=0}})
  M.onmove=()=>{live.follow=false}
  if(!live.view)M.fit([[126.3,32.5],[140.2,38]])
@@ -1375,7 +1394,14 @@ function livePage(){
  }
  frameId=requestAnimationFrame(step)
 }
-function lineRoute(c,M){const g=G[live.line],col=trainColor(g),seen=new Set();for(const p of patterns(g).slice(0,12))for(let j=1;j<p.path.length;j++){const a=p.path[j-1][0],b=p.path[j][0],k=Math.min(a,b)+':'+Math.max(a,b);if(seen.has(k))continue;seen.add(k);strokePath(c,M,way(a,b).p,col,5)}}
+const lineWayMemo=new Map()
+function lineWays(gi){ // 한 노선의 열차가 지나는 모든 길
+ if(lineWayMemo.has(gi))return lineWayMemo.get(gi)
+ const out=new Set(),seen=new Set()
+ for(const r of allRuns()){if(r.gi!==gi)continue;const c=r.c,q=r.path,k=c+'|'+r.p+'|'+q.length;if(seen.has(k))continue;seen.add(k);for(let j=1;j<q.length;j++){const a=q[j-1][0],b=q[j][0];out.add(route(c,a,b)||way(Math.min(a,b),Math.max(a,b)))}}
+ const list=[...out];lineWayMemo.set(gi,list);return list
+}
+function lineRoute(c,M){for(const w of lineWays(live.line))strokePath(c,M,w.p,trainColor(G[live.line]),M.k>.05?8:5)}
 const mine=o=>live.line<0||o.r?.gi===live.line
 function drawTrains(c,M){
  const big=M.k>.008,r=big?7:M.k>.002?4.5:3,used=[];let sel=null
@@ -1408,16 +1434,16 @@ function side(force){
 }
 // 한 노선의 열차를 역 목록 옆에 세운다. 왼쪽은 상행, 오른쪽은 하행
 function strip(box,top){
- const g=G[live.line],st=g.s.filter(i=>passenger(i)),row=new Map(st.map((s,k)=>[s,k*2])),cells=new Map(),col=trainColor(g),dirs=directions(g);let n=0
- for(const o of now){if(o.r?.gi!==live.line)continue;n++;const a=row.get(o.r.path[o.i][0]),b=row.get(o.r.path[Math.min(o.i+1,o.r.path.length-1)][0]);if(a==null)continue;const at=o.halt||b==null?a:Math.abs(a-b)>st.length&&st.length>3?a+(a?1:0):Math.min(a,b)+1+2*Math.floor(Math.abs(a-b)/4),k=at+':'+o.r.dir;(cells.get(k)||cells.set(k,[]).get(k)).push(o)}
+ const g=G[live.line],ring=g.codes.some(c=>/내선순환|외선순환/.test(c)),st=g.s.filter(i=>passenger(i)),row=new Map(st.map((s,k)=>[s,k*2])),cells=new Map(),col=trainColor(g),dirs=directions(g);let n=0
+ for(const o of now){if(o.r?.gi!==live.line)continue;n++;const a=row.get(o.r.path[o.i][0]),b=row.get(o.r.path[Math.min(o.i+1,o.r.path.length-1)][0]);if(a==null)continue;const at=o.halt||b==null?a:Math.abs(a-b)>st.length&&st.length>3?ring?st.length*2-1:a+(a?1:0):Math.min(a,b)+1+2*Math.floor(Math.abs(a-b)/4),k=at+':'+o.r.dir;(cells.get(k)||cells.set(k,[]).get(k)).push(o)}
  const cell=(r,d)=>'<td class="d'+d+'">'+(cells.get(r+':'+d)||[]).map(o=>'<button data-a="ltrain" data-k="'+o.key+'" style="--c:'+col+'" title="'+esc(codeOf(o))+'">'+(d?'▲':'▼')+' '+esc(S[o.r.path.at(-1)[0]][0])+'행</button>').join('')+'</td>'
- box.innerHTML='<div class="trainhead" style="--c:'+col+'"><div class="row"><b>'+esc(g.n)+'</b>'+btn('lall','전체 보기')+'</div><p>'+n+'편성 운행 중</p></div><div class="scroll strip"><table style="--c:'+col+'"><thead><tr><th>'+dirs[1]+'</th><th>역</th><th>'+dirs[0]+'</th></tr></thead><tbody>'+st.map((s,k)=>'<tr>'+cell(k*2,1)+'<td class="st">'+esc(S[s][0])+'</td>'+cell(k*2,0)+'</tr>'+(k<st.length-1?'<tr class="gap">'+cell(k*2+1,1)+'<td class="rail"></td>'+cell(k*2+1,0)+'</tr>':'')).join('')+'</tbody></table></div>';box.querySelector('.scroll').scrollTop=top
+ box.innerHTML='<div class="trainhead" style="--c:'+col+'"><div class="row"><b>'+esc(g.n)+'</b>'+btn('lall','전체 보기')+'</div><p>'+n+'편성 운행 중</p></div><div class="scroll strip"><table style="--c:'+col+'"><thead><tr><th>'+dirs[1]+'</th><th>역</th><th>'+dirs[0]+'</th></tr></thead><tbody>'+st.map((s,k)=>'<tr>'+cell(k*2,1)+'<td class="st">'+esc(S[s][0])+'</td>'+cell(k*2,0)+'</tr>'+(k<st.length-1||ring?'<tr class="gap">'+cell(k*2+1,1)+'<td class="rail"></td>'+cell(k*2+1,0)+'</tr>':'')).join('')+(ring?'<tr><td class="d1"></td><td class="st">'+esc(S[st[0]][0])+'</td><td class="d0"></td></tr>':'')+'</tbody></table></div>';box.querySelector('.scroll').scrollTop=top
 }
 const focusLine=i=>{live.line=i;live.sel=null;live.follow=false;$('[data-c=lline]').value=i;side(true);if(i>=0)L_.fit(G[i].s.map(loc));else L_.fit([[126.3,32.5],[140.2,38]])}
 Object.assign(A_,{lnow(){live.base=null;live.speed=1;$('[data-c=lspeed]').value=1;side(true)},lback(){setLive(liveTime()-600);side(true)},lfwd(){setLive(liveTime()+600);side(true)},
  lplace(d){live.follow=false;if(+d.x<0)L_.fit([[126.3,32.5],[140.2,38]]);else{L_.k=.006;L_.go(+d.x,+d.y)}},lclose(){live.sel=null;live.follow=false;side(true)},lfollow(){live.follow=!live.follow;side(true)},lall:()=>focusLine(-1),lpick:d=>focusLine(+d.i),
  ltrain(d){live.sel=d.k;live.follow=true;const o=now.find(a=>a.key===d.k);if(o)L_.go(o.x,o.y,.006);side(true)},
- ldia(){const o=now.find(a=>a.key===live.sel);if(!o)return;const w=liveTime(),wd=Math.floor(w/86400),d=days.filter(x=>dow(x)===wd).at(-1);if(d)day=d;let s=(o.r.b-wd*86400+week)%week;if(s>86400)s-=week;jumpDiagram(o.r.gi,o.r.id+'-'+s+'-'+o.r.g.p.indexOf(o.r.path),w%86400)}})
+ ldia(){const o=now.find(a=>a.key===live.sel);if(!o)return;const w=liveTime(),wd=Math.floor(w/86400),d=days.filter(x=>dow(x)===wd).at(-1);if(d)day=d;let s=(o.r.b-wd*86400+week)%week;if(s>86400)s-=week;jumpDiagram(o.r.gi,o.r.id+'-'+s+'-'+o.r.p,w%86400)}})
 Object.assign(C_,{lline:v=>focusLine(+v),lspeed(v){setLive(liveTime(),+v);side(true)},lday(v){const w=liveTime();setLive(+v*86400+w%86400);side(true)},ltime(v){const w=liveTime();setLive(Math.floor(w/86400)*86400+clockSec(v));side(true)}})
 VIEWS.push({s:1,n:'열차 위치',p:9,t:'시간표로 계산한 열차의 현재 위치'})
 const before=render,beforeFrame=frame
@@ -1443,7 +1469,7 @@ function parseTimetable(t,stamp,metaOnly=false){
   if(!g){g={n,s:[],a:{},r:[],p:[],codes:[]};names.set(n,g);G.push(g);patterns.set(g,new Map())}
   const s=x.stops.map(a=>ids.get(a.station_id)??-1)
   if(!g.s.length||x.name.includes('(하행)'))g.s=[...new Set(s.filter(a=>a>=0))]
-  lines.set(x.id,{g,s});g.codes.push(x.name);if(x.color)colors[n]??='#'+x.color.slice(-6)
+  lines.set(x.id,{g,s,c:x.id});g.codes.push(x.name);if(x.color)colors[n]??='#'+x.color.slice(-6)
  }
  for(const q of C('Schedule')){
   const trains=new Map()
@@ -1452,7 +1478,7 @@ function parseTimetable(t,stamp,metaOnly=false){
    if(!trains.has(h.id))continue
    for(const r of h.runs){
     if(!lines.has(r.line_id))continue
-    const {g,s}=lines.get(r.line_id),ps=patterns.get(g),raw=r.arrival_departure,times=[],seq=[]
+    const {g,s,c}=lines.get(r.line_id),ps=patterns.get(g),raw=r.arrival_departure,times=[],seq=[]
     if(raw.length){const o=ops[g.n]??=[0,new Set()];o[0]++;o[1].add(trains.get(h.id))}
     for(let i=0;i<raw.length/2;i++){
      const a=s[(i+r.enter_stop_idx)%s.length]
@@ -1467,7 +1493,7 @@ function parseTimetable(t,stamp,metaOnly=false){
      if(path.length<2)return
      const key=JSON.stringify(path)
      if(!ps.has(key)){ps.set(key,g.p.length);g.p.push(path)}
-     g.r.push([(b+q.tz_delta_s+W)%W,trains.get(h.id),ps.get(key),home])
+     g.r.push([(b+q.tz_delta_s+W)%W,trains.get(h.id),ps.get(key),home,c,times[i*2+1]-times[i*2]])
     }
     const home=seq[0] // 이 편성이 왕복을 시작한 역
     let start=0
@@ -1594,7 +1620,7 @@ async function readPack(base,progress,part=false){
  }
  await progress('운행 데이터를 내려받고 있습니다.')
  const dayKeys=Object.keys(list.days),past=list.showHistory.filter(k=>k!==list.timetable.slice(0,8))
- const [core,tracks,ledger,stations,old,now,rails,registry]=await Promise.all([get(list.core),get(list.tracks),get(list.accounts),Promise.all(dayKeys.map(k=>get(list.days[k]))),Promise.all(past.map(k=>get(list.history[k]))),get(list.history[list.timetable.slice(0,8)]),list.rails?get(list.rails):null,list.lines?get(list.lines):null])
+ const [core,tracks,ledger,stations,old,now,rails,registry,routes]=await Promise.all([get(list.core),get(list.tracks),get(list.accounts),Promise.all(dayKeys.map(k=>get(list.days[k]))),Promise.all(past.map(k=>get(list.history[k]))),get(list.history[list.timetable.slice(0,8)]),list.rails?get(list.rails):null,list.lines?get(list.lines):null,list.routes?get(list.routes):null])
  await progress('운행 계획을 펼치고 있습니다.')
  const meta=x=>[...x.stations.map(([id,name,lonlat])=>({class:'Station',id,name,lonlat})),...x.lines.map(([id,name,stops,color])=>({class:'Line',id,name,color,stops:stops.map(station_id=>({station_id}))}))]
  const all={fleet:Object.fromEntries(core.trains.filter(x=>x[3]).map(x=>[x[0],x[3]]))}
@@ -1608,7 +1634,7 @@ async function readPack(base,progress,part=false){
   return {id,runs}
  })}))
  const o=parseTimetable([...meta(core),...core.trains.map(([id,name,code])=>({class:'Train',id,name,code})),...schedules],list.timetable)
- o.tracks=tracks;o.history=history;o.rails=rails
+ o.tracks=tracks;o.routes=routes;o.history=history;o.rails=rails
  o.history[list.timetable.slice(0,8)]=networkOf(o);keepPastLines(o,registry)
  return mergeLedger(o,all)
 }
