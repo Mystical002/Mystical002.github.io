@@ -59,7 +59,7 @@
   },
   "20290128": {
    "file": "history/20290128.json.gz",
-   "v": "d7daf446527e"
+   "v": "b50fa0cd1f15"
   }
  },
  "showHistory": [
@@ -92,7 +92,7 @@
  },
  "capacity": {
   "file": "capacity.json.gz",
-  "v": "ecb658b91247"
+  "v": "9d77a052bb53"
  },
  "routes": {
   "file": "routes.json.gz",

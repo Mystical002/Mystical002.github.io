@@ -1534,7 +1534,8 @@ function parseTimetable(t,stamp,metaOnly=false){
  }
  for(const q of C('Schedule')){
   const trains=new Map()
-  for(const [k,list] of Object.entries(q.trains))for(const h of list)if(tr.has(k))trains.set(h,tr.get(k))
+  // 한 근무에 편성이 둘 이상 배정되면 맡은 근무가 적은 편성의 것으로 본다
+  for(const [k,list] of Object.entries(q.trains).sort((a,b)=>b[1].length-a[1].length))for(const h of list)if(tr.has(k))trains.set(h,tr.get(k))
   for(const h of q.shifts){
    if(!trains.has(h.id))continue
    for(const r of h.runs){
