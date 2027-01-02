@@ -164,6 +164,45 @@ dialog input{width:100%;margin:16px 0 10px;min-height:48px;font-size:16px}#choic
  #heat td:first-child button{white-space:normal;line-height:1.3}footer span{margin-left:0}
  dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding:calc(18px + env(safe-area-inset-top)) 16px 16px}dialog.board{width:100vw}#choices{height:calc(100dvh - 180px)}#list{max-height:none}.boardctrl select{flex:1 1 42%}
 }
+/* 열차 위치 */
+.livegrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 24px}
+.pmap{position:relative;background:#e6edf3;height:max(440px,calc(100vh - 330px));overflow:hidden}
+.pmap canvas,.pbase{position:absolute;inset:0;width:100%;height:100%}
+.pbase{visibility:hidden}
+.pmap.live .pbase{visibility:visible}
+.pmap canvas{touch-action:none}
+.pmap canvas:first-of-type{pointer-events:none}
+.credit{position:absolute;right:0;bottom:0;background:#ffffffc9;padding:1px 6px;font-size:11px}
+.credit:empty{display:none}
+.credit a{color:#294e77}
+.tog{color:var(--mute);font-weight:550}
+.tog[aria-pressed=true],[data-a=mode][aria-pressed=true]{background:var(--c,var(--blue))!important;border-color:var(--c,var(--blue));color:#fff}
+.clockrow b{font-size:26px;font-weight:800;letter-spacing:-.04em;min-width:200px}
+.trainhead{border-top:8px solid var(--c);padding:12px 0}
+.trainhead.plain{border-top:0;padding-top:0}
+.trainhead .row{justify-content:space-between}
+.trainhead .row b{font-size:17px}
+.trainhead h3{font-size:22px;letter-spacing:-.03em;margin:10px 0 2px}
+.trainhead p{font-size:14px}
+.trainhead .row:last-child{justify-content:flex-start;margin-top:10px}
+#liveside{display:flex;flex-direction:column;height:max(440px,calc(100vh - 330px));min-height:0}
+#liveside .scroll{max-height:none;flex:1;min-height:0;border-top:1px solid var(--line)}
+.calls td{padding:8px 8px;white-space:normal}
+.calls td:first-child:not([colspan]):before{content:'';display:none}
+.calls tr.gone td{color:#94a1b0}
+.calls tr.here td{background:var(--tint);font-weight:700}
+.calls .between td{background:var(--c)!important;color:#fff;font-weight:700;padding:3px 8px;font-size:12px;text-align:left}
+.strip td,.strip th{border:0;padding:0 4px;text-align:center!important}
+.strip th{padding:8px 4px}
+.strip tbody tr:hover td{background:none}
+.strip .st{font-weight:650;padding:3px 6px;white-space:normal;width:96px;border:2px solid var(--c);border-radius:6px;font-size:13px}
+.strip .gap td{height:20px}
+.strip .rail{background:linear-gradient(var(--c),var(--c)) center/5px 100% no-repeat!important}
+.strip button{min-height:24px;padding:0 7px;font-size:12px;border:0;background:var(--c)!important;color:#fff;margin:1px;border-radius:4px}
+.strip .d1{text-align:right!important;width:37%}
+.strip .d0{text-align:left!important;width:37%}
+@media(max-width:1240px){.plangrid,.livegrid{grid-template-columns:minmax(0,1fr)}#liveside{margin-top:16px;height:auto;max-height:560px}}
+@media(max-width:720px){.pmap{height:56vh}}
 </style><body class="starting"><div id="raw"><section><div class="tag arnmark big"><svg class="arnlogo" viewBox="0 0 176 53" role="img" aria-label="ARN"><mask id="arnOpen" maskUnits="userSpaceOnUse" x="-20" y="0" width="220" height="52"><path fill="#fff" d="M-20 0H200V52H-20Z"/><path stroke="#000" stroke-width="3" d="M-20 34.5H200"/></mask><g transform="translate(11 0) skewX(-12)" fill="none" stroke-width="12"><path mask="url(#arnOpen)" stroke="#0a4aa6" d="M8 52V21A13 13 0 0 1 21 8H38V52M8 34.5H38M56 52V8H76A13.25 13.25 0 0 1 76 34.5H56M73 32 91 59M108 52V8H125A13 13 0 0 1 138 21V52"/><path stroke="#12a594" d="M144 34.5H164"/></g></svg><small>Asia Railroad Network</small></div><h1>철도 운영 데이터 열기</h1><p>NIMBY Rails에서 내보낸 원본이 있는 <b>data</b> 폴더를 선택하세요. 게임의 저장 폴더를 직접 선택해도 됩니다.</p><ul><li>철도망　Asia Railroad Network.json</li><li>시간표　Timetable Export … .json</li><li>회계　　Accounting Export … .tsv</li></ul><p>가장 최근 시간표와 모든 회계 파일을 합쳐 표시합니다. 이전 회계 파일도 폴더에 보관하세요.</p><div class="row"><button id="raw-reopen" hidden>이전 폴더 열기</button><button id="raw-pick">폴더 선택</button><button id="raw-files">파일 여러 개 선택</button></div><input type="file" id="raw-dir" webkitdirectory multiple hidden><input type="file" id="raw-file" accept=".json,.tsv,.geojson" multiple hidden><p role="status" id="raw-note">파일은 이 기기에서 처리됩니다.</p></section></div>
 <aside id="side"><strong class="arnmark"><svg class="arnlogo" viewBox="0 0 176 53" role="img" aria-label="ARN"><mask id="arnSide" maskUnits="userSpaceOnUse" x="-20" y="0" width="220" height="52"><path fill="#fff" d="M-20 0H200V52H-20Z"/><path stroke="#000" stroke-width="3" d="M-20 34.5H200"/></mask><g transform="translate(11 0) skewX(-12)" fill="none" stroke-width="12"><path mask="url(#arnSide)" stroke="#0a4aa6" d="M8 52V21A13 13 0 0 1 21 8H38V52M8 34.5H38M56 52V8H76A13.25 13.25 0 0 1 76 34.5H56M73 32 91 59M108 52V8H125A13 13 0 0 1 138 21V52"/><path stroke="#12a594" d="M144 34.5H164"/></g></svg><small>Asia Railroad Network</small></strong><nav aria-label="전체 메뉴"></nav><button id="info">데이터 정보</button></aside>
 <header id="top"><strong class="arnmark"><svg class="arnlogo" viewBox="0 0 176 53" role="img" aria-label="ARN"><mask id="arnTop" maskUnits="userSpaceOnUse" x="-20" y="0" width="220" height="52"><path fill="#fff" d="M-20 0H200V52H-20Z"/><path stroke="#000" stroke-width="3" d="M-20 34.5H200"/></mask><g transform="translate(11 0) skewX(-12)" fill="none" stroke-width="12"><path mask="url(#arnTop)" stroke="#0a4aa6" d="M8 52V21A13 13 0 0 1 21 8H38V52M8 34.5H38M56 52V8H76A13.25 13.25 0 0 1 76 34.5H56M73 32 91 59M108 52V8H125A13 13 0 0 1 138 21V52"/><path stroke="#12a594" d="M144 34.5H164"/></g></svg><small>Asia Railroad Network</small></strong><div class="head"><h1></h1><p id="subtitle"></p></div><button id="find-all" onclick="stationSearch()" aria-label="노선, 역 검색"></button><label id="date"></label><button id="infoTop" aria-label="데이터 정보" onclick="$('#info').click()"></button></header>
@@ -1166,6 +1205,226 @@ const trail=(()=>{
  })
  return {begin:start_}
 })()
+// ─── 열차 위치. 다른 화면과 이름이 섞이지 않게 묶어 둔다 ───
+if(!window.arnExtended)(()=>{
+const clock=s=>tm(Math.round(s)),mins=s=>{s=Math.round(s);return s<3600?dur(s):Math.floor(s/3600)+'시간'+(s%3600?' '+dur(s%3600).replace(/^0분 /,''):'')}
+const clockSec=t=>{const m=/^(\d+):(\d+)(?::(\d+))?/.exec(t||'');return m?m[1]*3600+m[2]*60+(+m[3]||0):0}
+const dist=(a,b)=>{const c=Math.cos((a[1]+b[1])/2*Math.PI/180)*111320;return Math.hypot((a[0]-b[0])*c,(a[1]-b[1])*111320)}
+const length=p=>{let m=0;for(let i=1;i<p.length;i++)m+=dist(p[i-1],p[i]);return m}
+// 게임에서 검정에 가까운 색을 쓴 노선은 운영사 색으로 바꾼다
+const trainColor=g=>{const c=arnSnapshot.colors?.[g.n];if(!c)return lineColor(g);const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));if(Math.max(...v)<70||Math.min(...v)>215)return lineColor(g)
+ // 밝은 색은 흰 글자와 지도 위에서 읽히도록 어둡게 한다
+ const lum=v.map(x=>(x/255)**2.2).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0),f=lum>.24?(.24/lum)**(1/2.2):1;return '#'+v.map(x=>Math.round(x*f).toString(16).padStart(2,'0')).join('')}
+let finder=null;const rails=new Map()
+function rail(a,b){
+ finder??=railFinder(tracks,new Map(S.map((s,i)=>[i,[s[1],s[2]]])))
+ const flip=a>b,k=flip?b+':'+a:a+':'+b
+ if(!rails.has(k)){const p=finder(Math.min(a,b),Math.max(a,b));rails.set(k,p&&p.length>1?p:null)}
+ const p=rails.get(k);return p&&flip?[...p].reverse():p
+}
+const patternMemo=new Map()
+function patterns(g){ // 정차역 순서가 같은 운행을 한 패턴으로 묶는다
+ if(patternMemo.has(g))return patternMemo.get(g)
+ const m=new Map()
+ for(const [b,,p] of g.r){const path=g.p[p],k=path.map(a=>a[0]).join();let o=m.get(k);if(!o)m.set(k,o={key:k,n:0,by:new Map(),starts:[]});o.n++;o.by.set(p,(o.by.get(p)||0)+1);o.starts.push(b)}
+ const list=[...m.values()].map(o=>{
+  const path=g.p[[...o.by].sort((a,b)=>b[1]-a[1])[0][0]],day1=o.starts.filter(b=>b<86400).sort((a,b)=>a-b),gaps=day1.slice(1).map((b,i)=>b-day1[i]).filter(x=>x>30&&x<14400).sort((a,b)=>a-b)
+  const mid=gaps[gaps.length>>1],even=gaps.filter(x=>Math.abs(x-mid)<=Math.max(30,mid*.1)).length>=gaps.length*.7
+  // 간격이 고르지 않으면 중앙값 대신 평균을 쓴다
+  return {...o,path,day1,head:gaps.length?even?mid:Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length/60)*60||60:3600,label:S[path[0][0]][0]+' → '+S[path.at(-1)[0]][0]}
+ }).sort((a,b)=>b.n*b.path.length-a.n*a.path.length)
+ patternMemo.set(g,list);return list
+}
+// ─── 지도: 선로를 캔버스에 직접 그려 인터넷 없이도 쓴다. 연결되면 배경지도를 아래에 깐다 ───
+const WORLD=4e7,OX=(132+180)/360,merc=y=>.5-Math.log(Math.tan(Math.PI/4+y*Math.PI/360))/(2*Math.PI),OY=merc(36)
+const wx=x=>((x+180)/360-OX)*WORLD,wy=y=>(merc(y)-OY)*WORLD,lon=u=>(u/WORLD+OX)*360-180,lat=v=>{const n=Math.PI*(1-2*(v/WORLD+OY));return 180/Math.PI*Math.atan(Math.sinh(n))}
+let trackTiles=null,landPath=null
+function buildTracks(){
+ if(trackTiles)return
+ const m=new Map(),T=40000;trackTiles=[]
+ for(const l of tracks){
+  const pts=l.map(([x,y])=>[wx(x),wy(y)]),k=Math.floor(pts[0][0]/T)+':'+Math.floor(pts[0][1]/T)
+  let t=m.get(k);if(!t){m.set(k,t={fine:new Path2D(),rough:new Path2D(),b:[1e9,1e9,-1e9,-1e9]});trackTiles.push(t)}
+  pts.forEach(([x,y],i)=>{t.fine[i?'lineTo':'moveTo'](x,y);if(!i)t.rough.moveTo(x,y);else if(i===pts.length-1||i%6===0)t.rough.lineTo(x,y);t.b[0]=Math.min(t.b[0],x);t.b[1]=Math.min(t.b[1],y);t.b[2]=Math.max(t.b[2],x);t.b[3]=Math.max(t.b[3],y)})
+ }
+ landPath=new Path2D();let x=0,y=0
+ const at=()=>[wx(x/66+125.6),wy(38.9-y/81)]
+ for(const ring of LAND.split('z')){const c=ring.match(/[Ml]?-?\d+/g);if(!c)continue;const n=ring.match(/-?\d+/g).map(Number);for(let i=0;i<n.length;i+=2){if(!i){x=n[0];y=n[1];landPath.moveTo(...at())}else{x+=n[i];y+=n[i+1];landPath.lineTo(...at())}}landPath.closePath()}
+}
+let liveMap=null
+function pmap(host,{under,over,click,hover,view}){
+ buildTracks();liveMap?.stop()
+ host.classList.add('pmap');host.innerHTML='<div class="pbase"></div><canvas></canvas><canvas></canvas><div class="evobtn"><button aria-label="확대">＋</button><button aria-label="축소">−</button></div><small class="credit"></small>'
+ const [c1,c2]=host.querySelectorAll('canvas'),g1=c1.getContext('2d'),g2=c2.getContext('2d'),on=new Map()
+ const M={k:view?.k||.0006,x:view?.x||0,y:view?.y||0,W:0,H:0,stop,fit,paint,top,px:(x,y)=>[(wx(x)-M.x)*M.k+M.W/2,(wy(y)-M.y)*M.k+M.H/2],world:(px,py)=>[lon((px-M.W/2)/M.k+M.x),lat((py-M.H/2)/M.k+M.y)],go:(x,y,k)=>{M.x=wx(x);M.y=wy(y);if(k)M.k=Math.max(M.k,k);paint()}}
+ let dead=false,base=null,queued=false,moved=0
+ function size(){const r=Math.min(2,devicePixelRatio||1);M.W=host.clientWidth;M.H=host.clientHeight;for(const c of [c1,c2]){c.width=M.W*r;c.height=M.H*r}M.r=r}
+ function paint(){if(queued||dead)return;queued=true;requestAnimationFrame(()=>{queued=false;if(!dead)draw()})}
+ const cam=c=>c.setTransform(M.k*M.r,0,0,M.k*M.r,(M.W/2-M.x*M.k)*M.r,(M.H/2-M.y*M.k)*M.r)
+ function draw(){
+  g1.setTransform(1,0,0,1,0,0);g1.clearRect(0,0,c1.width,c1.height);cam(g1)
+  if(base?.ready)base.map.jumpTo({center:[lon(M.x),lat(M.y)],zoom:Math.log2(M.k*WORLD/512)})
+  else if(M.k>.004){g1.fillStyle='#f6f8fa';g1.fillRect(M.x-M.W/M.k,M.y-M.H/M.k,2*M.W/M.k,2*M.H/M.k)}else{g1.fillStyle='#f8fafb';g1.fill(landPath,'evenodd');g1.strokeStyle='#d3dce5';g1.lineWidth=1/M.k;g1.stroke(landPath)}
+  const a=M.x-M.W/2/M.k,b=M.y-M.H/2/M.k,c=M.x+M.W/2/M.k,d=M.y+M.H/2/M.k
+  g1.strokeStyle=M.k<.004?'#aab8c7':'#8fa0b2';g1.lineWidth=(M.k<.004?.8:1.1)/M.k
+  for(const t of trackTiles)if(t.b[0]<c&&t.b[2]>a&&t.b[1]<d&&t.b[3]>b)g1.stroke(M.k<.01?t.rough:t.fine)
+  g1.setTransform(M.r,0,0,M.r,0,0);under?.(g1,M);top()
+ }
+ function top(){if(dead)return;g2.setTransform(1,0,0,1,0,0);g2.clearRect(0,0,c2.width,c2.height);g2.setTransform(M.r,0,0,M.r,0,0);over?.(g2,M)}
+ function fit(pts,max=.06){const xs=pts.map(p=>wx(p[0])),ys=pts.map(p=>wy(p[1]));if(!xs.length)return;const a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);M.x=(a+b)/2;M.y=(c+d)/2;M.k=Math.min(max,(M.W-90)/(b-a||1),(M.H-90)/(d-c||1));paint()}
+ function zoom(f,px=M.W/2,py=M.H/2){const k=Math.max(.0002,Math.min(1.5,M.k*f)),q=1/M.k-1/k;M.x+=(px-M.W/2)*q;M.y+=(py-M.H/2)*q;M.k=k;paint()}
+ const spot=e=>{const r=c2.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+ c2.onwheel=e=>{e.preventDefault();zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0028),...spot(e))}
+ c2.onpointerdown=e=>{if(!on.size)moved=0;on.set(e.pointerId,spot(e));c2.setPointerCapture(e.pointerId)}
+ c2.onpointermove=e=>{
+  const now=spot(e),was=on.get(e.pointerId);if(!was){const h=hover?.(...now,e);c2.style.cursor=h?'pointer':'';return}
+  const other=[...on].find(([id])=>id!==e.pointerId)?.[1];on.set(e.pointerId,now);moved+=Math.hypot(now[0]-was[0],now[1]-was[1])
+  if(other){const gap=p=>Math.hypot(p[0]-other[0],p[1]-other[1])||1;zoom(gap(now)/gap(was),...other)}
+  else if(moved>4){M.x-=(now[0]-was[0])/M.k;M.y-=(now[1]-was[1])/M.k;M.onmove?.();paint()}
+ }
+ c2.onpointerup=e=>{on.delete(e.pointerId);if(moved<=4&&!on.size)click?.(...spot(e),e)};c2.onpointercancel=e=>on.delete(e.pointerId);c2.onpointerleave=()=>hide()
+ const [plus,minus]=host.querySelectorAll('.evobtn button');plus.onclick=()=>zoom(1.8);minus.onclick=()=>zoom(1/1.8)
+ const watch=new ResizeObserver(()=>{if(!dead&&host.clientWidth){size();draw()}});watch.observe(host);size()
+ function stop(){dead=true;watch.disconnect();base?.map?.remove();if(liveMap===M)liveMap=null}
+ const init=()=>{if(dead)return;try{
+  const map=new maplibregl.Map({container:host.querySelector('.pbase'),style:'https://tiles.openfreemap.org/styles/positron',interactive:false,attributionControl:false,fadeDuration:0});base={map,ready:false}
+  map.once('load',()=>{if(dead)return;base.ready=true;host.classList.add('live');host.querySelector('.credit').innerHTML='<a href="https://openfreemap.org/">OpenFreeMap</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>';paint()})
+ }catch{base=null}}
+ if(window.maplibregl)init();else if(navigator.onLine){
+  if(!$('#mlcss')){const l=document.createElement('link');l.id='mlcss';l.rel='stylesheet';l.href='https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css';document.head.append(l)}
+  const s=document.createElement('script');s.src='https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js';s.onload=init;document.head.append(s)
+ }
+ liveMap=M;draw();return M
+}
+const strokePath=(c,M,path,color,w,dash=[])=>{c.beginPath();path.forEach((p,i)=>{const q=M.px(p[0],p[1]);i?c.lineTo(...q):c.moveTo(...q)});c.strokeStyle=color;c.lineWidth=w;c.lineJoin=c.lineCap='round';c.setLineDash(dash);c.stroke();c.setLineDash([])}
+const label=(c,t,x,y,size=12.5,color='#20394f')=>{c.font='700 '+size+'px "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif';c.lineWidth=4;c.lineJoin='round';c.strokeStyle='#fff';c.strokeText(t,x,y);c.fillStyle=color;c.fillText(t,x,y)}
+// 역 표시. 겹치는 이름은 정차 노선이 많은 역부터 남긴다
+const busy=new Map();G.forEach(g=>g.s.forEach(i=>busy.set(i,(busy.get(i)||0)+1)));const order=[...ids].sort((a,b)=>(busy.get(b)||0)-(busy.get(a)||0))
+function drawStations(c,M,skip=()=>false){
+ const used=[],big=M.k>.01;let shown=0
+ for(const i of order){
+  const [x,y]=M.px(S[i][1],S[i][2]);if(x<-20||y<-20||x>M.W+20||y>M.H+20||skip(i))continue
+  const clash=used.some(([a,b])=>Math.abs(a-x)<74&&Math.abs(b-y)<19),name=!clash&&shown<70
+  if(!name&&!big)continue
+  c.beginPath();c.arc(x,y,big?4:2.6,0,7);c.fillStyle='#fff';c.fill();c.strokeStyle='#5b6d80';c.lineWidth=1.5;c.stroke()
+  if(name){used.push([x,y]);shown++;c.textAlign='left';label(c,S[i][0],x+7,y-5,12,'#44566a')}
+ }
+}
+const nearStation=(M,px,py,r=11)=>{let b=-1,d=r;for(const i of ids){const [x,y]=M.px(S[i][1],S[i][2]),e=Math.hypot(x-px,y-py);if(e<d){d=e;b=i}}return b}
+const A_={},C_={} // data-a: 누르기, data-c: 값 바꾸기
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(b&&!b.disabled&&A_[b.dataset.a])A_[b.dataset.a](b.dataset,b,e)})
+document.addEventListener('change',e=>{const b=e.target.closest?.('[data-c]');if(b&&C_[b.dataset.c])C_[b.dataset.c](b.value,b.dataset,b)})
+const btn=(a,t,x='',cls='')=>'<button data-a="'+a+'" '+x+(cls?' class="'+cls+'"':'')+'>'+t+'</button>'
+const pickr=(c,list,v,lab,x='')=>'<select data-c="'+c+'" aria-label="'+lab+'" '+x+'>'+list.map(([a,b])=>opt(a,b,String(a)===String(v))).join('')+'</select>'
+// ─── 열차 위치 ───
+const live={base:null,at:0,speed:1,line:-1,sel:null,follow:false,view:null}
+const weekNow=()=>{const d=Date.now()/1000+32400;return ((Math.floor(d/86400)+3)%7)*86400+d%86400}
+const liveTime=()=>live.base==null?weekNow():(((live.base+(performance.now()-live.at)/1000*live.speed)%week)+week)%week
+const setLive=(w,speed=live.speed)=>{live.base=((w%week)+week)%week;live.at=performance.now();live.speed=speed}
+let fleetRuns=null
+function allRuns(){
+ if(fleetRuns)return fleetRuns
+ const out=[];G.forEach((g,gi)=>{const dirs=g.p.map(path=>path.slice(1).reduce((s,a,i)=>s+Math.sign(g.s.indexOf(a[0])-g.s.indexOf(path[i][0])),0)>=0?0:1);for(const [b,id,p] of g.r)out.push({b,end:g.p[p].at(-1)[2],id,g,gi,path:g.p[p],dir:dirs[p]})})
+ return fleetRuns=out
+}
+// 역 사이 경로는 처음 필요할 때 조금씩 찾는다. 찾기 전에는 직선으로 잇는다
+const ways=new Map(),todo=[]
+function way(a,b){
+ const k=a+':'+b;let w=ways.get(k);if(w)return w
+ const p=[loc(a),loc(b)];w={p,cum:[0,dist(...p)]};ways.set(k,w);todo.push([a,b,w]);return w
+}
+const cumOf=p=>{const c=[0];for(let i=1;i<p.length;i++)c.push(c[i-1]+dist(p[i-1],p[i]));return c}
+function digWays(ms){const t=performance.now();while(todo.length&&performance.now()-t<ms){const [a,b,w]=todo.pop(),p=rail(a,b);if(p){w.p=p;w.cum=cumOf(p)}}}
+function onWay({p,cum},f){
+ const m=cum.at(-1)*f;let lo=1,hi=cum.length-1;while(lo<hi){const c=lo+hi>>1;cum[c]<m?lo=c+1:hi=c}
+ const u=(m-cum[lo-1])/(cum[lo]-cum[lo-1]||1),a=p[lo-1],b=p[lo];return {x:a[0]+(b[0]-a[0])*u,y:a[1]+(b[1]-a[1])*u,h:Math.atan2(-(b[1]-a[1]),(b[0]-a[0])*Math.cos(a[1]*Math.PI/180))}
+}
+const ease=(t,T)=>{const r=Math.min(T/2,45),v=1/(T-r);return t<r?v*t*t/2/r:t>T-r?1-v*(T-t)**2/2/r:v*(t-r/2)} // 출발과 도착 때 가감속
+function locate(w){ // 지금 달리는 모든 열차의 위치
+ const out=[]
+ for(const r of allRuns()){
+  let t=w-r.b;if(t<0)t+=week;if(t>r.end)continue
+  const P=r.path;let i=0;while(i<P.length-1&&t>=P[i+1][1])i++
+  const halt=t<=P[i][2]||i===P.length-1,o={r,i,halt,t,w,key:r.gi+'-'+r.id+'-'+r.b,color:r.color??=trainColor(r.g)}
+  if(halt){const [x,y]=loc(P[i][0]);o.x=x;o.y=y}else Object.assign(o,onWay(way(P[i][0],P[i+1][0]),ease(t-P[i][2],P[i+1][1]-P[i][2])))
+  out.push(o)
+ }
+ return out
+}
+// 열차마다 같은 모양으로 읽는 정차역 목록 [이름, 도착, 출발, 정차 여부]
+function callsOf(o){
+ const t0=o.w-o.t;return o.r.path.map(([i,a,b])=>({n:S[i][0],a:t0+a,d:t0+b,stop:true,i}))
+}
+const nameOf=o=>o.r.g.n,codeOf=o=>T[o.r.id][1],modelOf=o=>T[o.r.id][0]
+const where=(o,c=callsOf(o))=>o.halt?c[o.i].n+(o.i===c.length-1?' 도착':' 정차 중'):c[o.i].n+' → '+c[o.i+1].n
+let now=[],frameId=0,lastSide=0,L_=null
+function livePage(){
+ cancelAnimationFrame(frameId)
+ $('#body').innerHTML='<section><div class="bar"><div class="row clockrow"><b id="lclock"></b><span class="tag" id="lmode"></span></div><div class="row">'+btn('lnow','지금 시각')+btn('lback','−10분')+btn('lfwd','＋10분')+pickr('lday',[...'월화수목금토일'].map((v,i)=>[i,v+'요일']),0,'요일')+'<input type="time" data-c="ltime" aria-label="시각">'+pickr('lspeed',[[0,'멈춤'],[1,'실제 속도'],[10,'10배'],[60,'60배'],[300,'300배']],live.base==null?1:live.speed,'재생 속도')+'</div></div><div class="controls"><div class="row">'+pickr('lline',[[-1,'전체 노선'],...G.map((x,i)=>x.r.length?[i,x.n]:null).filter(Boolean)],live.line,'노선')+'</div><div class="row places">'+[['전체',-1],['수도권',126.98,37.54],['부산',129.05,35.16],['오사카',135.49,34.7],['나고야',136.9,35.15],['도쿄',139.73,35.68]].map(([n,x,y])=>btn('lplace',n,'data-x="'+x+'" data-y="'+(y||0)+'"')).join('')+'</div></div><div class="livegrid"><div id="livemap"></div><div id="liveside"></div></div><div class="hint">시간표로 계산한 계획 위치입니다. 게임에서 생긴 지연은 반영되지 않습니다. 역 사이는 가장 짧은 선로를 따라 움직이므로 실제 운행 선로와 다를 수 있습니다.<span id="lstat"></span></div></section>'
+ const M=L_=pmap($('#livemap'),{view:live.view,under:(c,m)=>{if(live.line>=0)lineRoute(c,m);drawStations(c,m)},over:drawTrains,click:(x,y)=>{const o=hitTrain(x,y);if(o){live.sel=o.key;live.follow=true;side(true);M.top();return}const i=nearStation(M,x,y);if(i>=0)return station(i);live.sel=null;live.follow=false;side(true);M.top()},hover:(x,y,e)=>{const o=hitTrain(x,y);if(o)tip(e,'<b>'+esc(nameOf(o))+'</b><br>'+esc(codeOf(o))+', '+esc(where(o)));else hide();return !!o||nearStation(M,x,y)>=0}})
+ M.onmove=()=>{live.follow=false}
+ if(!live.view)M.fit([[126.3,32.5],[140.2,38]])
+ now=locate(liveTime());side(true);let last=0
+ const step=ts=>{
+  if(page!==9||L_!==M||!$('#livemap'))return
+  frameId=requestAnimationFrame(step);if(document.hidden||ts-last<(live.speed>1&&live.base!=null?33:80))return;last=ts
+  if(todo.length){if(!finder){$('#lstat').textContent=' 선로를 연결하고 있습니다.';if(!step.wait){step.wait=1;setTimeout(()=>digWays(1),30)}}else{digWays(14);if($('#lstat'))$('#lstat').textContent=todo.length>40?' 선로를 연결하고 있습니다.':''}}
+  const w=liveTime();now=locate(w);live.view={x:M.x,y:M.y,k:M.k}
+  const o=live.sel&&now.find(a=>a.key===live.sel);if(o&&live.follow){const [x,y]=M.px(o.x,o.y);if(Math.hypot(x-M.W/2,y-M.H/2)>2)M.go(o.x,o.y)}
+  M.top();if(ts-lastSide>950){lastSide=ts;side()}
+ }
+ frameId=requestAnimationFrame(step)
+}
+function lineRoute(c,M){const g=G[live.line],col=trainColor(g),seen=new Set();for(const p of patterns(g).slice(0,12))for(let j=1;j<p.path.length;j++){const a=p.path[j-1][0],b=p.path[j][0],k=Math.min(a,b)+':'+Math.max(a,b);if(seen.has(k))continue;seen.add(k);strokePath(c,M,way(a,b).p,col,5)}}
+const mine=o=>live.line<0||o.r?.gi===live.line
+function drawTrains(c,M){
+ const big=M.k>.008,r=big?7:M.k>.002?4.5:3,used=[];let sel=null
+ for(const o of now){
+  if(!mine(o))continue
+  const [x,y]=M.px(o.x,o.y);o.px=x;o.py=y;if(x<-20||y<-20||x>M.W+20||y>M.H+20)continue
+  if(o.key===live.sel){sel=o;continue}
+  c.beginPath();if(o.halt||o.h==null||!big)c.arc(x,y,r,0,7);else{const q=r+2.5;c.moveTo(x+Math.cos(o.h)*q,y+Math.sin(o.h)*q);c.lineTo(x+Math.cos(o.h+2.45)*q,y+Math.sin(o.h+2.45)*q);c.lineTo(x+Math.cos(o.h-2.45)*q,y+Math.sin(o.h-2.45)*q);c.closePath()}
+  c.fillStyle=o.color;c.fill();c.strokeStyle='#fff';c.lineWidth=1.4;c.stroke()
+  if(big&&used.length<40&&!used.some(([a,b])=>Math.abs(a-x)<120&&Math.abs(b-y)<17)){used.push([x,y]);c.textAlign='left';const P=callsOf(o);label(c,P.at(-1).n+'행',x+11,y+13,11.5,o.color)}
+ }
+ if(sel){const {px:x,py:y}=sel;c.beginPath();c.arc(x,y,13,0,7);c.fillStyle=sel.color+'38';c.fill();c.beginPath();c.arc(x,y,8,0,7);c.fillStyle=sel.color;c.fill();c.strokeStyle='#fff';c.lineWidth=3;c.stroke();c.textAlign='left';label(c,codeOf(sel),x+16,y+5,14,'#15202e')}
+}
+const hitTrain=(x,y)=>{let b=null,d=12;for(const o of now){if(!mine(o)||o.px==null)continue;const e=Math.hypot(o.px-x,o.py-y);if(e<d){d=e;b=o}}return b}
+function side(force){
+ const w=liveTime(),box=$('#liveside');if(!box)return
+ $('#lclock').textContent='월화수목금토일'[Math.floor(w/86400)]+'요일 '+tm(Math.floor(w));$('#lmode').textContent=live.base==null?'현재 한국 시각':live.speed?(live.speed===1?'실제 속도':live.speed+'배')+'로 재생':'멈춤'
+ const ds=$('[data-c=lday]');if(document.activeElement!==ds)ds.value=Math.floor(w/86400);const ti=$('[data-c=ltime]');if(document.activeElement!==ti)ti.value=tm(w,false)
+ const o=live.sel&&now.find(a=>a.key===live.sel),top=box.querySelector('.scroll')?.scrollTop||0
+ if(live.sel&&!o&&!force){live.sel=null;live.follow=false}
+ if(o){
+  const c=callsOf(o),next=c[o.halt&&o.i<c.length-1?o.i+1:Math.min(c.length-1,o.i+1)],left=Math.max(0,next.a-o.w)
+  box.innerHTML='<div class="trainhead" style="--c:'+o.color+'"><div class="row"><b>'+esc(nameOf(o))+'</b>'+btn('lclose','✕','aria-label="닫기"')+'</div><p>'+esc(codeOf(o))+(o.r?', '+esc(modelOf(o)):'')+'</p><h3>'+esc(where(o,c))+'</h3><p>'+(o.i===c.length-1?'운행을 마쳤습니다.':'다음 '+esc(next.n)+' '+clock(next.a)+' 도착, '+mins(left)+' 뒤')+'</p><div class="row">'+btn('lfollow',live.follow?'따라가는 중':'따라가기','aria-pressed="'+live.follow+'"','tog')+(o.r?btn('ldia','운행 다이어'):'')+'</div></div><div class="scroll calls"><table><tbody>'+c.map((s,i)=>s.stop?'<tr class="'+(i<o.i||i===o.i&&!o.halt?'gone':i===o.i?'here':'')+'" style="--c:'+o.color+'"><td>'+esc(s.n)+'</td><td>'+(i?clock(s.a):'')+'</td><td>'+(i<c.length-1?clock(s.d):'')+'</td></tr>'+(i===o.i&&!o.halt?'<tr class="between" style="--c:'+o.color+'"><td colspan="3">열차 위치</td></tr>':''):'').join('')+'</tbody></table></div>'
+  const sc=box.querySelector('.scroll'),at=box.querySelector('.here,.between');sc.scrollTop=force&&at?Math.max(0,at.offsetTop-110):top
+ }else if(live.line>=0)strip(box,top)
+ else{
+  const by=new Map();for(const a of now){by.set(a.r.gi,(by.get(a.r.gi)||0)+1)}
+  const list=[...by].sort((a,b)=>b[1]-a[1]);box.innerHTML='<div class="trainhead plain"><h3>'+fmt(now.length)+'편성 운행 중</h3><p>'+list.length+'개 노선'+'. 열차나 노선을 누르면 자세히 볼 수 있습니다.</p></div><div class="scroll calls"><table><tbody>'+list.map(([i,n])=>'<tr data-a="lpick" data-i="'+i+'" style="cursor:pointer"><td><i class="swatch" style="--c:'+trainColor(G[i])+'"></i>'+esc(G[i].n)+'</td><td><b>'+n+'</b></td></tr>').join('')+'</tbody></table></div>';box.querySelector('.scroll').scrollTop=top
+ }
+}
+// 한 노선의 열차를 역 목록 옆에 세운다. 왼쪽은 상행, 오른쪽은 하행
+function strip(box,top){
+ const g=G[live.line],st=g.s.filter(i=>passenger(i)),row=new Map(st.map((s,k)=>[s,k*2])),cells=new Map(),col=trainColor(g),dirs=directions(g);let n=0
+ for(const o of now){if(o.r?.gi!==live.line)continue;n++;const a=row.get(o.r.path[o.i][0]),b=row.get(o.r.path[Math.min(o.i+1,o.r.path.length-1)][0]);if(a==null)continue;const at=o.halt||b==null?a:Math.abs(a-b)>st.length&&st.length>3?a+(a?1:0):Math.min(a,b)+1+2*Math.floor(Math.abs(a-b)/4),k=at+':'+o.r.dir;(cells.get(k)||cells.set(k,[]).get(k)).push(o)}
+ const cell=(r,d)=>'<td class="d'+d+'">'+(cells.get(r+':'+d)||[]).map(o=>'<button data-a="ltrain" data-k="'+o.key+'" style="--c:'+col+'" title="'+esc(codeOf(o))+'">'+(d?'▲':'▼')+' '+esc(S[o.r.path.at(-1)[0]][0])+'행</button>').join('')+'</td>'
+ box.innerHTML='<div class="trainhead" style="--c:'+col+'"><div class="row"><b>'+esc(g.n)+'</b>'+btn('lall','전체 보기')+'</div><p>'+n+'편성 운행 중</p></div><div class="scroll strip"><table style="--c:'+col+'"><thead><tr><th>'+dirs[1]+'</th><th>역</th><th>'+dirs[0]+'</th></tr></thead><tbody>'+st.map((s,k)=>'<tr>'+cell(k*2,1)+'<td class="st">'+esc(S[s][0])+'</td>'+cell(k*2,0)+'</tr>'+(k<st.length-1?'<tr class="gap">'+cell(k*2+1,1)+'<td class="rail"></td>'+cell(k*2+1,0)+'</tr>':'')).join('')+'</tbody></table></div>';box.querySelector('.scroll').scrollTop=top
+}
+const focusLine=i=>{live.line=i;live.sel=null;live.follow=false;$('[data-c=lline]').value=i;side(true);if(i>=0)L_.fit(G[i].s.map(loc));else L_.fit([[126.3,32.5],[140.2,38]])}
+Object.assign(A_,{lnow(){live.base=null;live.speed=1;$('[data-c=lspeed]').value=1;side(true)},lback(){setLive(liveTime()-600);side(true)},lfwd(){setLive(liveTime()+600);side(true)},
+ lplace(d){live.follow=false;if(+d.x<0)L_.fit([[126.3,32.5],[140.2,38]]);else{L_.k=.006;L_.go(+d.x,+d.y)}},lclose(){live.sel=null;live.follow=false;side(true)},lfollow(){live.follow=!live.follow;side(true)},lall:()=>focusLine(-1),lpick:d=>focusLine(+d.i),
+ ltrain(d){live.sel=d.k;live.follow=true;const o=now.find(a=>a.key===d.k);if(o)L_.go(o.x,o.y,.006);side(true)},
+ ldia(){const o=now.find(a=>a.key===live.sel);if(!o)return;const w=liveTime(),wd=Math.floor(w/86400),d=days.filter(x=>dow(x)===wd).at(-1);if(d)day=d;let s=(o.r.b-wd*86400+week)%week;if(s>86400)s-=week;jumpDiagram(o.r.gi,o.r.id+'-'+s+'-'+o.r.g.p.indexOf(o.r.path),w%86400)}})
+Object.assign(C_,{lline:v=>focusLine(+v),lspeed(v){setLive(liveTime(),+v);side(true)},lday(v){const w=liveTime();setLive(+v*86400+w%86400);side(true)},ltime(v){const w=liveTime();setLive(Math.floor(w/86400)*86400+clockSec(v));side(true)}})
+VIEWS.push({s:1,n:'열차 위치',p:9,t:'시간표로 계산한 열차의 현재 위치'})
+const before=render,beforeFrame=frame
+frame=()=>{beforeFrame();if(page===9)$('#date').style.display='none'}
+render=()=>{liveMap?.stop();if(page!==9)return before();clearMap();hide();frame();$('#hero').innerHTML='';$('#stats').innerHTML='';livePage()}
+})()
+
 trail.begin()
 
 $('footer span').textContent='시간표 '+scheduleDate.replace(/(....)(..)(..)/,'$1-$2-$3')+', 회계 '+iso(latest)+', 한국 시각'
@@ -1176,7 +1435,7 @@ const lineName=s=>s.replace(/\s*\((상행|하행|내선순환|외선순환)\)$/,
 function parseTimetable(t,stamp,metaOnly=false){
  const C=k=>t.filter(x=>x.class===k),ss=C('Station'),tt=C('Train'),W=604800
  const S=ss.map(x=>[x.name,...x.lonlat]),T=tt.map(x=>[x.name,x.code]),G=[]
- const ids=new Map(ss.map((x,i)=>[x.id,i])),tr=new Map(tt.map((x,i)=>[x.id,i])),lines=new Map(),names=new Map(),patterns=new Map(),ops={}
+ const ids=new Map(ss.map((x,i)=>[x.id,i])),tr=new Map(tt.map((x,i)=>[x.id,i])),lines=new Map(),names=new Map(),patterns=new Map(),ops={},colors={}
  for(const x of C('Line')){
   if(x.stops.length<2)continue
   const n=lineName(x.name)
@@ -1184,7 +1443,7 @@ function parseTimetable(t,stamp,metaOnly=false){
   if(!g){g={n,s:[],a:{},r:[],p:[],codes:[]};names.set(n,g);G.push(g);patterns.set(g,new Map())}
   const s=x.stops.map(a=>ids.get(a.station_id)??-1)
   if(!g.s.length||x.name.includes('(하행)'))g.s=[...new Set(s.filter(a=>a>=0))]
-  lines.set(x.id,{g,s});g.codes.push(x.name)
+  lines.set(x.id,{g,s});g.codes.push(x.name);if(x.color)colors[n]??='#'+x.color.slice(-6)
  }
  for(const q of C('Schedule')){
   const trains=new Map()
@@ -1222,7 +1481,7 @@ function parseTimetable(t,stamp,metaOnly=false){
  }
  for(const g of G)g.r.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2])
  if(!S.length||!G.length||(!metaOnly&&!T.length))throw Error('시간표 JSON에서 역, 노선 또는 열차를 찾지 못했습니다.')
- return {S,T,G,ops:metaOnly?null:opsCount(ops),ids,lines,trainIDs:tt.map(x=>x.id),tracks:[],D:{},scheduleDate:stamp.slice(0,8)}
+ return {S,T,G,colors,ops:metaOnly?null:opsCount(ops),ids,lines,trainIDs:tt.map(x=>x.id),tracks:[],D:{},scheduleDate:stamp.slice(0,8)}
 }
 function parseGeo(o,f){
  if(!Array.isArray(f.features))throw Error('철도망 JSON의 형식을 확인해 주세요.')
@@ -1337,7 +1596,7 @@ async function readPack(base,progress,part=false){
  const dayKeys=Object.keys(list.days),past=list.showHistory.filter(k=>k!==list.timetable.slice(0,8))
  const [core,tracks,ledger,stations,old,now,rails,registry]=await Promise.all([get(list.core),get(list.tracks),get(list.accounts),Promise.all(dayKeys.map(k=>get(list.days[k]))),Promise.all(past.map(k=>get(list.history[k]))),get(list.history[list.timetable.slice(0,8)]),list.rails?get(list.rails):null,list.lines?get(list.lines):null])
  await progress('운행 계획을 펼치고 있습니다.')
- const meta=x=>[...x.stations.map(([id,name,lonlat])=>({class:'Station',id,name,lonlat})),...x.lines.map(([id,name,stops])=>({class:'Line',id,name,stops:stops.map(station_id=>({station_id}))}))]
+ const meta=x=>[...x.stations.map(([id,name,lonlat])=>({class:'Station',id,name,lonlat})),...x.lines.map(([id,name,stops,color])=>({class:'Line',id,name,color,stops:stops.map(station_id=>({station_id}))}))]
  const all={fleet:Object.fromEntries(core.trains.filter(x=>x[3]).map(x=>[x[0],x[3]]))}
  for(const [d,rows] of Object.entries(ledger))all[d]=Object.fromEntries(Object.entries(rows).map(([k,v])=>[k,[list.dayStamps[d],v]]))
  dayKeys.forEach((d,i)=>{for(const [k,v] of Object.entries(stations[i]))all[d][k]=[list.dayStamps[d],v]})
