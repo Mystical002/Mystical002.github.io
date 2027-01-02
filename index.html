@@ -72,6 +72,8 @@ td:first-child,th:first-child{text-align:left}td:first-child{font-weight:550}tr[
 .watchgrid span,.watchgrid small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.watchgrid span{font-size:16px}.watchgrid small{font-weight:400}.watchgrid b{white-space:nowrap;font-size:24px;line-height:1;font-weight:800;text-align:right;grid-row:1/3;grid-column:2;letter-spacing:-.04em}
 .watchgrid>button>i{grid-column:1/-1;height:6px;margin-top:5px;background:#e6eaf0}.watchgrid em{display:block;height:100%}
 
+#hero{overflow:hidden}#hero .in>div{position:relative;z-index:1}#hero svg{overflow:visible}#hero .land{fill:#1a5cba;stroke:#3a78cf;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+
 /* 노선 표지: 노선 화면이 함께 쓰는 머리 */
 #sign{border:0;margin-bottom:26px}
 #sign>button{border:0;background:none!important;padding:0;font-size:clamp(25px,2.6vw,38px);line-height:1.2;font-weight:800;letter-spacing:-.04em;text-align:left;min-height:48px}#sign>button svg{width:22px;height:22px;margin:0 0 0 10px;vertical-align:-1px;color:var(--mute)}
@@ -103,7 +105,7 @@ svg text{font-family:inherit;font-size:12px;fill:var(--mute)}
 .ticks{display:flex;justify-content:space-between;position:relative;font-size:13px;color:var(--mute)}.ticks b{position:absolute;left:33.333%;transform:translateX(-50%)}
 .loadfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px}.loadfacts div{border-top:1px solid var(--line);padding-top:9px}.loadfacts small{display:block}.loadfacts b{font-size:21px;font-weight:750;letter-spacing:-.03em}
 .relief{margin-top:20px;padding:14px 16px;background:#e5f5f2;color:#14524a;line-height:1.65}.relief.warn{background:#fff0e0;color:#70390c}.relief button{min-height:34px;margin-left:6px}
-.profilebox{padding-bottom:18px}.plot,.netplot{width:100%;display:block}.profile{margin-top:8px}.plot rect,.compareplot text,.jointline{cursor:pointer}.plot rect:hover{opacity:.75}.jointline:hover{stroke-width:5}
+.profilebox{padding-bottom:18px}.plot{width:100%;display:block}.profile{margin-top:8px}.plot rect,.compareplot text,.jointline{cursor:pointer}.plot rect:hover{opacity:.75}.jointline:hover{stroke-width:5}
 .modelnote{padding:0 0 18px}.modelnote summary{cursor:pointer;color:var(--blue);font-weight:650;padding:8px 0}.modelnote p{max-width:860px;line-height:1.75;margin-bottom:6px}
 .loadform{margin:12px 0}.loadform label{display:flex;align-items:center;gap:8px;font-size:14px;margin-right:8px}.loadform input{width:110px;text-align:right;font-weight:700}
 .scale{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-bottom:14px}#mapkey .scale{margin:0}.scale i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px}
@@ -112,7 +114,10 @@ svg text{font-family:inherit;font-size:12px;fill:var(--mute)}
 #heat td:first-child,#heat th:first-child{position:sticky;left:0;z-index:2;background:#fff}#heat th:first-child{z-index:3;background:var(--wash)}#heat td:first-child button{text-align:left;font-size:14px;padding-left:0}
 .trim{display:inline-block;padding:3px 9px;border-radius:4px;font-weight:650;font-size:13px;background:#eceff3;color:var(--mute)}.trim.yes{background:#dcf3ee;color:#0b5f55}
 .compareplot{max-height:66vh}.profit{padding:16px 0}.cashrow{display:grid;grid-template-columns:48px 1fr 128px;align-items:center;font-size:13px;gap:10px;margin:10px 0}.cashrow b{text-align:right}.cashrow i{height:10px;display:block}
-.netplot{background:#eaf0f5;max-height:600px}.netplot text{paint-order:stroke;stroke:#fff;stroke-width:4px;font-weight:700;fill:#20394f}input[type=range]{accent-color:var(--blue);min-width:200px;height:40px}
+.evomap{height:max(460px,calc(100vh - 300px));position:relative;background:#eaf0f5;overflow:hidden}.evomap>svg,.evobase{position:absolute;inset:0;width:100%;height:100%}.evomap>svg{display:block;touch-action:none;cursor:grab}.evobase{visibility:hidden}.evomap.live .evobase{visibility:visible}.evomap.live>svg{display:none}
+.evomap path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}.evomap circle{fill:#fff;stroke-width:2;cursor:pointer}.evomap text{font-size:13px;font-weight:700;fill:#20394f;paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}.evobtn{position:absolute;top:12px;left:12px;display:flex;gap:6px;z-index:2}.evobtn button{min-width:44px;min-height:44px}
+.evomap .maplibregl-ctrl-attrib{font-size:11px}.evomap .maplibregl-ctrl-attrib a{color:#294e77}#evostatus:not(:empty){font-weight:650;color:var(--ink)}
+input[type=range]{accent-color:var(--blue);min-width:200px;height:40px}
 
 #stationrank td:nth-child(2),#stationrank th:nth-child(2){text-align:left;font-weight:550}#stationrank td:first-child{color:var(--mute);width:56px}#md:disabled,#mc:disabled{display:none}
 
@@ -146,10 +151,11 @@ dialog input{width:100%;margin:16px 0 10px;min-height:48px;font-size:16px}#choic
 @media(max-width:720px){
  :root{--pad:16px}input,select{font-size:16px!important}
  #hero .in{grid-template-columns:minmax(0,1fr);gap:8px;padding-block:22px 14px}#hero text{font-size:25px;stroke-width:7px}#hero p{margin:10px 0 16px}
+ #hero svg{overflow:hidden;margin:0 calc(0px - var(--pad));width:calc(100% + 2*var(--pad))}
  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis button{padding:12px 10px 13px 14px}.kpis button:nth-child(odd){border-left:0}.kpis button:nth-child(n+3){border-top:1px solid var(--line)}.kpis .value{font-size:25px}
  .watchgrid{grid-template-columns:minmax(0,1fr)}section{margin-bottom:32px}
  .akpis{grid-template-columns:repeat(2,minmax(0,1fr))}.akpis article,.akpis article:first-child{padding:12px 10px 12px 14px}.akpis article:nth-child(odd){border-left:0;padding-left:0}.akpis article:nth-child(n+3){border-top:1px solid var(--line)}.akpis .value{font-size:20px}
- .loadfacts{grid-template-columns:repeat(2,minmax(0,1fr))}.profilebox{overflow-x:auto}.plot,.profile{min-width:860px}#insights section:has(.plot:not(.profile)),#insights section:has(.netplot){overflow-x:auto}.netplot{min-width:640px}
+ .loadfacts{grid-template-columns:repeat(2,minmax(0,1fr))}.profilebox{overflow-x:auto}.plot,.profile{min-width:860px}#insights section:has(.plot:not(.profile)){overflow-x:auto}.evomap{height:min(54vh,440px)}
  .bar>.row{width:100%}.bar input{width:100%}.bar select{flex:1 1 130px}.metricSwitch{width:100%}.metricSwitch button{flex:1;padding:0 6px}
  td,th{padding:11px 10px}.atable td:first-child,.atable th:first-child,#ledger td:first-child,#ledger th:first-child{position:sticky;left:0;background:#fff;white-space:normal;min-width:118px;max-width:42vw;padding-left:0}.atable th:first-child,#ledger th:first-child{z-index:2;background:var(--wash);padding-left:6px}
  #stationrank td:first-child,#stationrank th:first-child{position:static;min-width:0;white-space:nowrap}#stationrank th:first-child{position:sticky;left:auto}#stationrank td:nth-child(2){position:sticky;left:0;background:#fff;white-space:normal;min-width:104px;max-width:33vw}#insights select{max-width:100%}
@@ -218,11 +224,13 @@ function trend(){
  list.map((d,i)=>((list.length-1-i)%step?'':'<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="'+(i===list.length-1?'end':'middle')+'" '+(d===day?'style="font-weight:700;fill:#0a4aa6"':'')+'>'+iso(d).slice(5).replace('-','.')+'</text>')+'<rect x="'+(x(i)-w/2)+'" y="0" width="'+w+'" height="'+H+'" fill="transparent" data-d="'+d+'"/>').join('')+'</svg>'
  document.querySelectorAll('#trend rect').forEach(r=>{const d=+r.dataset.d;r.onpointermove=e=>tip(e,iso(d).replaceAll('-','. ')+(d===latest?' (집계 중)':'')+'<br><b>'+labels[kpi]+' '+(money?cash(D[d][kpi]):fmt(D[d][kpi])+(kpi?'회':'명'))+'</b>');r.onpointerleave=hide;r.onclick=()=>{day=d;selected=null;render()}})
 }
+// 한반도와 일본 윤곽. homeView의 at()과 같은 좌표계 (Natural Earth, 퍼블릭 도메인)
+const LAND='M182 22l19 40l18 27l10 10l0 5l17 27l3 12l4 5l-1 4l4 24l-4 9l2 17l-4 7l0 10l3 8l-4 5l5 4l7-8l2 6l-3 6l-3 15l-3 9l0 10l-2 4l-3-5l1 4l-2 2l0 8l-6 3l-1 6l-4 7l-5 1l-1 4l-2-2l-3 5l-2-1l1 2l-3 0l0-7l-3 4l-1-3l-1 3l-6 0l-1-2l-1 2l-4-1l-1-4l-1 2l-4-2l-1-5l-2 2l4 9l1 1l-11-3l0 2l-6 2l-1 3l8-3l0 4l-5 1l1 8l3 0l-3 4l-3 0l2-2l-5-1l-1-2l2-1l-1-3l-3 3l-5-2l-1 4l-9-3l0-13l-5 4l2 3l-5 2l-2-4l-2 6l-9-1l-2-2l-1 4l-3 2l-5-2l-1 3l5 7l9-3l-3 10l-5 0l-2 2l1 7l-6-4l2-7l-5-11l-2 4l-8 1l4 2l-4 3l3 1l0 4l7 9l-11 0l1 3l5 1l-7 5l1 3l-8-8l-3 2l-3-2l4-7l0 4l5-2l-2-5l2-3l3 4l3-4l-2-3l-2 1l-3-3l-4 6l-4 0l-8 6l-1 6l-4 4l0 4l-2-1l0 3l-6-3l0-9l-2-2l-1 5l-2 1l2 3l-4 3l1 1l-6 3l-2 8l-4 0l-1-4l-3 0l3-6l-3-1l-1-3l2-3l3-1l-2-1l2-3l-10 3l-3-4l-1 1l-2-3l2-1l-4-2l1-5l1-4l2 0l3 12l6 2l-3-6l-2 1l-1-6l5 1l0 3l6 3l-1-2l6 2l-8-8l-9-2l7-2l5 2l0-4l6 1l2-2l-6-1l1-5l-1-1l-4 10l-2-3l-7 2l3-8l-1-5l2-3l-4 1l-1 4l-3-1l-1-3l3 0l2-5l-5-4l-1 3l-2-6l2-1l2 1l2-3l0 5l4 3l1 3l2-6l-5-6l-1-5l-3 0l4-2l-1 0l3-9l4 2l-3-4l5-11l10-3l3 3l-2-5l-10 1l-3-2l0-3l9-6l4-6l5 0l3 2l1-2l-6-5l6-1l3-2l-2-2l-5 2l-8 0l0-4l-6 0l0-3l15-1l8-6l-12 5l-7-11l-4-1l-2 1l3-3l4 0l-4-4l3-6l-5-2l5-3l-6-3l0-2l8-4l-8 2l-1-4l2-3l-3-1l0-4l4-3l-3-2l2-1l-2-2l1-2l-1-3l-3 3l-1 9l-3-2l0-6l-2-3l-3 3l3 7l-3 3l-2-11l-6 3l-1-2l3 0l0-2l-3-3l-2 5l0-5l2-4l2 3l1 0l-1-3l3 1l-3-2l0-5l3-1l0 2l3 0l0-7l2 0l1 6l-3 6l1 2l4 0l-2-5l3 1l2-2l-2-1l3-4l-4-2l1-2l-3-1l2-1l6 0l-1 3l3 2l0 8l3-9l4 4l-6-8l5 2l-4-3l-1-4l9 5l0 7l3-7l8 4l-1 5l3-2l1 13l1-6l3 0l-3-3l9-4l0-4l3-3l-4 1l-1 4l-3 1l-6-6l5-1l-1-7l-2 5l-7-1l1-6l6-2l0-3l-2 2l-2-2l-7 5l1-3l-3-1l4-3l-3-1l-1-3l7 0l1 3l3-4l3 0l-12-5l2-4l-4-1l-1 2l-2-1l2-3l-3-4l3-3l-3 0l-4-20l7-1l1 7l6 3l-5-4l2-11l-9 4l-11-9l-16 5l0 7l-3 0l-3-5l-1-6l-3 2l-3-5l1 7l-4-2l-7-8l-1-4l-13-3l0 4l5 1l0 2l3 0l-2 2l3 0l-3 2l-4-2l-1 13l-3-2l-3 1l0-2l-3 6l-6 1l-3 3l1-7l6-1l-5 0l1-2l3-1l6 0l0-2l-3-1l2-4l-6-1l-2 2l4 4l-7-2l2 2l-4 2l-5-1l5-4l-3-5l-6 6l-11-3l0-3l-2 1l6-4l6 1l2-1l-5-2l-1-3l7-1l3 2l1-4l-8-2l-9 3l-8-6l-6 3l-9-2l11-5l2-3l4 3l5-3l-5-1l-3-2l0-7l5-9l2-1l0 2l2-4l-2-8l5 2l3-2l2 1l0-7l2 3l1-3l8 1l11-4l4 4l1-2l3 3l5 1l-9-8l-3 0l-2-4l-2 2l0 2l-8-1l1 3l-2 0l-3-2l2-2l-2-3l-1 4l-2 0l-4-5l5-15l4-8l4 0l-3 0l0-5l4-2l0-3l5 0l-2-3l4-5l-3-5l4-1l-7-1l2-4l-3 1l0-2l7-7l0-3l-11 5l-5-4l1-2l-7 2l-1-3l-4 0l-5-5l-4 0l-2-3l-7-3l-1-4l-1 12l-7 3l-1-2l2-6l-4-2l-1-7l-10-1l-6-7l3-2l2-7l6 0l-7-2l-1-4l13-13l10-4l1-5l10-9l3 2l7 0l-1-6l15-7l3-3l8 2l4-7l4-1l2-5l3 2l4 0l-2-4l8-6l4 1l4-2l3 2l5-2l-2-1l8-8l3-4l-1-1l9-6l12-16l1-2l2 0l0 2l2-1l-2-6l6-12l-1-3l3-4l7-3l-3-3l3 0l4 3l10-8l1 3l6 3l2 4l-1 0l0 3l8 5l-5 3l2 2l3 0l2-2l5 1l-1 2l3 1l15 0l1 3l5 2l2-1l12 1l4-3l5 1l1-1l1 4l3 0l1 2l2 0l0 1l3 0l10-16l-3-7l-6-4l-5-10l-2-2l-1-11l15-3l15 3l15-4l14 1l2-4l4-1l3-5l3 1l6-6l-2-3l3-3l-2-2l3 0l0-5l8-3l-1-2l6 0l7 6l3-3l0-3l8 0l4-13l-2-2l3-4l-1-6l6-17l3-1l-2-2l4-1l4 4l8-2l-1 5l9 2l2 16l11 8l1 4l1-4l4 0l3 13l5 3l1 7l3 2l-7 3l0-3l-6-3l-3 0l0 2l-4-1l-1 2l1 4l-2-1l-4 6l-1-4l-6 5l0 6l-2 2l-7 0l-2 6l-2-1l-2 2l2 2l-3 5l-4 0l-3 11l-3-1l-2 1l-2 5l-4 4l-3 8l1 7l10 7l-7 21l2 12l2 2l-3 9l-10 0l-1 2l-13 5l-4 6l-2-3l-2 1l-4 11l-6 8l-7 1l-8 7l-14 4l-2 4l3 2l-2 5l-3 0l-10 6l-5 1l-2 6l-4-4l-3 1l1 2l-5 2l-10-3l-5 6l-2-1l-2 8l-6 0l1 2l-7 1l-2 4l-2-2l-9 10l1 4l4 5l-3 7l2 15l-2 0l1-4l-3-5l-8 4l7 3l-6 0l-1 8l1 3l4 4l3-3l3 4l15 2l16 21l5 2l8 9l5-2l5 6zM53 198l2 4l-5 0l1-3l-2 0l1-2l-2 0l-1-9l3-2l1 1zM46 89l3 1l-1 2l-6 0l0-3zM89 439l-7 14l-18 6l-16 0l-4 3l-7-8l10-14l11-4l21-4l7 4l2 4zM104 358l4 0l0 3l-6 2l-2-4zM52 357l-3 7l-2-1l-7 5l-4 0l1-3l-4-1l3-5l2 0l3-5l3 1l-1-5l5 4l1-1zM144 342l2 4l-1 4l-4-3l0-2l3-6l1 1zM26 339l0 3l-2 1l-3-2l3-3zM27 334l0 1l-7 3l0-4zM30 323l2-1l0 3l-3 2l-4 0zM163 331l-1 9l-5 0l-3-5l-3 4l-2-4l-2-9l5-5l2 2l-2 3l1 3l3 3zM208 326l-2 3l1 4l-3-2l-2 5l1 2l-6 2l2-2l-1-3l-2 1l-1-2l3-5l-5 2l-2-5l5-3l5 2l-2-5l5-3l1-4l2 8l-1 5l1-1zM34 312l-4-1l3-5l4-2l-2 2l1 3zM64 112l1 2l-9 6l-3-2l-2 0l-1-2l8-3l2-2zM350 110l1 3l-1 3l-5 0l-1-4zM50 98l1 3l-6-4l2-3zM60 106l-7-1l-2-2l3-2l-3-6l1-6l2-2l7 5l1 11zM-57 75l-1 2l-3 0l2 1l-4 1l-2-2l1-2zM128 360l-3 3l-3-3l1-1zM144 356l-1 1l-3-2l-1-1l3-2zM33 349l0 3l-4 2l1-2l-1-1l3-1l-2-3zM38 338l0 2l-4-1l-3-4l6 1zM32 330l-1-2l5-2l-2 6zM163 329l-6-1l1-5l2 1l-1 2l2-1zM67 133l0 2l-5 3l1-6l-1-1l2 0zM66 383l1 2l-4 1l-2 1l-1-4zM86 381l1 3l-4 0l0-4zM83 372l-7-2l3-1l6 0zM77 372l0 2l-2 0l-5-3l-1-4l3-3zM77 366l2-4l2-1l2 3l-5 4zM184 330l3 0l0 2l-1 3l-1-1l-5-4zM49 327l1 2l-1 1l-2-2l-5 0l3-2l1-3l3 1l-1 1zM42 312l-5-4l5 0l-1 2l2 4zM-44 -57l0 4l-8 5l2-4l2-6zM-47 30l1 3l-7-2l3-3zM276 575l1 4l-4 9l-4 1l-1-3zM400 520l2 5l-4 2l-2 6l-10 36l1 4l2 2l-2 15l-5 6l0 4l-3 10l-6-2l-3-5l-4-1l-5 1l-4 8l6 2l-2 4l4 0l-5 5l-3 0l-4 8l-10 4l-9 6l0-6l6-4l3-16l-3-9l-3-2l-1-7l-7-4l3-3l4 1l2 4l2 0l4-7l-2-5l-9 0l-8 16l0 7l3 8l6 5l-1 7l-4 2l-4-1l-2-5l-3-1l-15 0l-3-7l2 1l-1-3l-5-4l4-1l4 3l4-5l2-10l0-6l-10-12l1-4l3 1l-3-3l2-5l-3-6l2-4l-2-4l5-3l2 3l2-2l10-18l3 0l0-3l4-6l-1-3l3-1l-2-3l7-9l-15 3l12-7l-2-3l1-3l-11-12l-2-13l-3-4l-5-1l-4-3l-6 6l-1-1l6 12l-2 5l-6 3l4 3l5-3l7 1l2 6l-1 8l-13 8l-2-8l4-2l1-3l-2-3l-5 0l-7 3l-3 0l-4 7l-7 7l-3 1l5-8l-1-2l4-3l-2 0l-4-7l-2 1l-6-10l1-12l1-2l5 3l-1 6l2-3l3 2l-1 10l3 3l3-3l8 2l-5-6l1-7l-5-4l-3 1l-2-2l-3 1l-1-3l2-3l-2 1l-2-3l0 4l-3 1l2-4l-3-4l-5-1l1-6l0-7l4 1l2-3l0 3l9 1l3 5l1-9l-6-5l2-2l4 3l-2-6l1-3l6 2l0 4l5 3l2-4l8-3l-5-4l6-4l1-3l6 7l6-2l1-5l-4 2l-3-3l3 1l7-4l1-4l-1-3l3-4l9-3l3-4l5-1l5 1l0 1l2 0l4 3l6-6l-1 7l-2 5l3 0l0 5l6 10l18 4l3 0l7-8l9 1l5 7l0 8l-2 6l-4-1l-3 6l-6-2l0 8l21 2l5-2l-6 12l7 0l-3 2l1 2l3 0l1-2l2 3l1-3l1 4l-5 0l-2 5l4 3l8 1l-7 4l1 1l-3 4l3 0l0 1l-7 3l-2 7l-2-1l-5 9l-3 0l-1 6l3 2zM600 411l4-1l-11 6l-1 2l-11 7l-3 6l-3 0l-5 10l-4 18l-16-21l-13-4l-9 2l-9 5l-2 4l-7 4l-2-1l-3 3l1 6l-3 6l0 2l-4 2l-4 9l-3-1l-3 4l0 10l-4 1l0 3l5 6l-1 2l-6-5l-8 3l-6-4l-5 3l0-4l5-9l-5 1l-5-3l1 1l-3 0l1 2l-2 1l-2-4l1-5l-1-3l-4-1l-2 2l1-4l5 1l-2-4l3-2l-4-1l1-3l-4-2l5 0l2 3l4-4l-2-2l1-1l-4-2l3-3l-10 0l3-2l0-2l-1 1l-1-3l2-4l-4-2l-7 2l-8 6l-1-1l-7 3l6-5l4-1l1-2l16-7l5-8l12-7l2-15l3-1l1-7l10-6l1-3l-2-1l3-2l8 15l4 2l13-4l12 2l9-10l0-8l-6-6l10 2l14-11l11 2l4-4l1 6l4-3l3 3l-1 2l10 4l3 3l7-1l3-2l0 3l3-3l-3 5l3 0l-3 12l0 3l2-1l5 6l-4 7l5 0zM496 226l1 4l-3 3l0-5zM493 225l-1 5l-3-1l-1 0l0 3l-3-2l6-6zM516 361l-5 8l-4 2l-1-1l3-3l-4-1l2-2l-2-2l-5 7l2 3l-1 2l-2-1l-6 3l0-5l3-3l0 3l1 0l2-3l-5-3l-2 5l-13 4l-1-2l-5 3l0 3l-7 3l-3-2l-5 1l-2-6l1-6l-8-1l-4 2l-8 9l1 5l-2 5l0 10l-5 4l2 8l-7 5l4-7l-17-11l-2 3l-3-1l3-4l-6-3l-9 2l-2 4l-6-4l-2 5l-2-2l-2 1l0-4l-4 7l-4 2l-3-2l-3 1l-1-3l-4-5l-4-1l-8 11l-2-2l2-9l-3-2l-1-3l4-6l-3-8l2-6l9-2l-7-1l3-4l2 3l8 0l3 3l0-5l5-1l2 3l-3-1l-2 4l14-4l2-8l5-3l3-5l2 0l0-4l4 1l13-5l1-4l12-9l5-7l12-8l6-9l16-10l2-7l-3-5l8-1l-2-1l8-3l8-1l1-2l4 0l3-5l5 3l4-1l1 1l6 0l-5 3l1 3l9 3l2-3l10-3l10 2l33-3l20-11l26 3l10-8l9-3l6 8l-4 2l-4 9l4-4l1 2l-2 2l6 3l0 5l2-4l3 1l0-2l-4 0l0-3l8-5l1 7l2-3l1 5l8-4l2 1l-4 4l7-1l2-3l-2 1l-2-2l3-2l4 3l2 0l-2-3l4-1l-3-5l7 3l4-2l-1-8l4-3l2 5l-2 2l3 1l2-9l-7-9l-2-9l10-16l1-5l4-1l13-10l20-27l5-13l-3-19l-3-2l5-17l6-3l6 0l12-8l12-3l3 1l1 5l-7 3l0 8l-9 3l-7 8l-4-3l1-1l-2 1l-5 12l5-1l3 3l5-4l0 11l-4 7l1 3l10 6l9 1l6-4l4-11l30-10l13-9l9-1l21-16l13-17l7-19l14-10l11-4l11-11l6-26l7-16l11-13l10-36l5-6l2-6l2-26l-2-8l-4-4l-3-2l-5 3l-6 0l-3-5l0-7l8 4l5-5l5-8l3-19l-5-5l-1-12l-5-2l0-1l12-13l5 2l10-4l4-19l3 3l0-3l2 0l-5-1l-2-6l-3-2l5-1l1-10l8 7l6-3l5 2l0 8l5 20l6 1l5-6l0-3l-2 0l3-5l4 2l2 4l10 5l6-9l4-14l-5-9l-3-1l-1 4l-6 4l-5-1l-11 5l-3-1l2-15l3-7l4-5l0-5l14 6l11 9l7-1l5-5l-5 22l0 18l3 22l4 8l3 3l2-1l8 8l9 16l1 2l-2 2l4 5l-2 5l7 6l0 6l4 12l-3 14l5-3l-1 5l3 2l-8 8l3 1l3-3l1 1l-2 4l-6 3l2 1l-4 3l5-2l0 2l-4 3l1 2l-2 0l0 2l3 0l-1 3l-4 0l4 2l-1 1l-5 2l5 4l-7 1l4 2l-3 0l1 3l-8-1l1 7l-4-2l1-2l-3 1l2 11l-2-3l-4 0l0 6l-4 4l3 5l-7 3l5 2l-5 6l6 4l-1 3l-2-2l0 5l-3 1l2 3l4 1l-4 1l3 5l-1 3l-4-2l-2-7l-9-2l-8 3l0 4l-3-4l-3 1l-2 4l2 1l-8 10l-3 17l7 19l1 28l-2 20l-3 14l-11 6l-11 31l0 11l-4 7l1 10l4 12l15 24l-1 2l-2-2l-11 2l-12 10l-6 15l2 6l-2 9l-4 5l-2-1l-4 3l-7-1l-2 4l-7 4l-4 9l-6 1l-1-3l-5-2l0-1l8-2l-3-2l0-11l3-7l-2-4l-4-2l3-1l1-4l3 1l1-4l7-5l6-7l-6-8l-4-1l-3 5l-6-2l-2 3l-1-4l1 11l-4 4l-5 1l3 2l0 3l-4-1l1 9l7 4l-2 3l-4 1l2 5l-5 0l-1-5l2-1l-6-8l-17 1l-9 5l1 8l-3-1l-3 8l2 0l-1 4l4 5l0 5l-10 12l0 6l-3-1l-8 6l-5-8l-1-3l3-2l-2-10l3-3l-2-5l1-4l8-1l-6-7l-8-1l-9 3l-4 5l1 4l1-2l-1 3l-9 5l-2 7l-8 9l-2 6l3 4l-18-6l-11 2l-16-3l-36 8l4-7l3 3l11-8l1 3l1-3l2 0l-2-1l1-2l-3-4l-4 0l-3 4l-2-2l-8 0l-4-4l1-7l-4 12l4 7l-8-4l0-8l-2-3l0-5l4-12l-3 4l-1-4l1 4l-3-1l0 2l-5 0l-4 3l-2 8l-6 10l-1 7l2 6l5 1l8 6l7 3l2 3l2 2l0 3l-3 1l3 1l-2 2l1 5l-7 1l-1-1l4 1l0-4l-8 1l-1 0l0-3l-6 5l-6 0l-1 3l-2 0l-9 4l-3 2l1 6l-4-2l-2 3l4 5l-1 3l-2-2l-2 2l1 3l-8 4l-8 19l-3 3l2 2l-5 5l-5 2l-2 5l-1 1l0-4l-21-6l-8-9l4-4l-10-5l-8-9l-4 1l3-6l-2-2l6-4l-4-4l1-5l5-1l-4-7l-5-3l3-4l7-2l11-11l3-6l0-11l-9-1l0 2l-2 0l0-2l-2 1l1 3l-3-2l-1 2l-9 2l-5-1l-14-10l-15 0l-2-2l-5 5l-3-1l-1 3l-10-2l5 2l-8 5l2 0l-5 4l-6-1l-6 1l1 3l4-3l2 1l-7 10l-7-1l0 2l-2 0l-5-7l-17 9l4-5l-6 1zM1331 -363l4 1l-14 5l-6 11l-15 0l-11 3l0 4l3 0l-7 4l-4-1l0 5l-9 0l-2-4l-3-1l-4 6l3 3l-3 1l-9-2l-9 1l-9-5l-10 2l-19 10l-21 20l-15 23l0 15l-7 17l-18-15l-33-13l-20-15l-6-1l-17-11l-11-1l-14 4l-23 14l-7 8l-3-3l4-1l-5-2l-1-4l-11-12l-14-1l-4 1l-9 11l-3 7l1 7l17 12l10-2l18 18l8 3l7 6l-13 7l-12-5l-8 3l1-6l-4-1l-4 7l-10 5l-1 12l-11 4l-4 6l-11-3l-4-11l7-18l3-2l1-13l-8-10l-6-2l-3-5l-6-3l-2-6l5-9l0-17l5-4l8-1l7-5l4-5l4 4l2-1l6-11l9-7l-3-7l-9-10l-1-3l2-6l5-1l3-3l21 14l14-3l1 5l10 3l8-5l8-10l1-7l-5-10l2-4l-3-11l4-7l8-3l8-8l2-11l-1-17l6-11l3-18l-3-20l-12-26l5-11l0-7l2-1l2 3l8-1l8-8l7 9l11 9l21 22l6 11l23 24l25 17l2 5l26 11l-7 0l4 6l13 1l4-3l8 0l4 3l-3 1l-2 4l4 1l6-8l2 7l6 6l27 3l18-16l10-7l9-11l2 8l-7 14l-8 10l-5 14l3 7l7 8l6 18l5 5l-8-3l0 2l5 4l12 3l-2-3l6-5l5-4zM335 691l-5 9l-8 3l-3-3l-4-11l3 0l5-6zM360 653l2 4l-2 14l-5 8l-1 12l-5 1l-1 1l-1-2l-1-7l6-7l0-11zM301 542l2 1l0 3l-1 4l-3-2l-1-6zM317 517l4 0l-7 11l0-3l-8 2l-2-3l10-8zM301 515l3 5l0 11l-9 10l-5 3l1-6l-3 0l4-3l3-1l-5-1l-1-3l3-10l-1-4l2 1zM216 504l2 3l-8-1l1 3l-2 4l-2-3l-6 1l-3-2l2-4l0 2l2-11l3 3l7-5zM937 467l5 4l-3 4l-6-8zM231 479l5-2l0 2l-5 5l-2 9l-2-1l0-9l-4-1l1-1l4-1l0-5l2 1l2-12zM261 445l-1 7l-6 10l-5 2l-2-1l1-2l3 2l-2-3l3-1l2-9l4-3l1 1l0-3zM276 415l1 2l-4 1l-1 3l-4-3l-1-3l3 1l-2-2l2-7l5 2l0 4l2 1zM438 408l-1 1l-2-6l2-2l7 4l6-3l3 1l-5 3l-1 4l-3-1l-1-3zM917 392l2-4l3 2l-2 4zM459 391l-7-1l4-4l0-3l3 0l0 5l1-1l1 2zM488 380l-3 1l2-4l3-4l2 6zM245 374l2 0l-4 13l-5 2l-2-1l2-18l1 3l4-2zM902 365l2-2l-1 7l-2-1zM621 348l1 2l-8 13l-1 4l5 8l-15 6l-2-2l1-3l-2 1l-2-2l1-5l3 0l5-9zM254 347l2 2l-8 16l2-1l1 6l-5 2l-2-1l3-1l0-2l-3 1l1-3l-2 3l-4-1l3-1l0-5l3-2l-2-1l3-5l-2-2l2-8l3 1l3-4l3-1l2 5zM912 334l3 3l-1 5l-6-3l0-7zM513 213l0 5l-3 1l0 3l-5 0l-4-4l0-6l7-5zM849 67l7 0l-5 15l-17 7l-1-2l4-2l0-4l4-5l-2-3l-4 2l-1-6l5-10l11-12l2 0l-4 22zM921 -271l-4 14l-3 1l-2-3l0-8zM1301 -380l3 3l-5 3l0-2l3-2l-8-4zM1038 -508l-1 4l-4 2l-8-6l0-3l5-3zM1020 -531l1 2l-2 13l-3-12l-2-4l3 2zM305 683l3 3l-4 1l-1-3l-3-3zM579 352l-2 10l-2-1l0-2l-5 4l0-4l-5-1l1-3zM286 570l0 3l-3 1l-3-2l-2-1l2-2l4 2zM320 511l-1 4l-2-3l1-3l2 0zM218 493l0 2l-3 2l-1-2l0-4l2 3l-1-3zM226 486l0 4l-3-1l0-3l1 1l-1-3zM495 383l-5 5l0-4l1-2zM483 374l0 5l-4 1l-1-3zM445 372l0 2l-5 3zM756 142l-1 2l-6 2l-2-4z'
 function homeView(){
  const at=i=>[(S[i][1]-125.6)*66,(38.9-S[i][2])*81],pts=G.flatMap(x=>x.s.map(at)),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs)-30,y0=Math.min(...ys)-26,box=[x0,y0,Math.max(...xs)-x0+46,Math.max(...ys)-y0+22]
  const city=['서울','부산','목포','하카타','히로시마','신오사카','나고야','도쿄'].map(n=>S.findIndex(s=>s[0]===n)).filter(i=>i>=0)
  const marks=()=>city.map(i=>{const [x,y]=at(i);return '<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#fff"/><text x="'+(x+9)+'" y="'+(y-9)+'">'+esc(S[i][0].replace('신오사카','오사카'))+'</text>'}).join('')
- const map=seg=>G.map(x=>'<polyline stroke="#a9c6f2" stroke-width="1.6" points="'+x.s.map(i=>at(i).join()).join(' ')+'"/>').join('')+seg+marks()
+ const map=seg=>'<path class="land" d="'+LAND+'"/>'+G.map(x=>'<polyline stroke="#a9c6f2" stroke-width="1.6" points="'+x.s.map(i=>at(i).join()).join(' ')+'"/>').join('')+seg+marks()
  $('#hero').innerHTML='<div class="in"><div><h2>혼잡도를 계산하고 있습니다</h2><p></p><div class="row"><button onclick="heatMap=true;useEstimate=true;useWait=false;go(1)">혼잡 지도 열기</button><button onclick="useEstimate=true;useWait=false;go(6)">혼잡 순위</button></div></div><svg viewBox="'+box.join(' ')+'" role="img" aria-label="혼잡 구간을 표시한 전체 노선도" onclick="heatMap=true;useEstimate=true;useWait=false;go(1)">'+map('')+'</svg></div>'
  const rank=G.filter(x=>x.a[day]).sort((a,b)=>b.a[day][2]-a.a[day][2]),money=(title,list)=>'<section><div class="bar"><h2>'+title+'</h2></div><table><tbody>'+list.map(x=>'<tr onclick="showLine('+G.indexOf(x)+')"><td class="wraps" style="min-width:0">'+swatch(x)+esc(x.n)+'</td><td class="'+(x.a[day][2]<0?'neg':'')+'"><b>'+cash(x.a[day][2])+'</b></td></tr>').join('')+'</tbody></table></section>'
  $('#body').innerHTML='<section id="watch"><p class="empty">혼잡도를 계산하고 있습니다.</p></section>'+(rank.length?'<div class="duo">'+money('순현금흐름이 많은 노선',rank.slice(0,5))+money('순현금흐름이 적은 노선',rank.slice(-5).reverse())+'</div>':'')
@@ -242,7 +250,7 @@ $('#close').onclick=()=>$('dialog').close()
 $('#info').onclick=()=>modal('<h2>데이터 정보</h2><br>Asia Railroad Network · 회계 최근일 '+iso(latest)+'<p>게임에서 내보낸 철도망, 시간표, 회계 자료를 사용합니다. 실시간 연동은 지원하지 않습니다.</p><br><b>'+fmt(ids.length)+'개 여객역 · '+fmt(T.length)+'편성 · '+G.length+'개 계통</b><p>단일 정차 지점은 계통 목록에서 제외하고, 같은 이름의 상·하행과 내·외선을 묶었습니다. 운행 다이어는 배정된 편성의 주간 계획을 UTC+9로 환산합니다. 방향은 표시된 역 순서 기준입니다. 회차 지점에서 운행을 분리하며 순환선의 끝과 시작을 잇는 구간은 생략합니다.</p><br><b>회계 집계 기준</b><p>'+iso(days[0])+'부터 보존한 일별 기록입니다. 가장 최근 날짜는 부분 집계로 취급합니다. 과거 날짜의 다이어도 최신 시간표의 해당 요일을 표시합니다. 승차 인원은 환승을 포함하고, 출발 횟수는 각 역의 출발을 합산합니다. 순현금흐름은 게임의 cash_total로, 회사 전체에는 건설비와 차량 구입비도 반영됩니다. 추세는 선택일까지의 일별 수치입니다. 게임 회계는 UTC 날짜로 집계되어 한국 시각 오전 9시에 날짜가 바뀝니다.</p>')
 function choose(){
  modal('<h2>노선 선택</h2><input id="query" placeholder="노선명 또는 역 검색"><div id="choices"></div>')
- let q=$('#query');q.oninput=()=>$('#choices').innerHTML=G.map((x,i)=>match(x,q.value)?'<button onclick="setLine('+i+')">'+swatch(x)+'<span>'+esc(x.n)+'<small>'+ends(x)+(x.r.length?'':', 시간표 없음')+'</small></span></button>':'').join('')||'검색 결과가 없습니다.';q.oninput();q.focus()
+ let q=$('#query');q.oninput=()=>$('#choices').innerHTML=G.map((x,i)=>match(x,q.value)?'<button onclick="setLine('+i+')">'+swatch(x)+'<span>'+esc(x.n)+'<small>'+(x.gone?'지금 시간표에 없고 실적 기록만 있음':ends(x)+(x.r.length?'':', 시간표 없음'))+'</small></span></button>':'').join('')||'검색 결과가 없습니다.';q.oninput();q.focus()
 }
 const match=(x,v)=>[x.n,...x.s.filter(passenger).map(i=>S[i][0])].some(n=>n.toLowerCase().replaceAll(' ','').includes(v.toLowerCase().replaceAll(' ',''))),ends=x=>esc(S[x.s[0]]?.[0]||'')+' ↔ '+esc(S[x.s.at(-1)]?.[0]||'')
 function pick(i){$('dialog').close();g=G[i];filter=-1;selected=null;if(page>=3||page==1)page=2;render()}
@@ -386,7 +394,7 @@ function stationSearch(){
  q.oninput();q.focus()
 }
 function mapView(){
- $('#body').innerHTML='<section><div class="bar"><div class="row"><select id="ml" aria-label="노선 강조"><option value="-1">전체 노선</option>'+G.map((x,j)=>'<option value="'+j+'">'+esc(x.n)+'</option>').join('')+'</select><button id="md" disabled>다이어 보기</button><button id="mc" disabled>노선 혼잡도</button></div><div class="row places"><button id="mapheat">혼잡도</button><button id="all">전체</button><button id="kr">수도권</button><button id="busan">부산</button><button id="osaka">오사카</button><button id="tokyo">도쿄</button></div></div><div id="mapkey"></div><div id="atlas"><div id="base"></div><div id="rail" class="map"><svg id="map" viewBox="0 0 950 570"></svg><div class="row"><button id="plus">＋</button><button id="minus">−</button></div></div></div><div class="controls"><span><i class="dot"></i>여객역<i class="dia"></i>신호장</span><div class="row"><span id="status">배경지도 연결 중…</span><button id="toggle">노선도만</button><button id="track">실제 선로</button></div></div></section>'
+ $('#body').innerHTML='<section><div class="bar"><div class="row"><select id="ml" aria-label="노선 강조"><option value="-1">전체 노선</option>'+G.map((x,j)=>x.s.length?'<option value="'+j+'">'+esc(x.n)+'</option>':'').join('')+'</select><button id="md" disabled>다이어 보기</button><button id="mc" disabled>노선 혼잡도</button></div><div class="row places"><button id="mapheat">혼잡도</button><button id="all">전체</button><button id="kr">수도권</button><button id="busan">부산</button><button id="osaka">오사카</button><button id="tokyo">도쿄</button></div></div><div id="mapkey"></div><div id="atlas"><div id="base"></div><div id="rail" class="map"><svg id="map" viewBox="0 0 950 570"></svg><div class="row"><button id="plus">＋</button><button id="minus">−</button></div></div></div><div class="controls"><span><i class="dot"></i>여객역<i class="dia"></i>신호장</span><div class="row"><span id="status">배경지도 연결 중…</span><button id="toggle">노선도만</button><button id="track">실제 선로</button></div></div></section>'
  let root=$('#base'),preview=$('#rail'),offline=true,ready=false,failed=false,M=null,idx=-1,actual=false
  const pal=['#1369dc','#00a085','#9e4ecc','#e36e22','#d53568','#227782','#926417','#455ad8']
  let svg=$('#map'),z=1,u=0,v=0,drag=null,dist=0
@@ -840,6 +848,163 @@ function financial(){
  $('#insights').innerHTML=sec('경영실적 비교',linesSelect(financeLine,'financeLine=+this.value;financial()',true).replace('전체 노선','회사 전체'),html,'기록이 있는 날만 집계합니다. *는 부분 집계입니다. 만차 출발률은 기간 합계 기준이며 차이는 퍼센트포인트입니다. 회사 순현금흐름에는 건설과 차량 구매가 포함됩니다.')
 }
 
+// 역과 역 사이를 게임 선로를 따라 잇는다. 선로 조각은 서로 점을 공유하지 않으므로, 끝점을 가까운 선로에 붙여 길을 만든다
+function railFinder(tracks,points){
+ const K=111320,C=.008,cells=new Map(),cuts=tracks.map(()=>[]),xs=[],ys=[],near=[]
+ const key=(a,b)=>a*100003+b,cosAt=y=>Math.cos(y*Math.PI/180)
+ tracks.forEach((l,t)=>{for(let j=0;j<l.length-1;j++){
+  const [x1,y1]=l[j],[x2,y2]=l[j+1],n=Math.max(1,Math.ceil(Math.max(Math.abs(x2-x1),Math.abs(y2-y1))/C*2));let last=-1
+  for(let q=0;q<=n;q++){const k=key(Math.floor((x1+(x2-x1)*q/n)/C),Math.floor((y1+(y2-y1)*q/n)/C));if(k===last)continue;last=k;let c=cells.get(k);if(!c)cells.set(k,c=[]);c.push(t,j)}
+ }})
+ // 한 점에서 limit(m) 안에 있는 선로마다 가장 가까운 위치
+ function around([x,y],limit,skip=-1){
+  const best=new Map(),s=cosAt(y)*K,cx=Math.floor(x/C),cy=Math.floor(y/C)
+  for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const c=cells.get(key(cx+a,cy+b));if(c)for(let i=0;i<c.length;i+=2){
+   const t=c[i],j=c[i+1];if(t===skip)continue
+   const A=tracks[t][j],B=tracks[t][j+1],ax=(A[0]-x)*s,ay=(A[1]-y)*K,dx=(B[0]-A[0])*s,dy=(B[1]-A[1])*K,u=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(ax+u*dx,ay+u*dy)
+   if(d<=limit&&!(best.get(t)?.d<=d))best.set(t,{t,at:j+u,d})
+  }}
+  return [...best.values()].sort((a,b)=>a.d-b.d)
+ }
+ const spot=(t,at)=>{const l=tracks[t],j=Math.min(l.length-2,Math.floor(at)),u=at-j;return [l[j][0]+(l[j+1][0]-l[j][0])*u,l[j][1]+(l[j+1][1]-l[j][1])*u]}
+ const node=p=>{xs.push(p[0]);ys.push(p[1]);near.push([]);return xs.length-1}
+ const cut=(t,at)=>{const e=cuts[t].find(c=>Math.abs(c[0]-at)<1e-6);if(e)return e[1];const n=node(spot(t,at));cuts[t].push([at,n]);return n}
+ const link=(a,b,w,t=-1,u=0,v=0)=>{near[a].push([b,w,t,u,v]);near[b].push([a,w,t,v,u])}
+ const ends=tracks.map((l,t)=>[cut(t,0),cut(t,l.length-1)])
+ tracks.forEach((l,t)=>[l[0],l.at(-1)].forEach((p,e)=>{for(const h of around(p,120,t).slice(0,4))link(ends[t][e],cut(h.t,h.at),h.d*2+5)}))
+ const stop=new Map();for(const [k,p] of points){const list=around(p,200);if(!list.length)continue;const n=node(p);stop.set(k,n);for(const h of list)link(n,cut(h.t,h.at),h.d*2+5)}
+ cuts.forEach((c,t)=>{c.sort((a,b)=>a[0]-b[0]);const l=tracks[t];for(let i=1;i<c.length;i++){
+  let w=0,p=spot(t,c[i-1][0]);const s=cosAt(p[1])*K;for(let j=Math.floor(c[i-1][0])+1;j<=Math.ceil(c[i][0]);j++){const q=j>=c[i][0]?spot(t,c[i][0]):l[j];w+=Math.hypot((q[0]-p[0])*s,(q[1]-p[1])*K);p=q}
+  link(c[i-1][1],c[i][1],w,t,c[i-1][0],c[i][0])
+ }})
+ const N=xs.length,dist=new Float64Array(N),from=new Int32Array(N),via=new Int32Array(N),seen=new Int32Array(N),done=new Int32Array(N),other=new Set(stop.values());let run=0
+ return (a,b)=>{
+  const S=stop.get(a),E=stop.get(b);if(S==null||E==null)return null
+  const s=cosAt(ys[E])*K*.97,h=n=>Math.hypot((xs[n]-xs[E])*s,(ys[n]-ys[E])*K*.99),straight=h(S),max=straight*1.9+600
+  run++;const heap=[[straight,S]];dist[S]=0;seen[S]=run;from[S]=-1
+  const push=x=>{let i=heap.push(x)-1;while(i){const p=i-1>>1;if(heap[p][0]<=x[0])break;heap[i]=heap[p];i=p}heap[i]=x}
+  const pop=()=>{const r=heap[0],x=heap.pop();if(heap.length){let i=0;for(;;){let c=2*i+1;if(c>=heap.length)break;if(c+1<heap.length&&heap[c+1][0]<heap[c][0])c++;if(heap[c][0]>=x[0])break;heap[i]=heap[c];i=c}heap[i]=x}return r}
+  while(heap.length){
+   const n=pop()[1];if(n===E)break;if(done[n]===run)continue;done[n]=run
+   if(n!==S&&other.has(n))continue
+   near[n].forEach(([m,w],i)=>{const d=dist[n]+w;if(done[m]===run||seen[m]===run&&dist[m]<=d||d+h(m)>max)return;dist[m]=d;seen[m]=run;from[m]=n;via[m]=i;push([d+h(m),m])})
+  }
+  if(seen[E]!==run)return null
+  const steps=[];for(let n=E;n!==S;n=from[n])steps.push([from[n],via[n]])
+  const line=[[xs[S],ys[S]]]
+  for(const [n,i] of steps.reverse()){const [m,,t,u,v]=near[n][i];if(t>=0){if(u<v)for(let j=Math.floor(u)+1;j<v;j++)line.push(tracks[t][j]);else for(let j=Math.ceil(u)-1;j>v;j--)line.push(tracks[t][j])}line.push([xs[m],ys[m]])}
+  return line
+ }
+}
+// 철도망 변천 지도: 배경지도 위에 그리고, 연결할 수 없으면 같은 선을 SVG로 그린다
+const evo={box:null,map:null,ready:false,data:null,bounds:null,at:null}
+const railCache=new Map();let railFind=null
+function railLine(a,b){
+ const k=a<b?a+':'+b:b+':'+a
+ if(!railCache.has(k))railCache.set(k,a<b?railFind(a,b):railFind(b,a))
+ return railCache.get(k)
+}
+const EVO=[['removed','#d9480f',3],['lifted','#d9480f',3],['kept','#2f62ad',2],['laid','#8a3ec2',3.5],['added','#00856c',4.5]]
+function evoShow(data,bounds,refit){
+ evo.data=data
+ if(!evo.box){
+  evo.box=document.createElement('div');evo.box.className='evomap'
+  evo.box.innerHTML='<svg role="img" aria-label="철도망 변화 지도"><g></g><g></g></svg><div class="evobase"></div><div class="evobtn"><button aria-label="확대">＋</button><button aria-label="축소">−</button><button>맞춤</button></div>'
+  const [plus,minus,reset]=evo.box.querySelectorAll('button')
+  plus.onclick=()=>evoZoom(1.8);minus.onclick=()=>evoZoom(1/1.8);reset.onclick=()=>evoFit(evo.bounds)
+  evoGestures(evo.box.querySelector('svg'))
+  clearMap=()=>{evo.map?.remove();Object.assign(evo,{box:null,map:null,ready:false});clearMap=()=>{};hide()}
+  refit=true
+  $('#evo').replaceWith(evo.box);evoConnect(evo.box)
+ }else $('#evo').replaceWith(evo.box)
+ evo.bounds=bounds;evoDraw();if(refit)evoFit(bounds)
+ if(!railFind){
+  evoStatus('선로를 따라 그리고 있습니다.')
+  const box=evo.box
+  setTimeout(()=>{
+   const points=new Map();for(const s of Object.values(networkLog))for(const [k,p] of Object.entries(s.points))points.set(k,[p[1],p[2]])
+   railFind??=railFinder(tracks,points);if(evo.box===box)evoDraw()
+  },60)
+ }
+}
+const evoStatus=s=>{const e=$('#evostatus');if(e)e.textContent=s}
+function evoDraw(){
+ const {lines,stops}=evo.data;let missing=0
+ const list=lines.map(l=>{const found=l.path||railFind&&railLine(l.a,l.b);if(railFind&&!found)missing++;return {...l,guess:!found,path:found||[l.p,l.q]}})
+ if(railFind)evoStatus(missing?'점선 '+missing+'개 구간은 선로를 찾지 못해 직선으로 이었습니다.':'')
+ const feature=(type,coordinates,properties)=>({type:'Feature',geometry:{type,coordinates},properties})
+ evo.net={type:'FeatureCollection',features:list.map(l=>feature('LineString',l.path,{kind:l.kind,guess:l.guess,name:l.name}))}
+ evo.pts={type:'FeatureCollection',features:stops.map(s=>feature('Point',s.at,{key:s.key,name:s.name,fresh:s.fresh,rank:s.fresh?0:s.major?1:2}))}
+ if(evo.ready){evo.map.getSource('net').setData(evo.net);evo.map.getSource('stops').setData(evo.pts);return}
+ evo.box.querySelector('svg g').innerHTML=EVO.flatMap(([kind,color,w])=>[false,true].map(g=>{const d=list.filter(l=>l.kind===kind&&l.guess===g).map(l=>'M'+l.path.map(p=>(p[0]*EX).toFixed(5)+' '+(-p[1]).toFixed(5)).join('L')).join('');return d?'<path d="'+d+'" stroke="'+color+'" stroke-width="'+w+'"'+(g&&railFind?' stroke-dasharray="5 5"':'')+'/>':''})).join('')
+ evoPlace()
+}
+// SVG 좌표: 경도에 EX를 곱해 이 지역의 가로세로 비율을 맞춘다
+const EX=.82
+function evoPlace(){
+ if(!evo.box||evo.ready||!evo.at)return
+ const svg=evo.box.querySelector('svg'),W=svg.clientWidth,H=svg.clientHeight,{x,y,k}=evo.at,[net,pts]=svg.children,seen=[];let out=''
+ net.setAttribute('transform','translate('+(W/2-x*k)+' '+(H/2-y*k)+') scale('+k+')')
+ for(const s of evo.data.stops.slice().sort((a,b)=>b.fresh-a.fresh||b.major-a.major)){
+  const a=W/2+(s.at[0]*EX-x)*k,b=H/2+(-s.at[1]-y)*k;if(a<0||b<0||a>W||b>H)continue
+  const label=(s.fresh||s.major||k>900)&&!seen.some(([p,q])=>Math.abs(a-p)<74&&Math.abs(b-q)<17)
+  if(!label&&!s.fresh&&k<350)continue
+  out+='<circle cx="'+a+'" cy="'+b+'" r="'+(s.fresh?5:3.5)+'" data-k="'+esc(s.key)+'" stroke="'+(s.fresh?'#00856c':'#2f62ad')+'"><title>'+esc(s.name)+'</title></circle>'
+  if(label){seen.push([a,b]);out+='<text x="'+(a+(a>W-70?-8:8))+'" y="'+(b+4)+'" text-anchor="'+(a>W-70?'end':'start')+'">'+esc(s.name)+'</text>'}
+ }
+ pts.innerHTML=out
+}
+function evoFit([w,e,s,n]){
+ if(evo.ready)return evo.map.fitBounds([[w,s],[e,n]],{padding:30,duration:400})
+ const svg=evo.box.querySelector('svg');evo.at={x:(w+e)/2*EX,y:-(s+n)/2,k:Math.min((svg.clientWidth-60)/((e-w)*EX||1),(svg.clientHeight-50)/(n-s||1))};evoPlace()
+}
+function evoZoom(f,px,py){
+ if(evo.ready)return f>1?evo.map.zoomIn():evo.map.zoomOut()
+ const svg=evo.box.querySelector('svg'),a=evo.at,dx=(px??svg.clientWidth/2)-svg.clientWidth/2,dy=(py??svg.clientHeight/2)-svg.clientHeight/2,k=Math.max(25,Math.min(60000,a.k*f))
+ a.x+=dx/a.k-dx/k;a.y+=dy/a.k-dy/k;a.k=k;evoPlace()
+}
+function evoStation(key){const i=window.arnSnapshot.stationIDs?.indexOf(key)??-1;if(i>=0)station(i)}
+function evoGestures(svg){
+ const on=new Map();let moved=0
+ const spot=e=>{const r=svg.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+ svg.onwheel=e=>{e.preventDefault();evoZoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))/300),...spot(e))}
+ svg.onpointerdown=e=>{if(!on.size)moved=0;on.set(e.pointerId,spot(e));svg.setPointerCapture(e.pointerId)}
+ svg.onpointermove=e=>{
+  const was=on.get(e.pointerId);if(!was)return
+  const now=spot(e),other=[...on].find(([id])=>id!==e.pointerId)?.[1];on.set(e.pointerId,now);moved+=Math.hypot(now[0]-was[0],now[1]-was[1])
+  if(other){const gap=p=>Math.hypot(p[0]-other[0],p[1]-other[1])||1;evoZoom(gap(now)/gap(was),other[0],other[1])}
+  else{evo.at.x-=(now[0]-was[0])/evo.at.k;evo.at.y-=(now[1]-was[1])/evo.at.k;evoPlace()}
+ }
+ svg.onpointerup=e=>{on.delete(e.pointerId);if(moved<5&&!on.size){const k=document.elementsFromPoint(e.clientX,e.clientY).find(n=>n.dataset?.k)?.dataset.k;if(k)evoStation(k)}}
+ svg.onpointercancel=e=>on.delete(e.pointerId)
+}
+function evoConnect(box){
+ const root=box.querySelector('.evobase'),alive=()=>evo.box===box
+ const init=()=>{
+  if(!alive())return
+  try{
+   const [w,e,s,n]=evo.bounds,M=evo.map=new maplibregl.Map({container:root,style:'https://tiles.openfreemap.org/styles/positron',bounds:[[w,s],[e,n]],fitBoundsOptions:{padding:30},attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false})
+   M.touchZoomRotate.disableRotation()
+   M.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'<a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>'}))
+   M.once('load',()=>{
+    if(!alive())return
+    M.addSource('net',{type:'geojson',data:evo.net,tolerance:.2});M.addSource('stops',{type:'geojson',data:evo.pts})
+    for(const [kind,color,w] of EVO)for(const g of [false,true])M.addLayer({id:kind+(g?'-guess':''),type:'line',source:'net',filter:['all',['==',['get','kind'],kind],['==',['get','guess'],g]],layout:{'line-join':'round','line-cap':g?'butt':'round'},paint:{'line-color':color,'line-width':['interpolate',['linear'],['zoom'],5,w*.7,13,w*1.3],...(g?{'line-dasharray':[2,2]}:{})}})
+    M.addLayer({id:'stops',type:'circle',source:'stops',paint:{'circle-radius':['interpolate',['linear'],['zoom'],5,['case',['get','fresh'],3.5,1],9,['case',['get','fresh'],5,2.5],13,6],'circle-color':'white','circle-stroke-width':1.6,'circle-stroke-color':['case',['get','fresh'],'#00856c','#2f62ad']}})
+    const font=M.getStyle().layers.find(l=>l.type==='symbol'&&Array.isArray(l.layout?.['text-font'])&&l.layout['text-font'].every(a=>typeof a==='string'))?.layout['text-font']||['Noto Sans Regular']
+    M.addLayer({id:'names',type:'symbol',source:'stops',layout:{'text-field':['get','name'],'text-font':font,'text-size':13,'text-offset':[0,.65],'text-anchor':'top','symbol-sort-key':['get','rank']},paint:{'text-color':['case',['get','fresh'],'#006a56','#12263e'],'text-halo-color':'white','text-halo-width':2}})
+    const pick=(e,layers)=>M.queryRenderedFeatures([[e.point.x-5,e.point.y-5],[e.point.x+5,e.point.y+5]],{layers})[0]
+    M.on('click',e=>{const f=pick(e,['stops','names']);if(f)evoStation(f.properties.key)})
+    M.on('mousemove',e=>{const s=pick(e,['stops','names']),f=s||pick(e,['added','laid','removed','lifted','kept']);M.getCanvas().style.cursor=s?'pointer':'';if(f)tip(e.originalEvent,esc(f.properties.name));else hide()})
+    root.onmouseleave=hide;evo.ready=true;box.classList.add('live')
+   })
+  }catch{evo.map=null}
+ }
+ if(window.maplibregl)return init()
+ const link=document.createElement('link');link.rel='stylesheet';link.href='https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css';document.head.append(link)
+ const script=document.createElement('script');script.src='https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js';script.onload=init;document.head.append(script)
+}
+
 let networkAt=null,networkBase=null,region=0
 function topology(snapshot){
  const nodes=new Set(),edges=new Map(),routes=new Set()
@@ -855,36 +1020,75 @@ function topology(snapshot){
  }
  return {nodes,edges,routes}
 }
-function expansion(){
- let keys=Object.keys(networkLog).sort(),date=t=>t.slice(0,4)+'.'+t.slice(4,6)+'.'+t.slice(6),regions=['전체','한국','일본','수도권','간사이','도쿄']
+// 기록일 사이에 새로 깔거나 걷어낸 선로. rails.days[날짜]는 직전 기록과의 차이다
+const railLog=window.arnSnapshot?.rails
+const lengthOf=list=>{let s=0;for(const l of list)for(let i=1;i<l.length;i++)s+=Math.hypot((l[i][0]-l[i-1][0])*Math.cos(l[i][1]*Math.PI/180),l[i][1]-l[i-1][1])*111.32;return s}
+function railChange(from,to){
+ if(!railLog||from<railLog.from)return null
+ const net=new Map(),step=(l,n)=>{const k=JSON.stringify(l),o=net.get(k);if(o&&o[1]!==n)net.delete(k);else net.set(k,[l,n])}
+ let after=0
+ for(const d of Object.keys(railLog.days).sort()){
+  const {add,del}=railLog.days[d]
+  if(d>to)after+=lengthOf(add)-lengthOf(del)
+  else if(d>from){del.forEach(l=>step(l,-1));add.forEach(l=>step(l,1))}
+ }
+ const pick=n=>[...net.values()].filter(x=>x[1]===n).map(x=>x[0]),add=pick(1),del=pick(-1)
+ // 선로를 나누거나 분기기를 놓으면 같은 자리에 다시 생긴다. 겹치는 부분은 변화로 보지 않는다
+ return {laid:apart(add,del),lifted:apart(del,add),total:lengthOf(tracks)-after}
+}
+function apart(list,other){
+ const C=.002,cells=new Map(),near=15/111320
+ const walk=(l,fn)=>{for(let i=1;i<l.length;i++){const [x1,y1]=l[i-1],[x2,y2]=l[i],n=Math.max(1,Math.ceil(Math.hypot(x2-x1,y2-y1)/.0005));for(let q=0;q<n;q++)fn([x1+(x2-x1)*q/n,y1+(y2-y1)*q/n],[x1+(x2-x1)*(q+1)/n,y1+(y2-y1)*(q+1)/n])}}
+ for(const l of other)walk(l,(a,b)=>{const k=Math.floor(a[0]/C)+','+Math.floor(a[1]/C);if(!cells.has(k))cells.set(k,[]);cells.get(k).push([a,b])})
+ const out=[]
+ for(const l of list){
+  let run=null
+  walk(l,(a,b)=>{
+   const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,s=Math.cos(y*Math.PI/180);let hit=false
+   for(let i=-1;i<2&&!hit;i++)for(let j=-1;j<2&&!hit;j++)for(const [p,q] of cells.get((Math.floor(x/C)+i)+','+(Math.floor(y/C)+j))||[]){
+    const px=(p[0]-x)*s,py=p[1]-y,dx=(q[0]-p[0])*s,dy=q[1]-p[1],u=Math.max(0,Math.min(1,-(px*dx+py*dy)/(dx*dx+dy*dy||1)));if(Math.hypot(px+u*dx,py+u*dy)<near){hit=true;break}
+   }
+   if(hit)run=null;else if(run)run.push(b);else out.push(run=[a,b])
+  })
+ }
+ return out.filter(l=>lengthOf([l])>.03)
+}
+function expansion(refit=false){
+ const keys=Object.keys(networkLog).sort(),date=t=>t.slice(0,4)+'.'+t.slice(4,6)+'.'+t.slice(6),regions=['전체','한국','일본','수도권','간사이','도쿄','변경된 곳']
  if(!keys.length){$('#insights').innerHTML='<section class="empty">시간표 원본을 다시 불러오면 철도망 기록이 생성됩니다.</section>';return}
  networkAt??=keys.length-1;networkBase??=Math.max(0,networkAt-1)
  networkBase=Math.min(networkAt,networkBase)
- let A=networkLog[keys[networkBase]],B=networkLog[keys[networkAt]],a=topology(A),b=topology(B),newNodes=[...b.nodes].filter(k=>!a.nodes.has(k)),newLines=[...b.routes].filter(k=>!a.routes.has(k)),removed=[...a.routes].filter(k=>!b.routes.has(k)),added=[...b.edges].filter(([k])=>!a.edges.has(k))
- let coords=[...a.nodes].map(k=>A.points[k]).concat([...b.nodes].map(k=>B.points[k]))
- let xs=coords.map(s=>s[1]),ys=coords.map(s=>s[2])
- const [west,east,south,north]=[[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)],[126,130,34,38.5],[129,140.6,31.2,37.6],[126.4,127.6,36.95,38.05],[134.9,136.1,34.2,35.1],[139.35,140.18,35.32,35.95]][region]
- let scale=Math.min(930/(east-west||1),415/(north-south||1)*.82)
- function pos(p){return [490+(p[1]-(east+west)/2)*scale,230+((north+south)/2-p[2])*scale/.82]}
- let svg='<svg viewBox="0 0 980 460" class="netplot">'
- function edge(s,[i,j],color,width){svg+='<path stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" d="M'+pos(s.points[i]).join(' ')+'L'+pos(s.points[j]).join(' ')+'"><title>'+esc(s.points[i][0])+' ↔ '+esc(s.points[j][0])+'</title></path>'}
- for(const [k,v] of a.edges)if(!b.edges.has(k))edge(A,v,'#e97350',3)
- for(const [k,v] of b.edges)if(a.edges.has(k))edge(B,v,'#7891ae',2)
- for(const [,v] of added)edge(B,v,'#008a70',4)
- let occupied=[]
- for(let k of [...newNodes,...[...b.nodes].filter(k=>a.nodes.has(k))]){
- let p=B.points[k],[x,y]=pos(p),fresh=!a.nodes.has(k)
- if(x<0||x>980||y<0||y>460)continue
- let show=fresh||region>2||['서울','부산','대전','동대구','목포','하카타','나고야','신오사카','도쿄','히로시마','강릉','가나자와'].includes(p[0])
- svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(fresh?4:1.6)+'" fill="'+(fresh?'#008a70':'#41607e')+'"><title>'+esc(p[0])+'</title></circle>'
- if(show&&!occupied.some(([a,b])=>Math.abs(x-a)<79&&Math.abs(y-b)<17)){occupied.push([x,y]);svg+='<text x="'+(x+(x>880?-7:7))+'" text-anchor="'+(x>880?'end':'start')+'" y="'+(y+4)+'">'+esc(p[0])+'</text>'}
+ const A=networkLog[keys[networkBase]],B=networkLog[keys[networkAt]],a=topology(A),b=topology(B),rail=railChange(keys[networkBase],keys[networkAt])
+ const newLines=[...b.routes].filter(k=>!a.routes.has(k)),removed=[...a.routes].filter(k=>!b.routes.has(k)),added=[...b.edges].filter(([k])=>!a.edges.has(k)),lost=[...a.edges].filter(([k])=>!b.edges.has(k))
+ const P=Object.keys(B.points),newPoints=P.filter(k=>!A.points[k]),lostPoints=Object.keys(A.points).filter(k=>!B.points[k]),renamed=P.filter(k=>A.points[k]&&A.points[k][0]!==B.points[k][0])
+ // 노선별: 정차역, 편성 수, 운행 횟수
+ const stopsOf=s=>{const m=new Map();for(const [n,p] of s.lines){if(!m.has(n))m.set(n,new Set());p.forEach(k=>s.points[k]&&m.get(n).add(k))}return m},sa=stopsOf(A),sb=stopsOf(B),shifts=[]
+ for(const [n,now] of sb){
+  const was=sa.get(n);if(!was)continue
+  const names=(s,list)=>{const v=list.map(k=>s.points[k][0]);return v.slice(0,6).join(', ')+(v.length>6?' 외 '+(v.length-6)+'곳':'')},plus=[...now].filter(k=>!was.has(k)),minus=[...was].filter(k=>!now.has(k)),p=A.ops?.[n],q=B.ops?.[n],text=[]
+  if(plus.length)text.push('정차역 추가: '+names(B,plus));if(minus.length)text.push('정차역 제외: '+names(A,minus))
+  if(A.ops&&B.ops&&(p?.[1]||0)!==(q?.[1]||0))text.push('편성 '+(p?.[1]||0)+' → '+(q?.[1]||0)+'개')
+  if(A.ops&&B.ops&&(p?.[0]||0)!==(q?.[0]||0))text.push('주간 운행 '+fmt(p?.[0]||0)+' → '+fmt(q?.[0]||0)+'회')
+  if(text.length)shifts.push(n+' · '+text.join(' / '))
  }
+ const xy=(s,k)=>[s.points[k][1],s.points[k][2]],box=(c,m=0)=>{let w=180,e=-180,s=90,n=-90;for(const [x,y] of c){w=Math.min(w,x);e=Math.max(e,x);s=Math.min(s,y);n=Math.max(n,y)}return [w-m,e+m,s-m,n+m]}
+ const changed=[...newPoints,...added.flatMap(x=>x[1])].map(k=>xy(B,k)).concat([...lostPoints,...lost.flatMap(x=>x[1])].map(k=>xy(A,k)),rail?rail.laid.concat(rail.lifted).flat():[])
+ if(region===6&&!changed.length)region=0
+ const bounds=region===0?box([...a.nodes].map(k=>xy(A,k)).concat([...b.nodes].map(k=>xy(B,k)))):region===6?box(changed,.01):[,[126,130,34,38.5],[129,140.6,31.2,37.6],[126.4,127.6,36.95,38.05],[134.9,136.1,34.2,35.1],[139.35,140.18,35.32,35.95]][region]
+ const lines=[],put=(s,[i,j],kind)=>{const p=s.points[i],q=s.points[j];lines.push({a:i,b:j,p:[p[1],p[2]],q:[q[1],q[2]],kind,name:p[0]+' ↔ '+q[0]+({added:' · 신규',removed:' · 사라짐'}[kind]||'')})}
+ for(const [,v] of lost)put(A,v,'removed')
+ for(const [k,v] of b.edges)put(B,v,a.edges.has(k)?'kept':'added')
+ if(rail)for(const [kind,name] of [['laid','새로 깐 선로'],['lifted','걷어낸 선로']])for(const path of rail[kind])lines.push({path,kind,name})
+ const main=new Set(['서울','부산','대전','동대구','목포','하카타','나고야','신오사카','도쿄','히로시마','강릉','가나자와']),stops=[...new Set([...b.nodes,...newPoints])].map(k=>({key:k,name:B.points[k][0],at:xy(B,k),fresh:!A.points[k]||!a.nodes.has(k),major:main.has(B.points[k][0])}))
  const chooseDate=(i,idx)=>sel(i?'networkAt=+this.value;expansion()':'networkBase=+this.value;expansion()',keys.slice(0,i?keys.length:networkAt+1).map((t,j)=>opt(j,date(t),j===idx)).join(''),i?'비교일':'기준일')
- $('#insights').innerHTML=sec('철도망 변화',chooseDate(0,networkBase)+' → '+chooseDate(1,networkAt)+sel('region=+this.value;expansion()',regions.map((v,j)=>opt(j,v,region===j)).join(''),'지도 범위'),'<div class="akpis">'+infoTile('기록일',keys.length+'일','같은 날은 최신본')+infoTile('운행계통',b.routes.size+'개','추가 '+newLines.length+' · 제외 '+removed.length)+infoTile('정차 지점',fmt(b.nodes.size)+'곳','신규 '+newNodes.length+'곳 · 신호장 포함')+infoTile('인접역 연결',fmt(b.edges.size)+'개','추가 '+added.length+'개')+'</div><div class="controls">'+(keys.length>1?'<input aria-label="기록일 이동" type="range" min="0" max="'+(keys.length-1)+'" value="'+networkAt+'" onchange="networkAt=+this.value;expansion()">':'첫 기록입니다. 다른 날짜의 시간표가 추가되면 비교할 수 있습니다.')+'<b style="color:#008a70">신규 연결</b><b style="color:#516582">기존 연결</b><b style="color:#c45831">사라진 연결</b></div>'+svg+'</svg>','시간표 원본의 정차 순서를 연결한 도식입니다. 비영업 구간이나 실제 개통·폐선일은 판정하지 않습니다. 지표는 전체 철도망 기준입니다.')+
- sec('변경 내역','',tab(['유형','대상'],[['계통 추가',newLines],['계통 제외',removed],['정차 지점 추가',newNodes.map(k=>B.points[k][0])],['신규 연결',added.map(([,v])=>v.map(k=>B.points[k][0]).join(' ↔ '))]].flatMap(([n,list])=>list.map(s=>'<tr><td>'+n+'</td><td>'+esc(s)+'</td></tr>')).join('')))
+ const km=v=>(v>=100?fmt(v):v.toFixed(1))+'km',laid=rail&&lengthOf(rail.laid),lifted=rail&&lengthOf(rail.lifted),key=(c,n)=>'<span><i style="background:'+c+'"></i>'+n+'</span>'
+ const idle=newPoints.filter(k=>!b.nodes.has(k)).length
+ $('#insights').innerHTML=sec('철도망 변화',chooseDate(0,networkBase)+' → '+chooseDate(1,networkAt)+sel('region=+this.value;expansion(true)',regions.map((v,j)=>j<6||changed.length?opt(j,v,region===j):'').join(''),'지도 범위'),'<div class="akpis">'+infoTile('운행계통',b.routes.size+'개','추가 '+newLines.length+' · 제외 '+removed.length+' · 내용 변경 '+shifts.length)+infoTile('역과 시설',fmt(P.length)+'곳','추가 '+newPoints.length+(idle?' (노선 없음 '+idle+')':'')+' · 제외 '+lostPoints.length)+infoTile('선로 길이',rail?km(rail.total):km(lengthOf(tracks)),rail?'신설 '+km(laid)+' · 철거 '+km(lifted):'이 기준일의 선로 기록 없음')+infoTile('인접역 연결',fmt(b.edges.size)+'개','추가 '+added.length+' · 제외 '+lost.length)+'</div><div class="controls">'+(keys.length>1?'<input aria-label="기록일 이동" type="range" min="0" max="'+(keys.length-1)+'" value="'+networkAt+'" onchange="networkAt=+this.value;expansion()">':'첫 기록입니다. 다른 날짜의 시간표가 추가되면 비교할 수 있습니다.')+'<div class="legend">'+key('#00856c','신규 연결')+key('#8a3ec2','새로 깐 선로')+key('#2f62ad','기존 연결')+key('#d9480f','사라진 연결과 선로')+'</div></div><div id="evo"></div>','<span id="evostatus"></span> 기록일은 '+keys.length+'일입니다. 정차역 사이는 게임 선로에서 가장 짧은 길로 이었습니다. 나란한 선로가 여러 개면 실제 운행 선로와 다를 수 있고, 지금은 철거된 선로는 직선으로 보일 수 있습니다. 선로 길이는 복선을 각각 더한 값입니다. 지표는 전체 철도망 기준입니다.')+
+ sec('변경 내역','',tab(['유형','대상'],[['계통 추가',newLines],['계통 제외',removed],['계통 변경',shifts],['선로 신설',laid>0?[km(laid)]:[]],['선로 철거',lifted>0?[km(lifted)]:[]],['역·시설 추가',newPoints.map(k=>B.points[k][0]+(b.nodes.has(k)?'':' · 노선 없음'))],['역·시설 제외',lostPoints.map(k=>A.points[k][0])],['이름 변경',renamed.map(k=>A.points[k][0]+' → '+B.points[k][0])],['신규 연결',added.map(([,v])=>v.map(k=>B.points[k][0]).join(' ↔ '))],['사라진 연결',lost.map(([,v])=>v.map(k=>A.points[k][0]).join(' ↔ '))]].flatMap(([n,list])=>list.map(s=>'<tr><td>'+n+'</td><td class="wraps">'+esc(s)+'</td></tr>')).join('')))
+ evoShow({lines,stops},bounds,refit)
 }
 
-let timer;window.onresize=()=>{clearTimeout(timer);timer=setTimeout(()=>{if($('#chart'))draw();if($('#trend'))trend()},150)}
+let timer;window.onresize=()=>{clearTimeout(timer);timer=setTimeout(()=>{if($('#chart'))draw();if($('#trend'))trend();if(evo.box)evoPlace()},150)}
 // 브라우저 이전·다음(마우스 엄지버튼, Alt+←/→, 모바일 뒤로 가기) 지원
 const trail=(()=>{
  const box=$('dialog')
@@ -942,13 +1146,15 @@ trail.begin()
 $('footer span').textContent='시간표 '+scheduleDate.replace(/(....)(..)(..)/,'$1-$2-$3')+', 회계 '+iso(latest)+', 한국 시각'
 </script>
 <script>
+// 상·하행을 묶은 노선 이름
+const lineName=s=>s.replace(/\s*\((상행|하행|내선순환|외선순환)\)$/,'').replace('하카타공힝','하카타공항').replace(/\s*\((상행|하행)\)(?=\/)/,'').replace(/선(상행|하행)$/,'선').replace(/\/([^/]+?)(행|발)$/,(m,a)=>a.endsWith('착')?m:'/'+a+'착발')
 function parseTimetable(t,stamp,metaOnly=false){
  const C=k=>t.filter(x=>x.class===k),ss=C('Station'),tt=C('Train'),W=604800
  const S=ss.map(x=>[x.name,...x.lonlat]),T=tt.map(x=>[x.name,x.code]),G=[]
- const ids=new Map(ss.map((x,i)=>[x.id,i])),tr=new Map(tt.map((x,i)=>[x.id,i])),lines=new Map(),names=new Map(),patterns=new Map()
+ const ids=new Map(ss.map((x,i)=>[x.id,i])),tr=new Map(tt.map((x,i)=>[x.id,i])),lines=new Map(),names=new Map(),patterns=new Map(),ops={}
  for(const x of C('Line')){
   if(x.stops.length<2)continue
-  const n=x.name.replace(/\s*\((상행|하행|내선순환|외선순환)\)$/,'').replace('하카타공힝','하카타공항').replace(/\s*\((상행|하행)\)(?=\/)/,'').replace(/선(상행|하행)$/,'선').replace(/\/([^/]+?)(행|발)$/,(m,a)=>a.endsWith('착')?m:'/'+a+'착발')
+  const n=lineName(x.name)
   let g=names.get(n)
   if(!g){g={n,s:[],a:{},r:[],p:[],codes:[]};names.set(n,g);G.push(g);patterns.set(g,new Map())}
   const s=x.stops.map(a=>ids.get(a.station_id)??-1)
@@ -963,6 +1169,7 @@ function parseTimetable(t,stamp,metaOnly=false){
    for(const r of h.runs){
     if(!lines.has(r.line_id))continue
     const {g,s}=lines.get(r.line_id),ps=patterns.get(g),raw=r.arrival_departure,times=[],seq=[]
+    if(raw.length){const o=ops[g.n]??=[0,new Set()];o[0]++;o[1].add(trains.get(h.id))}
     for(let i=0;i<raw.length/2;i++){
      const a=s[(i+r.enter_stop_idx)%s.length]
      if(a<0)continue // 경유점은 정차역이 아니므로 회차 판정 전에 제외
@@ -989,7 +1196,7 @@ function parseTimetable(t,stamp,metaOnly=false){
  }
  for(const g of G)g.r.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2])
  if(!S.length||!G.length||(!metaOnly&&!T.length))throw Error('시간표 JSON에서 역, 노선 또는 열차를 찾지 못했습니다.')
- return {S,T,G,ids,lines,trainIDs:tt.map(x=>x.id),tracks:[],D:{},scheduleDate:stamp.slice(0,8)}
+ return {S,T,G,ops:metaOnly?null:opsCount(ops),ids,lines,trainIDs:tt.map(x=>x.id),tracks:[],D:{},scheduleDate:stamp.slice(0,8)}
 }
 function parseGeo(o,f){
  if(!Array.isArray(f.features))throw Error('철도망 JSON의 형식을 확인해 주세요.')
@@ -1044,47 +1251,91 @@ function mergeLedger(o,ledger){
    else v.forEach((value,i)=>g.a[d][i]+=value)
   }
  }
- delete o.ids;delete o.lines
+ o.G=o.G.filter(g=>!g.gone||Object.keys(g.a).length)
+ delete o.ids;delete o.lines;delete o.ops
  if(!Object.keys(o.D).length)throw Error('회계 TSV 파일이 필요합니다.')
  return o
 }
-function networkOf(o){
+const opsCount=o=>Object.fromEntries(Object.entries(o).map(([n,[runs,sets]])=>[n,[runs,sets.size]]))
+// 철도망 변천에 쓰는 하루치 기록: 역, 노선별 정차역, 노선별 [주간 운행 횟수, 편성 수]
+function networkOf(o,ops=o.ops){
  const keys=[...o.ids.keys()]
- return {points:Object.fromEntries(keys.map((k,i)=>[k,o.S[i]])),lines:o.G.map(x=>[x.n,x.s.map(i=>keys[i])])}
+ return {points:Object.fromEntries(keys.map((k,i)=>[k,o.S[i]])),lines:o.G.map(x=>[x.n,x.s.map(i=>keys[i])]),...(ops?{ops}:{})}
+}
+function packedOps(f){
+ if(!f.ops)return null
+ const out={},names=new Map(f.lines.map(x=>[x[0],lineName(x[1])]))
+ for(const [id,[runs,sets]] of Object.entries(f.ops)){const o=out[names.get(id)]??=[0,new Set()];o[0]+=runs;sets.forEach(t=>o[1].add(t))}
+ return opsCount(out)
+}
+// 지금 시간표에 없는 노선도 회계 기록이 남도록 이름을 붙여 둔다
+function keepPastLines(o,registry){
+ const ran=new Set(Object.values(o.history).flatMap(x=>x.lines.map(y=>y[0]))) // 차량기지처럼 운행계통이 아닌 항목은 제외
+ for(const [id,[name]] of Object.entries(registry||{})){
+  if(o.lines.has(id))continue
+  const n=lineName(name);if(!ran.has(n))continue
+  let g=o.G.find(x=>x.n===n||x.n===n+' (폐지)')
+  if(!g){g={n:n+' (폐지)',s:[],a:{},r:[],p:[],codes:[name],gone:true};o.G.push(g)}
+  o.lines.set(id,{g,s:[]})
+ }
 }
 // ARN_publish.py가 만든 압축본을 원본과 같은 구조로 되돌린다
-async function readPack(base,progress){
- const root=new URL('data/pack/',base),head=await fetch(new URL('manifest.json',root),{cache:'no-cache'})
- if(head.status===404)return null
- if(!head.ok)throw Error('데이터 목록 요청 실패 ('+head.status+')')
- const list=await head.json()
- const get=async e=>{
+function packSource(base){
+ const local=window.arnPack
+ if(!base)return local?{list:async()=>local.manifest,bytes:async e=>Uint8Array.from(atob(local.files[e.file]),c=>c.charCodeAt(0))}:null
+ const root=new URL('data/pack/',base)
+ return {async list(){
+  const head=await fetch(new URL('manifest.json',root),{cache:'no-cache'})
+  if(head.status===404)return null
+  if(!head.ok)throw Error('데이터 목록 요청 실패 ('+head.status+')')
+  return head.json()
+ },async bytes(e){
   const url=new URL(e.file,root);url.searchParams.set('v',e.v)
   const r=await fetch(url);if(!r.ok)throw Error(e.file+' 요청 실패 ('+r.status+')')
-  const bytes=new Uint8Array(await r.arrayBuffer())
+  return new Uint8Array(await r.arrayBuffer())
+ }}
+}
+async function readPack(base,progress,part=false){
+ const source=packSource(base),list=await source?.list()
+ if(!list)return null
+ const get=async e=>{
+  const bytes=await source.bytes(e)
   if(bytes[0]!==31||bytes[1]!==139)return JSON.parse(new TextDecoder().decode(bytes))
   return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
  }
  await progress('운행 데이터를 내려받고 있습니다.')
  const dayKeys=Object.keys(list.days),past=list.showHistory.filter(k=>k!==list.timetable.slice(0,8))
- const [core,tracks,ledger,stations,old]=await Promise.all([get(list.core),get(list.tracks),get(list.accounts),Promise.all(dayKeys.map(k=>get(list.days[k]))),Promise.all(past.map(k=>get(list.history[k])))])
+ const [core,tracks,ledger,stations,old,now,rails,registry]=await Promise.all([get(list.core),get(list.tracks),get(list.accounts),Promise.all(dayKeys.map(k=>get(list.days[k]))),Promise.all(past.map(k=>get(list.history[k]))),get(list.history[list.timetable.slice(0,8)]),list.rails?get(list.rails):null,list.lines?get(list.lines):null])
  await progress('운행 계획을 펼치고 있습니다.')
  const meta=x=>[...x.stations.map(([id,name,lonlat])=>({class:'Station',id,name,lonlat})),...x.lines.map(([id,name,stops])=>({class:'Line',id,name,stops:stops.map(station_id=>({station_id}))}))]
+ const all={fleet:Object.fromEntries(core.trains.filter(x=>x[3]).map(x=>[x[0],x[3]]))}
+ for(const [d,rows] of Object.entries(ledger))all[d]=Object.fromEntries(Object.entries(rows).map(([k,v])=>[k,[list.dayStamps[d],v]]))
+ dayKeys.forEach((d,i)=>{for(const [k,v] of Object.entries(stations[i]))all[d][k]=[list.dayStamps[d],v]})
+ const history={};past.forEach((k,i)=>history[k]=networkOf(parseTimetable(meta(old[i]),k,true),packedOps(old[i])))
+ if(part)return {stamp:list.timetable,all,tracks,rails,registry,history:{...history,[list.timetable.slice(0,8)]:networkOf(parseTimetable(meta(now),list.timetable,true),packedOps(now))}}
  const schedules=core.schedules.map(([tz_delta_s,trains,shifts])=>({class:'Schedule',tz_delta_s,trains,shifts:shifts.map(([id,r])=>{
   const runs=[]
   for(let i=0;i<r.length;i+=4){let t=r[i+3];const times=[t];for(const d of core.shapes[r[i+2]])times.push(t+=d);runs.push({line_id:core.lines[r[i]][0],enter_stop_idx:r[i+1],arrival_departure:times})}
   return {id,runs}
  })}))
  const o=parseTimetable([...meta(core),...core.trains.map(([id,name,code])=>({class:'Train',id,name,code})),...schedules],list.timetable)
- o.tracks=tracks
- const all={fleet:Object.fromEntries(core.trains.filter(x=>x[3]).map(x=>[x[0],x[3]]))}
- for(const [d,rows] of Object.entries(ledger))all[d]=Object.fromEntries(Object.entries(rows).map(([k,v])=>[k,[list.dayStamps[d],v]]))
- dayKeys.forEach((d,i)=>{for(const [k,v] of Object.entries(stations[i]))all[d][k]=[list.dayStamps[d],v]})
- o.history={};past.forEach((k,i)=>o.history[k]=networkOf(parseTimetable(meta(old[i]),k,true)))
- o.history[list.timetable.slice(0,8)]=networkOf(o)
+ o.tracks=tracks;o.history=history;o.rails=rails
+ o.history[list.timetable.slice(0,8)]=networkOf(o);keepPastLines(o,registry)
  return mergeLedger(o,all)
 }
+// 두 선로 목록의 차이. ARN_publish.py의 track_change와 같은 계산
+function trackChange(was,now){
+ const key=l=>JSON.stringify(l),a=new Set(was.map(key)),b=new Set(now.map(key))
+ return {add:now.filter(l=>!a.has(key(l))),del:was.filter(l=>!b.has(key(l)))}
+}
 async function readARN(files,ledger,progress,snapshots={}){
+ const saved=await readPack(null,progress,true).catch(()=>null)
+ if(saved){
+  for(const [d,rows] of Object.entries(saved.all)){
+   if(d==='fleet'){ledger.fleet={...rows,...ledger.fleet};continue}
+   const day=ledger[d]??={};for(const [k,v] of Object.entries(rows))if(!day[k]||day[k][0].slice(0,16)<v[0])day[k]=v
+  }
+ }
  const byType={Accounting:[],Timetable:[]}
  let geo
  for(const f of files){
@@ -1094,7 +1345,7 @@ async function readARN(files,ledger,progress,snapshots={}){
  }
  for(const a of Object.values(byType))a.sort((x,y)=>x[1].localeCompare(y[1]))
  const timetable=byType.Timetable.at(-1)
- if(!timetable||!geo||(!byType.Accounting.length&&!Object.keys(ledger).length))throw Error('같은 폴더에 Asia Railroad Network.json, Timetable Export JSON, Accounting Export TSV를 넣어 주세요.')
+ if(!timetable||!geo||(!byType.Accounting.length&&!Object.keys(ledger).some(k=>k!=='fleet')))throw Error('같은 폴더에 Asia Railroad Network.json, Timetable Export JSON, Accounting Export TSV를 넣어 주세요.')
  await progress('운행 시간표를 읽고 있습니다.')
  const o=parseTimetable(JSON.parse(await timetable[0].text()),timetable[1])
  await progress('역과 선로를 연결하고 있습니다.')
@@ -1119,6 +1370,12 @@ async function readARN(files,ledger,progress,snapshots={}){
  const current=networkOf(o)
  snapshots[timetable[1]]=current
  for(const [stamp,v] of Object.entries(snapshots).sort())if(stamp<=timetable[1])o.history[stamp.slice(0,8)]=v
+ if(saved){
+  const day=timetable[1].slice(0,8),last=saved.stamp.slice(0,8)
+  for(const [d,v] of Object.entries(saved.history))if(d<day&&(!o.history[d]?.ops||d<=last))o.history[d]=v
+  if(day>last&&saved.rails)o.rails={from:saved.rails.from,days:{...saved.rails.days,[day]:trackChange(saved.tracks,o.tracks)}}
+  keepPastLines(o,saved.registry)
+ }
  return mergeLedger(o,ledger)
 }
 
@@ -1147,6 +1404,8 @@ function show(data){
  app.textContent='const {G,S,T,D,scheduleDate,tracks}=window.arnSnapshot;\n'+el('application').textContent
  document.body.append(app)
 }
+// index.html 옆에 ARN_publish가 만든 arn-data.js가 있으면 읽는다. file://에서는 fetch를 쓸 수 없어 스크립트로 불러온다
+const localPack=()=>new Promise(r=>{const s=document.createElement('script');s.src='arn-data.js';s.onload=()=>r(!!window.arnPack);s.onerror=()=>r(false);document.head.append(s)})
 async function load(files,handle=null){
  if(busy)return
  busy=true
@@ -1154,8 +1413,9 @@ async function load(files,handle=null){
  buttons.forEach(b=>b.disabled=true)
  try{
   if(!files){
-   const data=await readPack(new URL('./',location.href),s=>{note(s);return new Promise(r=>setTimeout(r,20))})
+   const data=await readPack(remote?new URL('./',location.href):null,s=>{note(s);return new Promise(r=>setTimeout(r,20))})
    if(data)return show(data)
+   if(!remote)throw Error('누적 기록을 열지 못했습니다. 폴더를 선택해 주세요.')
    files=await catalog()
   }
   const ledgerKey=remote&&!handle&&!manual?'pages-ledger':'ledger'
@@ -1252,12 +1512,22 @@ if(remote&&!manual){
  state('data 폴더에서 파일 목록을 읽고 있습니다.')
  load(null)
 }else if(!manual){
- get('directory').then(async h=>{
-  if(!h||busy)return
-  directory=h;el('raw-reopen').hidden=false
-  if(await h.queryPermission({mode:'read'})==='granted')await fromDir(h)
- }).catch(()=>note('폴더를 다시 선택해 주세요.'))
+ state('누적된 기록을 확인하고 있습니다.')
+ Promise.all([localPack(),get('directory')]).then(async([pack,h])=>{
+  if(busy)return
+  let open=false
+  if(h){directory=h;el('raw-reopen').hidden=false;open=await h.queryPermission({mode:'read'}).catch(()=>'')==='granted'}
+  if(pack){
+   // 폴더에 더 새로운 시간표가 있으면 폴더를 읽고, 아니면 누적 기록을 연다
+   let newest=''
+   if(open)try{for await(const k of h.keys()){const m=k.match(/Timetable Export (\d{8}T\d{6}Z)/);if(m&&m[1]>newest)newest=m[1]}}catch{}
+   if(newest<=window.arnPack.manifest.timetable)return load(null)
+  }
+  state('');note('파일은 이 기기에서 처리됩니다.')
+  if(open)await fromDir(h)
+ }).catch(()=>{state('');note('폴더를 다시 선택해 주세요.')})
 }
+if(manual&&!remote)localPack()
 if(manual)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
 })()
 </script></body></html>
