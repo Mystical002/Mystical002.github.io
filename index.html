@@ -268,11 +268,11 @@ function render(){clearMap();hide();
 function move(k){start=Math.min(1440-span,Math.max(0,start+k*span));draw()}
 function runs(source=g){let gLine=source;
  let a=[],t=dow(day)*86400
- for(let [b,id,p] of gLine.r){
+ for(let [b,id,p,home] of gLine.r){
  let path=gLine.p[p],s=(b-t+week)%week;if(s>86400)s-=week
  if(s+path.at(-1)[2]<0||s>=86400)continue
  let dir=path.slice(1).reduce((sum,a,i)=>sum+Math.sign(gLine.s.indexOf(a[0])-gLine.s.indexOf(path[i][0])),0)>=0?0:1
- a.push({s,id,path,dir,key:id+'-'+s+'-'+p})
+ a.push({s,id,path,dir,home,key:id+'-'+s+'-'+p})
  }
  return a.sort((a,b)=>a.s-b.s)
 }
@@ -776,24 +776,49 @@ function stationRanking(){
 function jumpDiagram(i,key,t){
  g=G[i];selected=key;filter=-1;span=60;start=Math.max(0,Math.min(1380,Math.floor((t-600)/1800)*30));wide=false;page=2;render();window.scrollTo(0,0)
 }
+const mid=a=>{const v=[...a].sort((x,y)=>x-y);return v.length?(v[v.length>>1]+v[v.length-1>>1])/2:null}
+/* 양 끝 역에서 첫차가 따로 출발하는 노선은, 반대쪽에서 온 편성이 닿기 전과 먼저 끊긴 뒤에 한쪽 편성만 다녀 간격이 벌어진다.
+   그래서 그 시각에 다니고 있는 편성 무리(출발한 기점별)끼리의 평소 간격과 비교한다. */
 function detectGaps(line,st,dir,factor){
- let rows=stationRows(st).filter(a=>a.x===line&&a.r.dir===dir&&a.dep!=null).sort((a,b)=>a.dep-b.dep)
- let gaps=rows.slice(1).map((a,i)=>({a,prev:rows[i],gap:a.dep-rows[i].dep}))
- let normal=gaps.map(x=>x.gap).filter(v=>v>0&&v<=7200).sort((a,b)=>a-b)
- const median=normal.length?(normal[Math.floor(normal.length/2)]+normal[Math.floor((normal.length-1)/2)])/2:null
- for(const x of gaps)x.flag=x.gap===0?'동시 출발':x.gap>7200?'장시간 공백':normal.length<3?'표본 부족':x.gap>=median*factor?'장간격':x.gap<=median/factor?'단간격':'정상'
+ const rows=stationRows(st).filter(a=>a.x===line&&a.r.dir===dir&&a.dep!=null).sort((a,b)=>a.dep-b.dep)
+ const sets=new Map();for(const a of rows){const k=a.r.home??-1;if(!sets.has(k))sets.set(k,[]);sets.get(k).push(a.dep)}
+ const groups=[...sets].filter(([,v])=>v.length>2).map(([home,at])=>({home,at,head:mid(at.slice(1).map((t,i)=>t-at[i]).filter(v=>v>0&&v<=14400))})).filter(x=>x.head)
+ // 이 사이에 쉬고 있던 무리인지: 첫차 전, 막차 뒤, 또는 평소 간격의 2.5배가 넘게 비는 동안
+ const resting=(x,a,b)=>{const before=x.at.filter(t=>t<=a).at(-1),after=x.at.find(t=>t>=b);return before==null||after==null||after-before>Math.max(7200,x.head*2.5)}
+ const gaps=rows.slice(1).map((a,i)=>{
+  const prev=rows[i],ends=[a.r.home??-1,prev.r.home??-1],on=groups.filter(x=>ends.includes(x.home)||!resting(x,prev.dep,a.dep))
+  return {a,prev,gap:a.dep-prev.dep,on,key:on.map(x=>x.home).join()}
+ })
+ const normal=gaps.map(x=>x.gap).filter(v=>v>0&&v<=7200),median=mid(normal),base=new Map()
+ for(const x of gaps){
+  if(!base.has(x.key)){const same=gaps.filter(y=>y.key===x.key&&y.gap>0&&y.gap<=14400).map(y=>y.gap);base.set(x.key,groups.length>1&&x.on.length===1?x.on[0].head:same.length>2?mid(same):median)}
+  const usual=x.base=base.get(x.key)
+  if(x.gap===0)x.flag='동시 출발'
+  else if(x.gap>7200&&x.prev.dep<12600&&x.a.dep>10800){x.flag='정상';x.note='심야에 운행 없음'}
+  else if(groups.length>1&&x.on.length===1&&x.gap<usual*factor&&x.gap>usual/factor){x.flag='정상';x.note=S[x.on[0].home][0]+'발 편성만 운행'}
+  else x.flag=x.gap>Math.max(7200,(usual||0)*factor)?'장시간 공백':normal.length<3?'표본 부족':x.gap>=usual*factor?'장간격':x.gap<=usual/factor?'단간격':'정상'
+ }
  return {gaps,median,rows}
 }
-let onlyFlags=true
+// 회계 기록의 열차별 지연. 정차 한 번에 평균 얼마나 늦게 도착했는지로 본다
+const lateOf=id=>{const a=window.arnSnapshot.late?.[day]?.[id];return a?{total:a[0],extra:a[1],signal:a[2],n:a[3],avg:a[0]/Math.max(1,a[3])}:null}
+const lateKnown=()=>!!window.arnSnapshot.late?.[day],secs=v=>v<1?'없음':v<60?Math.round(v)+'초':v<3600?dur(Math.round(v)):Math.floor(v/3600)+'시간 '+Math.floor(v%3600/60)+'분'
+let onlyFlags=true,lateLimit=60
 function gapAnalysis(){
- let stops=g.s.filter(passenger),dirs=directions()
+ const stops=g.s.filter(passenger),dirs=directions()
  if(!stops.includes(gapStation))gapStation=gapDir?stops.at(-1):stops[0]
- let {gaps,median,rows}=detectGaps(g,gapStation,gapDir,gapFactor)
- let flags=gaps.filter(x=>!['정상','표본 부족'].includes(x.flag)),max=Math.max(0,...gaps.map(x=>x.gap))
- let controls=sel('gapDir=+this.value;gapStation=null;gapAnalysis()',dirs.map((d,i)=>opt(i,d,i===gapDir)).join(''),'방향')+sel('gapStation=+this.value;gapAnalysis()',stops.map(i=>opt(i,S[i][0],gapStation===i)).join(''),'출발역')+sel('gapFactor=+this.value;gapAnalysis()',[1.25,1.5,2,3].map(v=>opt(v,v+'배',gapFactor===v)).join(''),'이상 기준')
- let bars=gaps.map((x,j)=>{let h=Math.min(118,Math.max(3,60*x.gap/(median||max||1)));return '<rect onclick="gapJump('+j+')" x="'+(18+x.a.dep/86400*960)+'" y="'+(132-h)+'" width="'+Math.min(12,Math.max(2,640/gaps.length))+'" height="'+h+'" fill="'+(x.flag==='정상'?'#12a594':x.flag==='단간격'?'#0a56c2':'#e0620d')+'"><title>'+tm(x.a.dep)+' · '+dur(x.gap)+' · '+x.flag+'</title></rect>'}).join('')
- $('#insights').innerHTML=sec('계획 배차간격',controls,'<div class="akpis">'+infoTile('출발',rows.length+'회',esc(S[gapStation]?.[0]||'')+' 기준')+infoTile('간격 중앙값',median?dur(Math.round(median)):'—','0초 및 2시간 초과 제외')+infoTile('이상 후보',flags.length+'건','장시간 공백 포함')+infoTile('최대 간격',max?dur(max):'—','선택일 내 기록')+'</div><svg class="plot" viewBox="0 0 1000 165"><path stroke="#cbd5e1" d="M18 132H978 M18 72H978" stroke-dasharray="5 4"/>'+bars+Array.from({length:9},(_,i)=>'<text x="'+(18+i*120)+'" y="153" text-anchor="middle">'+pad(i*3)+'시</text>').join('')+'</svg>','주황은 긴 간격·동시 출발, 파랑은 짧은 간격, 청록은 정상입니다. 중앙값의 '+gapFactor+'배 이상 또는 1/'+gapFactor+' 이하를 표시합니다. 운휴·시간대별 계획 차이가 포함될 수 있습니다.')+
- sec('출발 간격 목록','<button onclick="onlyFlags=!onlyFlags;gapAnalysis()">'+(onlyFlags?'전체 간격 보기':'이상만 보기')+'</button>',tab(['앞 열차','다음 열차','간격','구분','열차','도착역'],gaps.map((x,j)=>onlyFlags&&!flags.includes(x)?'':'<tr onclick="gapJump('+j+')"><td>'+tm(x.prev.dep)+'</td><td>'+tm(x.a.dep)+'</td><td><b>'+dur(x.gap)+'</b></td><td>'+x.flag+'</td><td>'+esc(T[x.a.r.id][1])+'</td><td>'+esc(x.a.to)+'</td></tr>').join('')),'행을 누르면 해당 열차의 다이어로 이동합니다. 실제 지연이나 신호 충돌을 판정하는 기능은 아닙니다.')
+ const {gaps,median,rows}=detectGaps(g,gapStation,gapDir,gapFactor),known=lateKnown()
+ for(const x of gaps){x.late=lateOf(x.a.r.id);if(x.late?.avg>=lateLimit&&x.flag==='정상')x.flag='지연 열차'}
+ const flags=gaps.filter(x=>!['정상','표본 부족'].includes(x.flag)),max=Math.max(0,...gaps.map(x=>x.gap)),calm=gaps.filter(x=>x.flag==='정상'&&x.note)
+ const fleet=[...new Set(runs().map(r=>r.id))],late=fleet.map(id=>({id,...lateOf(id)})).filter(x=>x.n).sort((a,b)=>b.avg-a.avg),bad=late.filter(x=>x.avg>=lateLimit)
+ const controls=sel('gapDir=+this.value;gapStation=null;gapAnalysis()',dirs.map((d,i)=>opt(i,d,i===gapDir)).join(''),'방향')+sel('gapStation=+this.value;gapAnalysis()',stops.map(i=>opt(i,S[i][0],gapStation===i)).join(''),'출발역')+sel('gapFactor=+this.value;gapAnalysis()',[1.25,1.5,2,3].map(v=>opt(v,v+'배',gapFactor===v)).join(''),'간격 기준')+sel('lateLimit=+this.value;gapAnalysis()',[30,60,180,300].map(v=>opt(v,'지연 '+(v<60?v+'초':v/60+'분')+' 이상',lateLimit===v)).join(''),'지연 기준')
+ const tone={정상:'#12a594',단간격:'#0a56c2','지연 열차':'#b3263c'}
+ const bars=gaps.map((x,j)=>{const h=Math.min(118,Math.max(3,60*x.gap/(median||max||1)));return '<rect onclick="gapJump('+j+')" x="'+(18+x.a.dep/86400*960)+'" y="'+(132-h)+'" width="'+Math.min(12,Math.max(2,640/gaps.length))+'" height="'+h+'" fill="'+(x.flag==='정상'&&x.note?'#9fd8d0':tone[x.flag]||'#e0620d')+'"><title>'+tm(x.a.dep)+' · '+dur(x.gap)+' · '+esc(x.note||x.flag)+(x.late?.avg>=1?' · 평균 지연 '+secs(x.late.avg):'')+'</title></rect>'}).join('')
+ const perLine=G.filter(x=>x.r.length&&x.a[day]?.length>17).map(x=>{const a=x.a[day];return {x,total:a[17],avg:a[17]/Math.max(1,a[3]),signal:a[9],extra:a[18]}}).filter(x=>x.avg>=1).sort((a,b)=>b.avg-a.avg).slice(0,15)
+ $('#insights').innerHTML=sec('배차 이상',controls,'<div class="akpis">'+infoTile('출발',rows.length+'회',esc(S[gapStation]?.[0]||'')+' 기준')+infoTile('간격 중앙값',median?dur(Math.round(median)):'—','0초 및 2시간 초과 제외')+infoTile('간격 이상',flags.filter(x=>x.flag!=='지연 열차').length+'건',calm.length?'첫차·막차 시간대 '+calm.length+'건은 정상 처리':'평소 간격과 비교')+infoTile('지연 열차',known?bad.length+'편성':'기록 없음',known?'정차 한 번에 평균 '+secs(lateLimit)+' 이상':'이 날짜의 지연 자료가 없습니다')+'</div><svg class="plot" viewBox="0 0 1000 165"><path stroke="#cbd5e1" d="M18 132H978 M18 72H978" stroke-dasharray="5 4"/>'+bars+Array.from({length:9},(_,i)=>'<text x="'+(18+i*120)+'" y="153" text-anchor="middle">'+pad(i*3)+'시</text>').join('')+'</svg>','주황은 긴 간격과 동시 출발, 파랑은 짧은 간격, 빨강은 지연 열차입니다. 연한 청록은 반대쪽 종점에서 온 편성이 닿기 전이거나 끊긴 뒤라 한쪽 편성만 다니는 시간으로, 정상으로 봅니다. 그 시간대 평소 간격의 '+gapFactor+'배 이상 또는 1/'+gapFactor+' 이하를 이상으로 표시합니다.')+
+ sec('출발 간격 목록','<button onclick="onlyFlags=!onlyFlags;gapAnalysis()">'+(onlyFlags?'전체 간격 보기':'이상만 보기')+'</button>',tab(['앞 열차','다음 열차','간격','구분','열차','평균 지연','도착역'],gaps.map((x,j)=>onlyFlags&&!flags.includes(x)?'':'<tr onclick="gapJump('+j+')"><td>'+tm(x.prev.dep)+'</td><td>'+tm(x.a.dep)+'</td><td><b>'+dur(x.gap)+'</b></td><td>'+esc(x.flag+(x.note?', '+x.note:''))+'</td><td>'+esc(T[x.a.r.id][1])+'</td><td>'+(known?x.late?secs(x.late.avg):'없음':'—')+'</td><td>'+esc(x.a.to)+'</td></tr>').join('')),'행을 누르면 해당 열차의 다이어로 이동합니다. 간격은 시간표의 계획 시각이고, 평균 지연은 그 열차가 하루 동안 정차할 때마다 늦은 시간의 평균입니다.')+
+ '<div class="duo">'+sec('이 노선의 열차별 지연','',tab(['열차','정차당 평균','하루 합계','신호 대기','출발'],late.filter(x=>x.avg>=1).slice(0,30).map(x=>'<tr'+(x.avg>=lateLimit?' style="font-weight:700"':'')+'><td>'+esc(T[x.id][1])+'</td><td class="'+(x.avg>=lateLimit?'neg':'')+'">'+secs(x.avg)+'</td><td>'+secs(x.total)+'</td><td>'+secs(x.signal)+'</td><td>'+x.n+'회</td></tr>').join('')),known?'게임의 회계 기록에는 열차마다 하루 합계만 있어, 어느 역에서 늦었는지는 알 수 없습니다. 다른 노선도 함께 달린 열차는 그 지연이 섞입니다. 회계 날짜는 한국 시각 09시에 바뀝니다.':'이 날짜의 내보내기에는 열차별 지연이 없습니다. 새로 내보낸 회계 파일을 배포 도구로 처리하면 표시됩니다.')+
+ sec('지연이 큰 노선','',tab(['노선','정차당 평균','하루 합계','신호 대기'],perLine.map(({x,...v})=>'<tr onclick="g=G['+G.indexOf(x)+'];gapStation=null;render()"><td>'+esc(x.n)+'</td><td class="'+(v.avg>=lateLimit?'neg':'')+'"><b>'+secs(v.avg)+'</b></td><td>'+secs(v.total)+'</td><td>'+secs(v.signal)+'</td></tr>').join('')),'행을 누르면 그 노선으로 바꿉니다.')+'</div>'
  window.gapJump=j=>jumpDiagram(G.indexOf(g),gaps[j].a.r.key,gaps[j].a.dep)
 }
 function commonStations(a,b){return a.s.filter(i=>passenger(i)&&b.s.includes(i))}
@@ -1183,8 +1208,9 @@ function parseTimetable(t,stamp,metaOnly=false){
      if(path.length<2)return
      const key=JSON.stringify(path)
      if(!ps.has(key)){ps.set(key,g.p.length);g.p.push(path)}
-     g.r.push([(b+q.tz_delta_s+W)%W,trains.get(h.id),ps.get(key)])
+     g.r.push([(b+q.tz_delta_s+W)%W,trains.get(h.id),ps.get(key),home])
     }
+    const home=seq[0] // 이 편성이 왕복을 시작한 역
     let start=0
     for(let j=1;j<seq.length;j++){
      if(seq[j]===seq[j-1]){save(start,j);start=j}
@@ -1217,20 +1243,22 @@ function parseGeo(o,f){
 function parseLedger(raw,stamp,ledger){
  const rows=raw.replace(/^\uFEFF/,'').split(/\r?\n(?=\d+\t(?:station|company|line|train)\t)/),head=rows.shift().split('\t')
  const keys='pax_boarded ticketing_fares cash_total trains_departures ticketing_refunds trains_running trains_maintenance trains_collisions train_departed_full trains_signal_stop_time ticketing_compensations pax_reached_transfer pax_reached_destination pax_waited_too_long train_arrived_full pax_refunded pax_lost'.split(' ')
+ const more=['trains_late_arrival_time','trains_extra_stop_time'].map(n=>head.indexOf(n)),perTrain=[more[0],more[1],head.indexOf('trains_signal_stop_time'),head.indexOf('trains_departures')]
  const [kind,id,period,date,...cols]=['kind','id','period','timestamp',...keys].map(n=>{let i=head.indexOf(n);if(i<0)throw Error('회계 TSV에 '+n+' 열이 없습니다.');return i})
  const buy=head.indexOf('trains_purchases'),fleet=ledger.fleet??={}
  let company=0,line=0
  for(const row of rows){
   const a=row.split('\t');if(a.length>head.length)a.splice(2,1+a.length-head.length,a.slice(2,3+a.length-head.length).join(' '))
   if(buy>=0&&a[kind]==='train'&&a[period]==='lifetime'&&+a[buy])fleet['0x'+BigInt(a[id]).toString(16)]=Math.round(-a[buy]/1e5)/10
-  if(a[period]!=='daily'||!['line','company','station'].includes(a[kind]))continue
+  if(a[period]!=='daily'||!(['line','company','station'].includes(a[kind])||a[kind]==='train'&&more[0]>=0))continue
   const [y,m,d]=a[date].split('-').map(Number),day=Date.UTC(y,m-1,d)/86400000
   if(!Number.isInteger(day)||a.length<=Math.max(...cols))throw Error('회계 파일이 불완전합니다.')
-  const k=a[kind]==='company'?'company':(a[kind]==='station'?'s':'')+'0x'+BigInt(a[id]).toString(16)
+  const k=a[kind]==='company'?'company':({station:'s',train:'t'}[a[kind]]||'')+'0x'+BigInt(a[id]).toString(16)
   if(k==='company')company++;else if(a[kind]==='line')line++
   const group=ledger[day]??={}
   if(group[k]&&group[k][0]>stamp)continue
-  const v=cols.map(c=>Math.round(Number(a[c]||0)))
+  const v=(a[kind]==='train'?perTrain:a[kind]==='station'||more[0]<0?cols:[...cols,...more]).map(c=>Math.round(Number(a[c]||0)))
+  if(a[kind]==='train'&&!v[0]&&!v[1]&&!v[2])continue // 지연이 전혀 없는 열차는 적지 않는다
   if(!v.every(Number.isFinite))throw Error('회계 금액을 읽을 수 없습니다.')
   group[k]=[stamp,v]
  }
@@ -1239,12 +1267,14 @@ function parseLedger(raw,stamp,ledger){
 function mergeLedger(o,ledger){
  o.stations={};o.stationIDs=[...o.ids.keys()]
  o.trainIDs.forEach((k,i)=>{const price=ledger.fleet?.[k];if(price)o.T[i][2]=price})
+ const trainAt=new Map(o.trainIDs.map((k,i)=>['t'+k,i]));o.late={} // 날짜별 열차 지연 {열차:[도착 지연 합계, 초과 정차, 신호 대기, 출발 횟수]}
  delete o.trainIDs
  for(const [d,rows] of Object.entries(ledger)){
   if(!rows.company)continue
   o.D[d]=rows.company[1]
   for(const [id,[stamp,v]] of Object.entries(rows)){
    if(id.startsWith('s0x')){const i=o.ids.get(id.slice(1));if(i!==undefined)(o.stations[d]??={})[i]=v;continue}
+   if(id[0]==='t'){const i=trainAt.get(id);if(i!==undefined)(o.late[d]??={})[i]=v;continue}
    let g=o.lines.get(id)?.g
    if(!g)continue
    if(!g.a[d])g.a[d]=v.slice()
