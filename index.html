@@ -242,7 +242,7 @@ function lineSign(){
  const a=g.a[day],m=demand(g,day),stops=g.s.filter(passenger)
  return '<section id="sign" style="--c:'+lineColor(g)+'"><button onclick="choose()" aria-label="노선 바꾸기, 현재 '+esc(g.n)+'">'+esc(g.n)+icon(11)+'</button><div class="stripe"><b>'+esc(S[stops[0]??g.s[0]]?.[0]||'')+'</b><b>'+esc(S[stops.at(-1)??g.s.at(-1)]?.[0]||'')+'</b></div><div class="facts"><span>여객역<b>'+stops.length+'곳</b></span><span>편성<b>'+fmt(new Set(g.r.map(r=>r[1])).size)+'개</b></span><span>승차<b>'+(a?fmt(a[0])+'명':'기록 없음')+'</b></span><span>순현금흐름<b class="'+(a?.[2]<0?'neg':'')+'">'+(a?cash(a[2]):'—')+'</b></span><span>혼잡도<b style="color:'+loadInk(m.value)+'">'+pct(m.value)+'</b></span></div></section>'
 }
-function setLine(i){$('dialog').close();g=G[i];filter=-1;selected=null;gapStation=null;otherLine=-1;if(VIEWS[viewNow()].s!==2)page=2;render()}
+function setLine(i){$('dialog').close();g=G[i];svc=null;filter=-1;selected=null;gapStation=null;otherLine=-1;if(VIEWS[viewNow()].s!==2)page=2;render()}
 
 let kpi=0
 const big=(i,v)=>i==1||i==2?(v<0?'−':'')+'$'+(Math.abs(v)/1e6).toLocaleString('en-US',{maximumFractionDigits:1})+'<small>백만</small>':fmt(v)+'<small>'+(i?'회':'명')+'</small>'
@@ -289,9 +289,9 @@ $('#close').onclick=()=>$('dialog').close()
 $('#info').onclick=()=>modal('<h2>데이터 정보</h2><br>Asia Railroad Network · 회계 최근일 '+iso(latest)+'<p>게임에서 내보낸 철도망, 시간표, 회계 자료를 사용합니다. 실시간 연동은 지원하지 않습니다.</p><br><b>'+fmt(ids.length)+'개 여객역 · '+fmt(T.length)+'편성 · '+G.length+'개 계통</b><p>단일 정차 지점은 계통 목록에서 제외하고, 같은 이름의 상·하행과 내·외선을 묶었습니다. 운행 다이어는 배정된 편성의 주간 계획을 UTC+9로 환산합니다. 방향은 표시된 역 순서 기준입니다. 회차 지점에서 운행을 분리하며 순환선의 끝과 시작을 잇는 구간은 생략합니다.</p><br><b>회계 집계 기준</b><p>'+iso(days[0])+'부터 보존한 일별 기록입니다. 가장 최근 날짜는 부분 집계로 취급합니다. 과거 날짜의 다이어도 최신 시간표의 해당 요일을 표시합니다. 승차 인원은 환승을 포함하고, 출발 횟수는 각 역의 출발을 합산합니다. 순현금흐름은 게임의 cash_total로, 회사 전체에는 건설비와 차량 구입비도 반영됩니다. 추세는 선택일까지의 일별 수치입니다. 게임 회계는 UTC 날짜로 집계되어 한국 시각 오전 9시에 날짜가 바뀝니다.</p>')
 function choose(){
  modal('<h2>노선 선택</h2><input id="query" placeholder="노선명 또는 역 검색"><div id="choices"></div>')
- let q=$('#query');q.oninput=()=>$('#choices').innerHTML=G.map((x,i)=>match(x,q.value)?'<button onclick="setLine('+i+')">'+swatch(x)+'<span>'+esc(x.n)+'<small>'+(x.gone?'지금 시간표에 없고 실적 기록만 있음':ends(x)+(x.r.length?'':', 시간표 없음'))+'</small></span></button>':'').join('')||'검색 결과가 없습니다.';q.oninput();q.focus()
+ let q=$('#query');q.oninput=()=>$('#choices').innerHTML=G.map((x,i)=>match(x,q.value)?'<button onclick="setLine('+i+')">'+swatch(x)+'<span>'+esc(x.n)+'<small>'+(x.gone?'지금 시간표에 없고 실적 기록만 있음':ends(x)+(x.r.length?subsOf(x).length>1?', '+esc(subsOf(x).map(subName).join(', ')):'':', 시간표 없음'))+'</small></span></button>':'').join('')||'검색 결과가 없습니다.';q.oninput();q.focus()
 }
-const match=(x,v)=>[x.n,...x.s.filter(passenger).map(i=>S[i][0])].some(n=>n.toLowerCase().replaceAll(' ','').includes(v.toLowerCase().replaceAll(' ',''))),ends=x=>esc(S[x.s[0]]?.[0]||'')+' ↔ '+esc(S[x.s.at(-1)]?.[0]||'')
+const match=(x,v)=>[x.n,...subsOf(x),...x.s.filter(passenger).map(i=>S[i][0])].some(n=>n.toLowerCase().replaceAll(' ','').includes(v.toLowerCase().replaceAll(' ',''))),ends=x=>esc(S[x.s[0]]?.[0]||'')+' ↔ '+esc(S[x.s.at(-1)]?.[0]||'')
 function pick(i){$('dialog').close();g=G[i];filter=-1;selected=null;if(page>=3||page==1)page=2;render()}
 function render(){clearMap();hide();
  frame();$('#hero').innerHTML=''
@@ -301,17 +301,26 @@ function render(){clearMap();hide();
  if(page===4)return analysisView()
  if(page==1)return mapView()
  if(page==3)return accounts()
- $('#body').innerHTML=lineSign()+'<div class="grid '+(wide?'wide':'')+'"><section><div class="bar"><div class="row"><button aria-label="이전 시간대" onclick="move(-1)">‹</button><select id="time" aria-label="시작 시각" onchange="start=+this.value;draw()"></select><b id="to"></b><button aria-label="다음 시간대" onclick="move(1)">›</button></div><div class="legend" id="legend"></div><div class="row"><select aria-label="표시 범위" onchange="span=+this.value;start=Math.min(start,1440-span);draw()">'+[30,60,120,240,720,1440].map(v=>'<option value="'+v+'" '+(span==v?'selected':'')+'>'+(v<60?'30분':v/60+'시간')+'</option>').join('')+'</select><button aria-label="다이어 확대 또는 복원" onclick="wide=!wide;render()">'+icon(9)+(wide?'복원':'확대')+'</button></div></div><div id="chart"></div><div class="hint" id="hint"></div></section><section><div class="bar"><h2>열차 상세</h2><span class="tag" id="dir"></span></div><div class="detail"></div></section></div><section id="summary"></section>'
+ $('#body').innerHTML=lineSign()+'<div class="grid '+(wide?'wide':'')+'"><section><div class="bar"><div class="row"><button aria-label="이전 시간대" onclick="move(-1)">‹</button><select id="time" aria-label="시작 시각" onchange="start=+this.value;draw()"></select><b id="to"></b><button aria-label="다음 시간대" onclick="move(1)">›</button></div><div class="legend" id="legend"></div><div class="row"><select aria-label="표시 범위" onchange="span=+this.value;start=Math.min(start,1440-span);draw()">'+[30,60,120,240,720,1440].map(v=>'<option value="'+v+'" '+(span==v?'selected':'')+'>'+(v<60?'30분':v/60+'시간')+'</option>').join('')+'</select><button aria-label="다이어 확대 또는 복원" onclick="wide=!wide;render()">'+icon(9)+(wide?'복원':'확대')+'</button></div>'+(subsOf(g).length>1?'<div class="row"><span>계통</span>'+svcSelect('selected=null;draw();summary()')+'</div>':'')+'</div><div id="chart"></div><div class="hint" id="hint"></div></section><section><div class="bar"><h2>열차 상세</h2><span class="tag" id="dir"></span></div><div class="detail"></div></section></div><section id="summary"></section>'
  draw();summary()
 }
 function move(k){start=Math.min(1440-span,Math.max(0,start+k*span));draw()}
-function runs(source=g){let gLine=source;
+// 한 노선 안의 계통. svc는 지금 노선에서 고른 계통이고 null이면 전체
+let svc=null
+const subOf=(x,c)=>x.sv?.[c]??'',subsOf=x=>x.sv?[...new Set(x.r.map(r=>subOf(x,r[4])))].sort((a,b)=>(a!=='')-(b!=='')):[''],subName=v=>v||'기본 계통',subTag=(x,c)=>subOf(x,c)?' '+subOf(x,c):''
+const svcNow=()=>svc&&svc.g===g&&subsOf(g).includes(svc.v)?svc.v:null
+// 배차 간격은 계통마다 주기가 달라 섞어 보면 모두 어긋나 보인다. 고르지 않았으면 가장 많이 다니는 계통을 본다
+const svcMain=()=>{const l=subsOf(g),n=v=>g.r.filter(r=>subOf(g,r[4])===v).length;return l.length<2?null:svcNow()??[...l].sort((a,b)=>n(b)-n(a))[0]}
+const svcSelect=(fn,all=true,at=svcNow())=>{const l=subsOf(g);return l.length<2?'':'<select aria-label="계통" onchange="svc=this.value===\'*\'?null:{g,v:this.value};'+fn+'">'+(all?'<option value="*">전체 계통</option>':'')+l.map(v=>'<option value="'+esc(v)+'" '+(at===v?'selected':'')+'>'+esc(subName(v))+'</option>').join('')+'</select>'}
+for(const x of G)if(x.sv&&x.r.length){const used=new Set(x.p.flatMap(p=>p.map(a=>a[0])));x.s=x.s.filter(i=>used.has(i))} // 나뉜 계통이 모두 서지 않는 역은 뺀다
+function runs(source=g,only=null){let gLine=source;
  let a=[],t=dow(day)*86400
- for(let [b,id,p,home] of gLine.r){
+ for(let [b,id,p,home,c] of gLine.r){
+ if(only!=null&&subOf(gLine,c)!==only)continue
  let path=gLine.p[p],s=(b-t+week)%week;if(s>86400)s-=week
  if(s+path.at(-1)[2]<0||s>=86400)continue
  let dir=path.slice(1).reduce((sum,a,i)=>sum+Math.sign(gLine.s.indexOf(a[0])-gLine.s.indexOf(path[i][0])),0)>=0?0:1
- a.push({s,id,path,dir,home,key:id+'-'+s+'-'+p})
+ a.push({s,id,path,dir,home,sub:subOf(gLine,c),key:id+'-'+s+'-'+p})
  }
  return a.sort((a,b)=>a.s-b.s)
 }
@@ -321,7 +330,7 @@ function draw(){
  $('#time').innerHTML=Array.from({length:1+(1440-span)/30},(_,i)=>'<option value="'+i*30+'" '+(i*30==start?'selected':'')+'>'+tm(i*1800,false)+'</option>').join('')
  $('#to').textContent='– '+(B==86400?'24:00':tm(B,false))
  $('#legend').innerHTML=directions().map((n,i)=>'<button class="'+(filter>=0&&filter!=i?'off':'')+'" onclick="filter=filter=='+i+'?-1:'+i+';draw()"><i style="background:'+colors[i]+'"></i>'+n+'</button>').join('')+'<small>UTC+9</small>'
- shown=runs().filter(r=>r.s<B&&r.s+r.path.at(-1)[2]>A&&(filter<0||r.dir==filter))
+ shown=runs(g,svcNow()).filter(r=>r.s<B&&r.s+r.path.at(-1)[2]>A&&(filter<0||r.dir==filter))
  let W=Math.max(640,$('#chart').clientWidth-22),left=Math.min(160,Math.max(82,...g.s.map(i=>S[i][0].length*12+22))),H=Math.max(340,(g.s.length-1)*34),end=W-26,x=s=>left+(end-left)*(s-A)/(B-A),y=i=>38+i*H/Math.max(1,g.s.length-1)
  let svg='<svg width="100%" height="'+(H+68)+'" viewBox="0 0 '+W+' '+(H+68)+'"><defs><clipPath id="clip"><rect x="'+left+'" y="30" width="'+(end-left)+'" height="'+(H+16)+'"/></clipPath></defs>'
  for(let i=0;i<=12;i++){let z=x(A+(B-A)*i/12);svg+='<path stroke="'+(i%2?'#ecf0f6':'#d8e1eb')+'" '+(i%2?'stroke-dasharray="3 4"':'')+' d="M'+z+' 30v'+(H+16)+'"/>';if(i%2==0)svg+='<text x="'+z+'" y="17" text-anchor="middle">'+(A+(B-A)*i/12==86400?'24:00':tm(A+(B-A)*i/12,false))+'</text>'}
@@ -336,7 +345,7 @@ function draw(){
  })
  $('#chart').innerHTML=svg+'<g id="selected" pointer-events="none"></g></g></svg>'
  $('#hint').innerHTML=shown.length?'<b>'+shown.length+'개 운행 구간</b>, 선을 선택하면 열차별 정차 시각을 볼 수 있습니다.':'이 시간대에 배정된 운행이 없습니다.'
- document.querySelectorAll('.trace').forEach(el=>{let r=shown[el.dataset.j];el.onclick=()=>{selected=r.key;detail()};el.onpointermove=e=>tip(e,esc(T[r.id][1])+' · '+tm(r.s)+' '+esc(S[r.path[0][0]][0])+' → '+esc(S[r.path.at(-1)[0]][0]));el.onpointerleave=hide})
+ document.querySelectorAll('.trace').forEach(el=>{let r=shown[el.dataset.j];el.onclick=()=>{selected=r.key;detail()};el.onpointermove=e=>tip(e,esc(T[r.id][1])+(r.sub?' · '+esc(r.sub):'')+' · '+tm(r.s)+' '+esc(S[r.path[0][0]][0])+' → '+esc(S[r.path.at(-1)[0]][0]));el.onpointerleave=hide})
  detail()
 }
 const tooltip=document.createElement('div');tooltip.id='tip';document.body.append(tooltip)
@@ -353,20 +362,20 @@ function detail(){
  $('#dir').style.cssText='color:'+c+';background:'+c+'14'
  let dates=t=>(t<0?'전일 ':t>=86400?'익일 ':'')+tm(t)
  $('.detail').style.setProperty('--dir',c)
- $('.detail').innerHTML='<div class="trip"><div class="row"><b>'+esc(T[r.id][0])+'</b><small>'+esc(T[r.id][1])+'</small></div><p>'+esc(S[r.path[0][0]][0])+' → '+esc(S[r.path.at(-1)[0]][0])+', '+dur(r.path.at(-1)[1])+'</p></div><div class="scroll"><table><thead><tr><th>역명</th><th>도착</th><th>출발</th><th>정차</th></tr></thead><tbody>'+r.path.map(([i,b,e],k)=>'<tr '+(passenger(i)?'onclick="station('+i+')"':'')+'><td>'+esc(S[i][0])+'</td><td>'+(k?dates(r.s+b):'—')+'</td><td>'+(k==r.path.length-1?'—':dates(r.s+e))+'</td><td>'+(k&&k<r.path.length-1?dur(e-b):'—')+'</td></tr>').join('')+'</tbody></table></div>'
+ $('.detail').innerHTML='<div class="trip"><div class="row"><b>'+esc(T[r.id][0])+'</b><small>'+esc(T[r.id][1])+'</small></div><p>'+(r.sub?'<strong>'+esc(r.sub)+'</strong>, ':'')+esc(S[r.path[0][0]][0])+' → '+esc(S[r.path.at(-1)[0]][0])+', '+dur(r.path.at(-1)[1])+'</p></div><div class="scroll"><table><thead><tr><th>역명</th><th>도착</th><th>출발</th><th>정차</th></tr></thead><tbody>'+r.path.map(([i,b,e],k)=>'<tr '+(passenger(i)?'onclick="station('+i+')"':'')+'><td>'+esc(S[i][0])+'</td><td>'+(k?dates(r.s+b):'—')+'</td><td>'+(k==r.path.length-1?'—':dates(r.s+e))+'</td><td>'+(k&&k<r.path.length-1?dur(e-b):'—')+'</td></tr>').join('')+'</tbody></table></div>'
 }
 function departures(){
  modal('<h2>역별 출발 시각</h2><br><select id="station">'+g.s.filter(passenger).map(i=>'<option value="'+i+'">'+esc(S[i][0])+'</option>').join('')+'</select><select id="bound">'+directions().map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select><br><br><div class="scroll" id="times"></div>')
  let drawTimes=()=>{
- let list=runs().filter(r=>r.dir==+$('#bound').value).flatMap(r=>r.path.slice(0,-1).filter(a=>a[0]==+$('#station').value).map(a=>[r.s+a[2],r])).filter(([t])=>t>=0&&t<86400).sort((a,b)=>a[0]-b[0])
+ let list=runs(g,svcNow()).filter(r=>r.dir==+$('#bound').value).flatMap(r=>r.path.slice(0,-1).filter(a=>a[0]==+$('#station').value).map(a=>[r.s+a[2],r])).filter(([t])=>t>=0&&t<86400).sort((a,b)=>a[0]-b[0])
  $('#times').innerHTML=list.length?'<table><thead><tr><th>출발</th><th>앞차 간격</th><th>열차</th><th>도착역</th></tr></thead><tbody>'+list.map(([t,r],i)=>'<tr onclick="jump('+i+')"><td>'+tm(t)+'</td><td>'+(i?dur(t-list[i-1][0]):'—')+'</td><td>'+esc(T[r.id][1])+'</td><td>'+esc(S[r.path.at(-1)[0]][0])+'</td></tr>').join('')+'</tbody></table>':'해당 방향의 출발 기록이 없습니다.'
  window.jump=i=>{let [t,r]=list[i];$('dialog').close();filter=r.dir;selected=r.key;span=60;start=Math.min(1380,Math.floor(t/1800)*30);draw();$('#chart').scrollTop=Math.max(0,g.s.indexOf(+$('#station').value)*34-140);$('#chart').scrollIntoView({block:'center'})}
  }
  $('#station').onchange=$('#bound').onchange=drawTimes;drawTimes()
 }
 function summary(){
- let a=g.a[day],r=runs().filter(x=>x.s>=0),rows=[0,1].map(i=>{let v=r.filter(x=>x.dir==i),b=v.filter(x=>x.path[0][0]==v[0]?.path[0][0]),int=b.slice(1).map((x,j)=>x.s-b[j].s).sort((a,b)=>a-b)
- return v.length?'<tr><td>'+directions()[i]+' · '+esc(S[b[0].path[0][0]][0])+' 출발</td><td>'+b.length+'회</td><td>'+tm(b[0].s)+'</td><td>'+tm(b.at(-1).s)+'</td><td>'+(int.length?dur(int[Math.floor(int.length/2)]):'—')+'</td><td>'+new Set(v.map(x=>x.id)).size+'편성</td></tr>':''}).join('')
+ let a=g.a[day],r=runs(g,svcNow()).filter(x=>x.s>=0),subs=subsOf(g).filter(v=>svcNow()==null||v===svcNow()),rows=subs.flatMap(u=>[0,1].map(i=>{let v=r.filter(x=>x.dir==i&&x.sub===u),b=v.filter(x=>x.path[0][0]==v[0]?.path[0][0]),int=b.slice(1).map((x,j)=>x.s-b[j].s).sort((a,b)=>a-b)
+ return v.length?'<tr><td>'+(subsOf(g).length>1?'<b>'+esc(subName(u))+'</b> ':'')+directions()[i]+' · '+esc(S[b[0].path[0][0]][0])+' 출발</td><td>'+b.length+'회</td><td>'+tm(b[0].s)+'</td><td>'+tm(b.at(-1).s)+'</td><td>'+(int.length?dur(int[Math.floor(int.length/2)]):'—')+'</td><td>'+new Set(v.map(x=>x.id)).size+'편성</td></tr>':''})).join('')
  $('#summary').innerHTML='<div class="bar"><h2>운행 요약</h2><button onclick="departures()">역별 출발 시각</button></div><div class="scroll"><table><thead><tr><th>기준역</th><th>출발 횟수</th><th>첫 출발</th><th>마지막 출발</th><th>배차간격 중앙값</th><th>방향별 투입</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="hint">선택일 00~24시의 계획 기준입니다. 방향별 투입 편성은 중복될 수 있습니다.</div>'
 }
 function accounts(){
@@ -813,13 +822,13 @@ function stationRanking(){
 }
 
 function jumpDiagram(i,key,t){
- g=G[i];selected=key;filter=-1;span=60;start=Math.max(0,Math.min(1380,Math.floor((t-600)/1800)*30));wide=false;page=2;render();window.scrollTo(0,0)
+ g=G[i];svc=null;selected=key;filter=-1;span=60;start=Math.max(0,Math.min(1380,Math.floor((t-600)/1800)*30));wide=false;page=2;render();window.scrollTo(0,0)
 }
 const mid=a=>{const v=[...a].sort((x,y)=>x-y);return v.length?(v[v.length>>1]+v[v.length-1>>1])/2:null}
 /* 양 끝 역에서 첫차가 따로 출발하는 노선은, 반대쪽에서 온 편성이 닿기 전과 먼저 끊긴 뒤에 한쪽 편성만 다녀 간격이 벌어진다.
    그래서 그 시각에 다니고 있는 편성 무리(출발한 기점별)끼리의 평소 간격과 비교한다. */
-function detectGaps(line,st,dir,factor){
- const rows=stationRows(st).filter(a=>a.x===line&&a.r.dir===dir&&a.dep!=null).sort((a,b)=>a.dep-b.dep)
+function detectGaps(line,st,dir,factor,only=null){
+ const rows=stationRows(st).filter(a=>a.x===line&&(only==null||a.r.sub===only)&&a.r.dir===dir&&a.dep!=null).sort((a,b)=>a.dep-b.dep)
  const sets=new Map();for(const a of rows){const k=a.r.home??-1;if(!sets.has(k))sets.set(k,[]);sets.get(k).push(a.dep)}
  const groups=[...sets].filter(([,v])=>v.length>2).map(([home,at])=>({home,at,head:mid(at.slice(1).map((t,i)=>t-at[i]).filter(v=>v>0&&v<=14400))})).filter(x=>x.head)
  // 이 사이에 쉬고 있던 무리인지: 첫차 전, 막차 뒤, 또는 평소 간격의 2.5배가 넘게 비는 동안
@@ -844,13 +853,13 @@ const lateOf=id=>{const a=window.arnSnapshot.late?.[day]?.[id];return a?{total:a
 const lateKnown=()=>!!window.arnSnapshot.late?.[day],secs=v=>v<1?'없음':v<60?Math.round(v)+'초':v<3600?dur(Math.round(v)):Math.floor(v/3600)+'시간 '+Math.floor(v%3600/60)+'분'
 let onlyFlags=true,lateLimit=60
 function gapAnalysis(){
- const stops=g.s.filter(passenger),dirs=directions()
+ const only=svcMain(),used=only==null?null:new Set(runs(g,only).flatMap(r=>r.path.map(a=>a[0]))),stops=g.s.filter(i=>passenger(i)&&(!used||used.has(i))),dirs=directions()
  if(!stops.includes(gapStation))gapStation=gapDir?stops.at(-1):stops[0]
- const {gaps,median,rows}=detectGaps(g,gapStation,gapDir,gapFactor),known=lateKnown()
+ const {gaps,median,rows}=detectGaps(g,gapStation,gapDir,gapFactor,only),known=lateKnown()
  for(const x of gaps){x.late=lateOf(x.a.r.id);if(x.late?.avg>=lateLimit&&x.flag==='정상')x.flag='지연 열차'}
  const flags=gaps.filter(x=>!['정상','표본 부족'].includes(x.flag)),max=Math.max(0,...gaps.map(x=>x.gap)),calm=gaps.filter(x=>x.flag==='정상'&&x.note)
- const fleet=[...new Set(runs().map(r=>r.id))],late=fleet.map(id=>({id,...lateOf(id)})).filter(x=>x.n).sort((a,b)=>b.avg-a.avg),bad=late.filter(x=>x.avg>=lateLimit)
- const controls=sel('gapDir=+this.value;gapStation=null;gapAnalysis()',dirs.map((d,i)=>opt(i,d,i===gapDir)).join(''),'방향')+sel('gapStation=+this.value;gapAnalysis()',stops.map(i=>opt(i,S[i][0],gapStation===i)).join(''),'출발역')+sel('gapFactor=+this.value;gapAnalysis()',[1.25,1.5,2,3].map(v=>opt(v,v+'배',gapFactor===v)).join(''),'간격 기준')+sel('lateLimit=+this.value;gapAnalysis()',[30,60,180,300].map(v=>opt(v,'지연 '+(v<60?v+'초':v/60+'분')+' 이상',lateLimit===v)).join(''),'지연 기준')
+ const fleet=[...new Set(runs(g,only).map(r=>r.id))],late=fleet.map(id=>({id,...lateOf(id)})).filter(x=>x.n).sort((a,b)=>b.avg-a.avg),bad=late.filter(x=>x.avg>=lateLimit)
+ const controls=svcSelect('gapStation=null;gapAnalysis()',false,only)+sel('gapDir=+this.value;gapStation=null;gapAnalysis()',dirs.map((d,i)=>opt(i,d,i===gapDir)).join(''),'방향')+sel('gapStation=+this.value;gapAnalysis()',stops.map(i=>opt(i,S[i][0],gapStation===i)).join(''),'출발역')+sel('gapFactor=+this.value;gapAnalysis()',[1.25,1.5,2,3].map(v=>opt(v,v+'배',gapFactor===v)).join(''),'간격 기준')+sel('lateLimit=+this.value;gapAnalysis()',[30,60,180,300].map(v=>opt(v,'지연 '+(v<60?v+'초':v/60+'분')+' 이상',lateLimit===v)).join(''),'지연 기준')
  const tone={정상:'#12a594',단간격:'#0a56c2','지연 열차':'#b3263c'}
  const bars=gaps.map((x,j)=>{const h=Math.min(118,Math.max(3,60*x.gap/(median||max||1)));return '<rect onclick="gapJump('+j+')" x="'+(18+x.a.dep/86400*960)+'" y="'+(132-h)+'" width="'+Math.min(12,Math.max(2,640/gaps.length))+'" height="'+h+'" fill="'+(x.flag==='정상'&&x.note?'#9fd8d0':tone[x.flag]||'#e0620d')+'"><title>'+tm(x.a.dep)+' · '+dur(x.gap)+' · '+esc(x.note||x.flag)+(x.late?.avg>=1?' · 평균 지연 '+secs(x.late.avg):'')+'</title></rect>'}).join('')
  const perLine=G.filter(x=>x.r.length&&x.a[day]?.length>17).map(x=>{const a=x.a[day];return {x,total:a[17],avg:a[17]/Math.max(1,a[3]),signal:a[9],extra:a[18]}}).filter(x=>x.avg>=1).sort((a,b)=>b.avg-a.avg).slice(0,15)
@@ -1374,7 +1383,7 @@ function locate(w){ // 지금 달리는 모든 열차의 위치
 function callsOf(o){
  const t0=o.w-o.t;return o.r.path.map(([i,a,b])=>({n:S[i][0],a:t0+a,d:t0+b,stop:true,i}))
 }
-const nameOf=o=>o.r.g.n,codeOf=o=>T[o.r.id][1],modelOf=o=>T[o.r.id][0]
+const nameOf=o=>o.r.g.n+subTag(o.r.g,o.r.c),codeOf=o=>T[o.r.id][1],modelOf=o=>T[o.r.id][0]
 const where=(o,c=callsOf(o))=>o.halt?c[o.i].n+(o.i===c.length-1?' 도착':' 정차 중'):c[o.i].n+' → '+c[o.i+1].n
 let now=[],frameId=0,lastSide=0,L_=null
 function livePage(){
@@ -1457,18 +1466,24 @@ $('footer span').textContent='시간표 '+scheduleDate.replace(/(....)(..)(..)/,
 </script>
 <script>
 // 상·하행을 묶은 노선 이름
-const lineName=s=>s.replace(/\s*\((상행|하행|내선순환|외선순환)\)$/,'').replace('하카타공힝','하카타공항').replace(/\s*\((상행|하행)\)(?=\/)/,'').replace(/선(상행|하행)$/,'선').replace(/\/([^/]+?)(행|발)$/,(m,a)=>a.endsWith('착')?m:'/'+a+'착발')
+const fullName=s=>s.replace(/\s*\((상행|하행|내선순환|외선순환)\)$/,'').replace('하카타공힝','하카타공항').replace(/\s*\((상행|하행)\)(?=\/)/,'').replace(/선(상행|하행)$/,'선').replace(/\/([^/]+?)(행|발)$/,(m,a)=>a.endsWith('착')?m:'/'+a+'착발')
+// '부모 노선/계통'으로 나뉜 것은 부모 노선 하나로 묶는다. 시간표는 계통에, 승객과 수입은 부모 노선에 기록되기 때문이다
+const lineParts=s=>{const m=/^(.*(?:선|라인|[A-Z0-9)]))\s*\/(.+)$/.exec(fullName(s));return m?[m[1].trim(),m[2].trim()]:[fullName(s),'']}
+const lineName=s=>lineParts(s)[0]
 function parseTimetable(t,stamp,metaOnly=false){
  const C=k=>t.filter(x=>x.class===k),ss=C('Station'),tt=C('Train'),W=604800
  const S=ss.map(x=>[x.name,...x.lonlat]),T=tt.map(x=>[x.name,x.code]),G=[]
- const ids=new Map(ss.map((x,i)=>[x.id,i])),tr=new Map(tt.map((x,i)=>[x.id,i])),lines=new Map(),names=new Map(),patterns=new Map(),ops={},colors={}
+ const ids=new Map(ss.map((x,i)=>[x.id,i])),tr=new Map(tt.map((x,i)=>[x.id,i])),lines=new Map(),names=new Map(),patterns=new Map(),ops={},colors={},whole=new Set()
  for(const x of C('Line')){
   if(x.stops.length<2)continue
-  const n=lineName(x.name)
+  const [n,sub]=lineParts(x.name)
   let g=names.get(n)
   if(!g){g={n,s:[],a:{},r:[],p:[],codes:[]};names.set(n,g);G.push(g);patterns.set(g,new Map())}
   const s=x.stops.map(a=>ids.get(a.station_id)??-1)
-  if(!g.s.length||x.name.includes('(하행)'))g.s=[...new Set(s.filter(a=>a>=0))]
+  // 역 순서는 나뉘기 전의 노선을 따른다. 그런 노선이 없으면 역이 가장 많은 계통을 쓴다
+  const own=[...new Set(s.filter(a=>a>=0))]
+  if(sub){(g.sv??={})[x.id]=sub;if(!whole.has(g)&&own.length>g.s.length)g.s=own}
+  else{if(!whole.has(g)||x.name.includes('(하행)'))g.s=own;whole.add(g)}
   lines.set(x.id,{g,s,c:x.id});g.codes.push(x.name);if(x.color)colors[n]??='#'+x.color.slice(-6)
  }
  for(const q of C('Schedule')){

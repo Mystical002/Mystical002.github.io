@@ -1,6 +1,7 @@
 {
  "version": 1,
  "late": 1,
+ "service": 1,
  "timetable": "20290128T003713Z",
  "accounting": [
   "20290121T162611Z",
@@ -87,7 +88,7 @@
  },
  "accounts": {
   "file": "accounts.json.gz",
-  "v": "5b3d06bc8133"
+  "v": "b153f2d0f147"
  },
  "routes": {
   "file": "routes.json.gz",
