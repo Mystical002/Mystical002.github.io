@@ -576,15 +576,36 @@ function waitPanel(){
  return sec('정차역 장기 대기·환불','<button onclick="rankLine=G.indexOf(g);rankKey=5;panelIndex=1;analysisView()">역별 순위</button>',content+tab(['역명','승차','장기 대기','장기 대기 비율','전체 환불','만차 출발률'],list.map(x=>'<tr onclick="station('+x.i+')"><td>'+esc(S[x.i][0])+(linked(x.i).length>1?' <small>혼합</small>':'')+'</td><td>'+fmt(x.boarded)+'</td><td>'+fmt(x.long)+'</td><td><b class="rate" style="border-color:'+colRate(x.value)+'">'+percent(x.value)+'</b></td><td>'+fmt(x.refund)+'</td><td>'+percent(fullRate(stationData[day][x.i]))+'</td></tr>').join('')),'장기 대기 비율 = 장기 대기 인원 ÷ (승차 인원 + 장기 대기 인원). 전체 환불과 중복 합산하지 않습니다. 혼합 역에는 타 계통 실적이 포함되므로 노선 간 합산할 수 없습니다. 배차 간격과 환승 등에도 영향을 받습니다.')
 }
 
-// 혼잡도 모형: 승하차 기록으로 구간별 재차 인원을 복원하고, 만차 출발률로 편성의 유효 정원을 역산한다.
+// 혼잡도 모형: 승하차 기록으로 구간별 재차 인원을 복원하고, 실제 정원과 만차 출발률로 노선마다 수요가 몰리는 정도를 구한다.
+// 정원을 모르는 노선은 구매가가 같은 편성의 정원을 쓰고, 그런 편성도 없으면 만차 출발률로 정원을 역산한다
 const CROWD={sigma:.85,decay:10,peakZ:1.2816}
-function crowdModel(G,T,days,stations,isStop){
- const {sigma,decay,peakZ}=CROWD
+// ARN_capacity.txt의 정원을 편성에 잇는다. 정원이 여럿인 노선은 편성 수가 가장 잘 맞도록 구매가별로 나눈다
+function trainCaps(list,runs,T){
+ const sets=new Map();for(const id of new Set(runs.map(r=>r[1]))){const k=+T[id][2]||0;sets.set(k,(sets.get(k)||0)+1)}
+ const kinds=[...sets].sort((a,b)=>a[0]-b[0]),caps=[...list].sort((a,b)=>a[0]-b[0]);let best=null
+ const walk=(k,pick)=>{
+  if(k<kinds.length){for(let c=0;c<caps.length;c++)walk(k+1,[...pick,c]);return}
+  const n=caps.map(()=>0);pick.forEach((c,i)=>n[c]+=kinds[i][1])
+  const off=caps.reduce((s,c,i)=>s+(c[1]?Math.abs(c[1]-n[i]):0)+(n[i]?0:1e3),0)+pick.reduce((s,c,i)=>s+(i&&c<pick[i-1]?.1:0),0)
+  if(!best||off<best.off)best={off,pick}
+ }
+ if(caps.length>1&&kinds.length<8)walk(0,[])
+ return new Map(kinds.map(([p],i)=>[p,caps[best?best.pick[i]:0][0]]))
+}
+function crowdModel(G,T,days,stations,isStop,table=arnSnapshot.capacity||{}){
+ const {decay,peakZ}=CROWD
  const erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x<0?-y:y},Phi=x=>.5*(1+erf(x/Math.SQRT2))
- // 수요/정원 ~ 로그정규. 정원에서 잘린 평균 재차율 r → 만차 확률, 로그 중앙값
- const grid=[];for(let m=-9;m<6;m+=.02)grid.push([Math.exp(m+sigma*sigma/2)*Phi(-m/sigma-sigma)+Phi(m/sigma),Phi(m/sigma),m])
- const look=(r,k,by=0)=>{let a=0,b=grid.length-1;if(r<=grid[0][by])return grid[0][k];if(r>=grid[b][by])return grid[b][k];while(b-a>1){const c=(a+b)>>1;if(grid[c][by]<r)a=c;else b=c}const t=(r-grid[a][by])/(grid[b][by]-grid[a][by]||1);return grid[a][k]+t*(grid[b][k]-grid[a][k])}
- const fullOf=r=>look(r,1),peakAt=m=>100*Math.exp(m+peakZ*sigma)
+ // 수요/정원 ~ 로그정규(로그 중앙값 m, 폭 sigma). 정원에서 잘린 평균 재차율과 만차 확률, 그 역함수
+ const curves=new Map()
+ function curve(sigma){
+  const key=Math.round(sigma*100);if(curves.has(key))return curves.get(key);sigma=key/100
+  const ride=m=>Math.exp(m+sigma*sigma/2)*Phi(-m/sigma-sigma)+Phi(m/sigma),full=m=>Phi(m/sigma),solve=(f,r)=>{let a=-12,b=8;for(let k=0;k<32;k++){const c=(a+b)/2;if(f(c)<r)a=c;else b=c}return (a+b)/2}
+  const grid=[];for(let m=-12;m<8;m+=.02)grid.push([ride(m),full(m),m])
+  const look=(r,k,by=0)=>{let a=0,b=grid.length-1;if(r<=grid[0][by])return grid[0][k];if(r>=grid[b][by])return grid[b][k];while(b-a>1){const c=(a+b)>>1;if(grid[c][by]<r)a=c;else b=c}const t=(r-grid[a][by])/(grid[b][by]-grid[a][by]||1);return grid[a][k]+t*(grid[b][k]-grid[a][k])}
+  // mix: [정원/평균 정원, 편수 비율]. 정원이 섞인 구간은 모든 편성에 같은 수요가 온다고 보고 함께 푼다
+  const at=(r,mix)=>mix?solve(m=>mix.reduce((s,[c,w])=>s+w*c*ride(m-Math.log(c)),0),r):look(r,2),fullAt=(m,mix)=>mix?mix.reduce((s,[c,w])=>s+w*full(m-Math.log(c)),0):full(m)
+  const out={sigma,look,at,fullAt,peakAt:m=>100*Math.exp(m+peakZ*sigma)};curves.set(key,out);return out
+ }
  const base=days.slice(0,-1).slice(-7),use=base.length?base:days,zero=()=>Array(17).fill(0)
  const avgS={};for(const d of use)for(const [i,v] of Object.entries(stations[d]||{})){const a=avgS[i]??=zero();v.forEach((x,k)=>a[k]+=x/use.length)}
  const info=[]
@@ -592,15 +613,15 @@ function crowdModel(G,T,days,stations,isStop){
   const a=zero();let n=0;for(const d of use)if(g.a[d]?.[3]>0){g.a[d].forEach((x,k)=>a[k]+=x);n++}
   if(!n||!g.r.length)continue
   a.forEach((x,k)=>a[k]=x/n)
-  const seqs=new Map(),fleet=new Map()
+  const seqs=new Map(),fleet=new Map(),caps=table[g.n]?.length?trainCaps(table[g.n],g.r,T):null
   for(const [,id,p] of g.r){
    const q=g.p[p].map(x=>x[0]).filter(isStop);if(q.length<2)continue
-   const key=q.join();let e=seqs.get(key);if(!e)seqs.set(key,e={q,n:0});e.n++
+   const key=q.join();let e=seqs.get(key);if(!e)seqs.set(key,e={q,n:0,c:new Map()});e.n++;if(caps){const v=caps.get(+T[id][2]||0);e.c.set(v,(e.c.get(v)||0)+1)}
    const c=T[id][0]+'|'+(T[id][2]??'');fleet.set(c,(fleet.get(c)||0)+1)
   }
   const P=[...seqs.values()];if(!P.length)continue
   const dep=new Map();for(const e of P)for(const i of e.q.slice(0,-1))dep.set(i,(dep.get(i)||0)+e.n)
-  info.push({g,P,a,dep,plan:[...dep.values()].reduce((s,v)=>s+v,0),st:[...new Set(P.flatMap(e=>e.q))],ring:g.codes.some(c=>/내선순환|외선순환/.test(c)),cls:[...fleet].sort((x,y)=>y[1]-x[1])[0][0]})
+  info.push({g,P,a,dep,caps,plan:[...dep.values()].reduce((s,v)=>s+v,0),st:[...new Set(P.flatMap(e=>e.q))],ring:g.codes.some(c=>/내선순환|외선순환/.test(c)),cls:[...fleet].sort((x,y)=>y[1]-x[1])[0][0]})
  }
  const serves={};for(const x of info)for(const i of x.st)serves[i]=(serves[i]||0)+1
  // 1) 환승역의 승하차를 노선별로 배분: 역 합계와 노선 합계를 함께 만족시키는 반복 비례 배분
@@ -640,45 +661,69 @@ function crowdModel(G,T,days,stations,isStop){
   }
   x.legs=legs/x.a[0]
   const seg=new Map(),trips=x.a[3]/x.plan
-  x.P.forEach((e,p)=>{for(let m=0;m<e.q.length-1;m++){const i=e.q[m],j=e.q[m+1],key=i<j?i+'-'+j:j+'-'+i;let s=seg.get(key);if(!s)seg.set(key,s={i,j,pax:0,n:0});s.pax+=load[p][m];s.n+=e.n*trips}})
-  x.seg=[...seg.values()].map(s=>{const hit=(filled[l].get(s.i)||0)+(filled[l].get(s.j)||0),all=(left[l].get(s.i)||0)+(left[l].get(s.j)||0);return {i:s.i,j:s.j,n:s.n,load:s.pax/s.n,hit,all,shared:serves[s.i]>1||serves[s.j]>1}})
+  x.P.forEach((e,p)=>{for(let m=0;m<e.q.length-1;m++){const i=e.q[m],j=e.q[m+1],key=i<j?i+'-'+j:j+'-'+i;let s=seg.get(key);if(!s)seg.set(key,s={i,j,pax:0,n:0,c:new Map()});for(const [v,k] of e.c)s.c.set(v,(s.c.get(v)||0)+k);s.pax+=load[p][m];s.n+=e.n*trips}})
+  x.seg=[...seg.values()].map(s=>{const hit=(filled[l].get(s.i)||0)+(filled[l].get(s.j)||0),all=(left[l].get(s.i)||0)+(left[l].get(s.j)||0);let space=0,runs=0;for(const [v,k] of s.c){space+=v*k;runs+=k}const cap=runs?space/runs:0;return {i:s.i,j:s.j,n:s.n,cap,mix:s.c.size>1?[...s.c].map(([v,k])=>[v/cap,k/runs]):null,load:s.pax/s.n,hit,all,shared:serves[s.i]>1||serves[s.j]>1}})
  })
- // 3) 예측 만차율이 실제 만차율과 같아지는 정원을 역산한다
- const predict=(x,C)=>{let f=0,n=0;for(const s of x.seg){f+=s.n*fullOf(Math.min(1,s.load/C));n+=s.n}return f/n}
+ // 3) 예측 만차율이 실제 만차율과 같아지도록, 정원을 아는 노선은 수요의 변동 폭을 맞추고 모르는 노선은 정원을 맞춘다
+ const predict=(x,C,sigma)=>{const v=curve(sigma);let f=0,n=0;for(const s of x.seg){const mix=C?null:s.mix;f+=s.n*v.fullAt(v.at(Math.min(1,s.load/(C||s.cap)),mix),mix);n+=s.n}return f/n}
+ // 폭을 더 넓혀도 구간별 만차율은 더 맞지 않고 혼잡도만 몇 배로 부풀어 1.25에서 멈춘다
+ const SPAN=[.3,1.25],own=x=>{let [a,b]=SPAN;for(let k=0;k<8;k++){const c=(a+b)/2;if(predict(x,x.same,c)<x.a[8]/x.a[3])a=c;else b=c}return (a+b)/2}
+ const groups=new Map(),cars=x=>+x.cls.split('|')[1]
+ for(const x of info){if(!groups.has(x.cls))groups.set(x.cls,[]);groups.get(x.cls).push(x)}
+ const commuter=x=>cars(x)>0&&cars(x)<=35,mid=a=>a.sort((p,q)=>p-q)[a.length>>1]
+ // 정원 표에 없는 노선: 같은 편성, 그다음 구매가가 같은 통근형 편성의 정원
+ const known=info.filter(x=>x.caps),capOf=x=>x.caps.get(cars(x)||0)
+ for(const x of info){
+  x.from=x.caps?2:0
+  if(!x.caps){
+   const like=known.filter(y=>y.cls===x.cls),peer=like.length?like:commuter(x)?known.filter(y=>cars(y)===cars(x)):[]
+   if(peer.length){const v=mid(peer.map(capOf));x.from=1;x.caps=new Map([[cars(x)||0,v]]);for(const s of x.seg)s.cap=v}
+  }
+  if(x.from){const v=new Set(x.seg.map(s=>s.cap));x.same=v.size===1&&!x.seg.some(s=>s.mix)?[...v][0]:0}
+ }
+ // 만차 기록이 적은 노선의 변동 폭은 전체 노선의 중간값에 가깝게 둔다
+ const real=info.filter(x=>x.from)
+ for(const x of real)x.fit=own(x)
+ const sure=real.filter(x=>x.from===2&&x.a[8]>=10),sigma=sure.length>=10?mid(sure.map(x=>x.fit)):CROWD.sigma
+ for(const x of real){const n=use.length*Math.max(x.a[8],predict(x,x.same,sigma)*x.a[3]),w=n/(n+10);x.sigma=Math.exp(w*Math.log(x.fit)+(1-w)*Math.log(sigma))}
  function solve(list){
-  const err=C=>{let d=0;for(const x of list){const w=Math.sqrt(x.a[3]);d+=w*(Math.sqrt(predict(x,C))-Math.sqrt(x.a[8]/x.a[3]))}return d}
+  const err=C=>{let d=0;for(const x of list){const w=Math.sqrt(x.a[3]);d+=w*(Math.sqrt(predict(x,C,sigma))-Math.sqrt(x.a[8]/x.a[3]))}return d}
   let a=Math.log(30),b=Math.log(40000);for(let k=0;k<28;k++){const m=(a+b)/2;if(err(Math.exp(m))>0)a=m;else b=m}
   return Math.exp((a+b)/2)
  }
- const groups=new Map(),cars=x=>+x.cls.split('|')[1]
- for(const x of info){if(!groups.has(x.cls))groups.set(x.cls,[]);groups.get(x.cls).push(x)}
- const commuter=x=>cars(x)>0&&cars(x)<=35
- const pool=[...groups.values()].filter(a=>commuter(a[0])&&a.reduce((s,x)=>s+x.a[8],0)>=30).map(a=>solve(a)/cars(a[0])).sort((a,b)=>a-b),unit=pool[pool.length>>1]
- const byLine=new Map()
- for(const list of groups.values()){
+ const byLine=new Map(),add=(x,cap,trust)=>byLine.set(x.g,{cap:Math.round(cap),main:Math.round(x.caps?capOf(x):cap),caps:x.caps,from:x.from,sigma:x.sigma||sigma,legs:x.legs,seg:x.seg,boarded:x.a[0]/x.a[3],ring:x.ring,fleet:x.cls.split('|')[0],trust,info:x})
+ for(const x of real){
+  let space=0,n=0;for(const s of x.seg){space+=s.cap*s.n;n+=s.n}
+  // 변동 폭을 맞춘 뒤에도 만차율이 어긋나면 구간 재차 인원의 추정이 덜 맞는 노선이다
+  const gap=Math.abs(Math.sqrt(predict(x,x.same,x.sigma))-Math.sqrt(x.a[8]/x.a[3]))
+  add(x,space/n,x.from===2&&gap<.05?2:1)
+ }
+ const rest=[...groups.values()].map(l=>l.filter(x=>!x.from)).filter(l=>l.length)
+ const pool=rest.filter(a=>commuter(a[0])&&a.reduce((s,x)=>s+x.a[8],0)>=30).map(a=>solve(a)/cars(a[0])).sort((a,b)=>a-b),unit=pool[pool.length>>1]
+ for(const list of rest){
   const hits=list.reduce((s,x)=>s+x.a[8],0),est=hits>0?solve(list):0,prior=commuter(list[0])&&unit?unit*cars(list[0]):0
   const w0=hits/(hits+20),group=est&&prior?Math.exp(w0*Math.log(est)+(1-w0)*Math.log(prior)):est&&hits>=5?est:prior||4000
   for(const x of list){
-   const own=x.a[8]>0?solve([x]):0,w=x.a[8]/(x.a[8]+10),cap=own?Math.exp(w*Math.log(own)+(1-w)*Math.log(group)):group
-   byLine.set(x.g,{cap:Math.round(cap),legs:x.legs,seg:x.seg,boarded:x.a[0]/x.a[3],ring:x.ring,fleet:x.cls.split('|')[0],trust:x.a[8]*use.length>=50?2:hits*use.length>=50||prior?1:0,info:x})
+   const own=x.a[8]>0?solve([x]):0,w=x.a[8]/(x.a[8]+10)
+   add(x,own?Math.exp(w*Math.log(own)+(1-w)*Math.log(group)):group,hits*use.length>=50||prior?1:0)
   }
  }
  // 4) 하루 결과. 재차 인원으로 본 혼잡도와 양 끝 역 만차율로 본 혼잡도를 함께 반영한다
  function daily(g,a,cap){
   const m=byLine.get(g);if(!m||!(a?.[3]>0))return null
-  const k=a[0]/a[3]/m.boarded,C=cap||m.cap,most=Math.max(...m.seg.map(s=>s.n))
+  const k=a[0]/a[3]/m.boarded,v=curve(m.sigma),most=Math.max(...m.seg.map(s=>s.n))
   let sum=0,n=0
   const seg=m.seg.map(s=>{
-   const riders=s.load*k,mean=Math.min(1,riders/C),rate=s.all>0?Math.min(.6,s.hit/s.all):0
-   let at=look(mean,2)
-   if(!cap&&s.hit>0){const w=(s.shared?.3:.5)*s.hit/(s.hit+5);at=(1-w)*Math.min(at,1.5)+w*(look(rate,2,1)+Math.log(k||1))}
+   const riders=s.load*k,C=cap||s.cap||m.cap,mix=cap?null:s.mix,mean=Math.min(1,riders/C),one=m.seg.length===1,hit=one?a[8]:s.hit,all=one?a[3]:s.all,rate=all>0?Math.min(.6,hit/all):0 // 역이 둘뿐인 노선은 노선 기록이 곧 구간 기록이다
+   let at=v.at(mean,mix)
+   if(!cap&&hit>0){const w=(s.shared&&!one?.3:.8)*hit/(hit+5);at=(1-w)*Math.min(at,1.5)+w*(v.look(rate,2,1)+Math.log(k||1))}
    sum+=mean*s.n;n+=s.n
-   return {i:s.i,j:s.j,n:s.n,riders,mean:100*mean,peak:Math.min(300,peakAt(at)),rate:100*rate}
+   return {i:s.i,j:s.j,n:s.n,riders,mean:100*mean,peak:v.peakAt(at),rate:100*rate}
   })
   const main=seg.filter(s=>s.n>=most*.1),top=main.reduce((x,s)=>s.peak>x.peak?s:x)
-  return {value:top.peak,top,mean:Math.max(100*sum/n,100*a[8]/a[3]),seg,cap:C,trust:m.trust,legs:m.legs,fleet:m.fleet,custom:!!cap}
+  return {value:top.peak,top,mean:Math.max(100*sum/n,100*a[8]/a[3]),seg,cap:cap||m.cap,caps:m.caps,from:m.from,sigma:m.sigma,trust:m.trust,legs:m.legs,fleet:m.fleet,custom:!!cap}
  }
- return {byLine,fullOf,predict,groups,unit,solve,daily}
+ return {byLine,predict,curve,sigma,daily}
 }
 
 let crowdCache=null
@@ -689,7 +734,7 @@ try{scenarios=new Map(JSON.parse(localStorage.getItem(configKey)||'[]'))}catch{c
 const customCap=line=>{const c=scenarios.get(line.n)?.cap;return Number.isInteger(c)&&c>0&&c<=100000?c:0}
 function observed(line){
  const setting=scenarios.get(line.n)
- if(setting&&Object.hasOwn(setting,'ref'))return Number.isFinite(setting.ref)&&setting.ref>=0&&setting.ref<=300?setting.ref:null
+ if(setting&&Object.hasOwn(setting,'ref'))return Number.isFinite(setting.ref)&&setting.ref>=0&&setting.ref<=1000?setting.ref:null
  return ['JR 큐슈 한일고속철도','JR 서일본 산요신칸센'].includes(line.n)?90:null
 }
 const loadMemo=new Map()
@@ -698,12 +743,12 @@ function demand(line,d){
  if(!loadMemo.has(key))loadMemo.set(key,crowd().daily(line,line.a[d],cap)||{value:null})
  return loadMemo.get(key)
 }
-const pct=v=>v==null?'—':v>=299.5?'300%+':Math.round(v)+'%'
+const pct=v=>v==null?'—':Math.round(v)+'%'
 const demandText=m=>pct(m.value)
 const rateFor=(line,d)=>useWait?routeWait(line,d).value:useEstimate?demand(line,d).value:fullRate(line.a[d])
 const rateLabel=(line,d)=>useWait?percent(routeWait(line,d).value):useEstimate?demandText(demand(line,d)):percent(fullRate(line.a[d]))
 const rateTitle=()=>useWait?'정차역 장기 대기 비율':useEstimate?'혼잡도':'만차 출발률'
-const demandColor=n=>n==null?'#c9d1da':n<50?'#b8e9e0':n<80?'#76d1ba':n<100?'#ffe098':n<150?'#ffaa75':n<200?'#ee6352':'#9c2740'
+const demandColor=n=>n==null?'#c9d1da':n<50?'#b8e9e0':n<80?'#76d1ba':n<100?'#ffe098':n<150?'#ffaa75':n<200?'#ee6352':n<300?'#b32d45':'#5f1230'
 const heatColor=v=>useEstimate?demandColor(v):colRate(v)
 const trustText=['낮음','보통','높음']
 const segName=x=>esc(S[x.i][0])+' ↔ '+esc(S[x.j][0])
@@ -712,8 +757,8 @@ function metricToggle(){
 }
 function switchMetric(b){useWait=b===2;useEstimate=b===true;if(page===1)render();else analysisView()}
 function heatLegend(){
- const breaks=useEstimate?[0,50,80,100,150,200]:[0,1,2,5,10,20]
- const labels=useEstimate?['50% 미만','50~80%','80~100%','100~150%','150~200%','200% 이상']:['0%','2% 미만','2~5%','5~10%','10~20%','20% 이상']
+ const breaks=useEstimate?[0,50,80,100,150,200,300]:[0,1,2,5,10,20]
+ const labels=useEstimate?['50% 미만','50~80%','80~100%','100~150%','150~200%','200~300%','300% 이상']:['0%','2% 미만','2~5%','5~10%','10~20%','20% 이상']
  return '<div class="scale"><b>'+rateTitle()+'</b>'+breaks.map((n,i)=>'<span><i style="background:'+heatColor(n)+'"></i>'+labels[i]+'</span>').join('')+'</div>'
 }
 function applyLoad(reset){
@@ -722,28 +767,29 @@ function applyLoad(reset){
   const text=$('#basecap').value,cap=text===''?0:Number(text)
   if(!Number.isInteger(cap)||cap<0||cap>100000){$('#loaderror').textContent='정원은 1~100,000명으로 입력하거나 비워 두세요.';return}
   const ref=$('#seenLoad').value===''?null:Number($('#seenLoad').value)
-  if(ref!==null&&(!Number.isFinite(ref)||ref<0||ref>300)){$('#loaderror').textContent='관찰값은 0~300% 또는 빈칸으로 입력하세요.';return}
+  if(ref!==null&&(!Number.isFinite(ref)||ref<0||ref>1000)){$('#loaderror').textContent='관찰값은 0~1,000% 또는 빈칸으로 입력하세요.';return}
   scenarios.set(g.n,{cap,ref})
  }
  try{localStorage.setItem(configKey,JSON.stringify([...scenarios]));canSave=true}catch{canSave=false}
  analysisView()
 }
+const loadTop=v=>Math.max(300,Math.ceil(v/100)*100)
 function profile(m){
  const at=i=>g.s.indexOf(i),seg=m.seg.map(x=>at(x.i)<=at(x.j)?x:{...x,i:x.j,j:x.i}).sort((a,b)=>at(a.i)-at(b.i)||at(a.j)-at(b.j))
- const W=1000,step=(W-50)/seg.length,H=150,y=v=>H-Math.min(v,300)/300*(H-12)
+ const W=1000,step=(W-50)/seg.length,H=150,top=loadTop(Math.max(...seg.map(x=>x.peak))),y=v=>H-v/top*(H-12)
  const bars=seg.map((x,k)=>'<rect x="'+(45+k*step)+'" y="'+y(x.peak)+'" width="'+Math.max(1,step-Math.min(3,step*.2))+'" height="'+(H-y(x.peak))+'" rx="2" fill="'+demandColor(x.peak)+'" onclick="station('+x.i+')"><title>'+segName(x)+' · 혼잡 시간대 '+pct(x.peak)+' · 하루 평균 '+pct(x.mean)+'</title></rect>').join('')
  const gap=Math.max(1,Math.ceil(78/step)),names=seg.map((x,k)=>k%gap?'':'<text x="'+(45+k*step)+'" y="'+(H+18)+'" style="font-size:11px">'+esc(S[x.i][0].slice(0,7))+'</text>').join('')
- return '<svg class="plot profile" viewBox="0 0 '+W+' '+(H+28)+'" role="img" aria-label="구간별 혼잡도">'+[100,200].map(v=>'<path d="M45 '+y(v)+'H'+(W-5)+'" stroke="'+(v===100?'#1d344b':'#cbd5e1')+'" stroke-dasharray="5 4"/><text x="38" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>').join('')+bars+names+'</svg>'
+ return '<svg class="plot profile" viewBox="0 0 '+W+' '+(H+28)+'" role="img" aria-label="구간별 혼잡도">'+[...new Set([100,...Array.from({length:5},(_,k)=>(k+1)*Math.max(100,Math.ceil(top/400)*100))])].filter(v=>v<top).map(v=>'<path d="M45 '+y(v)+'H'+(W-5)+'" stroke="'+(v===100?'#1d344b':'#cbd5e1')+'" stroke-dasharray="5 4"/><text x="38" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>').join('')+bars+names+'</svg>'
 }
 function relief(m,a){
  if(!(m.value>100))return '<p class="relief">혼잡 시간대에도 수요가 정원 안에 들어옵니다. 증편이 급한 노선은 아닙니다.'+(m.value<80?' <button onclick="panelIndex=6;analysisView()">감편 검토 보기</button>':'')+'</p>'
  const sets=new Set(g.r.map(r=>r[1])).size,need=m.value/100
- return '<p class="relief warn"><b>증편 참고</b> 가장 붐비는 구간을 100%로 낮추려면 혼잡 시간대 수송력이 지금의 '+(m.value>=299.5?'3배 이상':'약 '+need.toFixed(1)+'배')+' 필요합니다. 편성을 늘려 맞춘다면 현재 '+fmt(sets)+'편성에서 최대 '+fmt(Math.ceil(sets*(need-1)))+'편성을 더하는 규모입니다. 혼잡한 시간대와 구간에만 넣으면 더 적게 듭니다.</p>'
+ return '<p class="relief warn"><b>증편 참고</b> 가장 붐비는 구간을 100%로 낮추려면 혼잡 시간대 수송력이 지금의 '+'약 '+need.toFixed(1)+'배'+' 필요합니다. 편성을 늘려 맞춘다면 현재 '+fmt(sets)+'편성에서 최대 '+fmt(Math.ceil(sets*(need-1)))+'편성을 더하는 규모입니다. 혼잡한 시간대와 구간에만 넣으면 더 적게 듭니다.</p>'
 }
 function loadPanel(){
  const m=demand(g,day),a=g.a[day],ref=observed(g),cap=customCap(g)
  if(m.value==null)return '<p class="empty">선택일의 출발 기록이나 시간표가 없어 혼잡도를 계산할 수 없습니다.</p>'
- return '<div class="loadbox"><div><div class="cap">가장 붐비는 구간과 시간대</div><div class="bigload" style="color:'+loadInk(m.value)+'">'+demandText(m)+'</div><b>'+segName(m.top)+'</b><div class="loadtrack"><i style="width:'+Math.min(100,m.value/3)+'%;background:'+demandColor(m.value)+'"></i></div><div class="ticks"><span>0</span><b>정원 100%</b><span>300%</span></div></div><div><div class="loadfacts"><div><small>하루 평균 재차율</small><b>'+pct(m.mean)+'</b></div><div><small>만차 출발률</small><b>'+percent(fullRate(a))+'</b></div><div><small>평균 승차 구간</small><b>'+m.legs.toFixed(1)+'구간</b></div><div><small>유효 정원 '+(m.custom?'(직접 입력)':'(역산)')+'</small><b>'+fmt(m.cap)+'명</b></div><div><small>신뢰도</small><b>'+trustText[m.trust]+'</b></div>'+(ref!=null?'<div><small>게임 내 관찰 참고</small><b>약 '+ref+'%</b></div>':'')+'</div>'+relief(m,a)+'</div></div><div class="profilebox"><b>구간별 혼잡도</b> <small>혼잡 시간대 기준. 막대를 누르면 역 시간표가 열립니다.</small>'+profile(m)+'</div><details class="modelnote"><summary>계산 방법과 설정</summary><p>1. 역별 승차·하차 기록을 노선별로 나누고, 구간마다 몇 명이 타고 있는지 복원합니다.</p><p>2. 편성 구성(차종과 구매가)이 같은 노선을 묶어, 실제 만차 출발률이 나오려면 정원이 얼마여야 하는지 역산합니다. 승차 구간 추정의 오차까지 흡수한 값이라 게임에 표시되는 정원과 다를 수 있습니다.</p><p>3. 재차 인원과 양 끝 역의 만차 기록을 함께 써서, 수요 상위 10% 시점의 혼잡도를 구합니다. 100%를 넘는 값은 정원보다 타려는 사람이 많다는 뜻이며, 실제 초과 탑승은 아닙니다.</p><p>시간대별 승객 기록은 원본에 없어서, 하루 중 수요 변동 폭은 모든 노선에 같은 값을 적용했습니다. 신뢰도는 정원 역산에 쓸 만차 기록이 충분한지를 나타냅니다.</p><div class="row loadform"><label>편성 정원 <input id="basecap" type="number" min="1" max="100000" placeholder="'+m.cap+'" value="'+(cap||'')+'"> 명</label><label>관찰값 <input id="seenLoad" type="number" min="0" max="300" step="0.1" placeholder="선택" value="'+(ref??'')+'"> %</label><button onclick="applyLoad(false)">적용</button><button onclick="applyLoad(true)">기본값</button></div><p id="loaderror" role="status">'+(canSave?'설정은 이 브라우저에 노선별로 저장됩니다.':'설정은 현재 화면에서만 유지됩니다.')+'</p></details>'
+ return '<div class="loadbox"><div><div class="cap">가장 붐비는 구간과 시간대</div><div class="bigload" style="color:'+loadInk(m.value)+'">'+demandText(m)+'</div><b>'+segName(m.top)+'</b><div class="loadtrack"><i style="width:'+100*m.value/loadTop(m.value)+'%;background:'+demandColor(m.value)+'"></i></div><div class="ticks"><span>0</span><b>정원 100%</b><span>'+loadTop(m.value)+'%</span></div></div><div><div class="loadfacts"><div><small>하루 평균 재차율</small><b>'+pct(m.mean)+'</b></div><div><small>만차 출발률</small><b>'+percent(fullRate(a))+'</b></div><div><small>평균 승차 구간</small><b>'+m.legs.toFixed(1)+'구간</b></div><div><small>편성 정원 '+(m.custom?'(직접 입력)':['(역산)','(같은 편성 기준)','(실제)'][m.from])+'</small><b>'+(!m.custom&&m.caps?[...new Set(m.caps.values())].sort((a,b)=>b-a).map(fmt).join(', '):fmt(m.cap))+'명</b></div><div><small>신뢰도</small><b>'+trustText[m.trust]+'</b></div>'+(ref!=null?'<div><small>게임 내 관찰 참고</small><b>약 '+ref+'%</b></div>':'')+'</div>'+relief(m,a)+'</div></div><div class="profilebox"><b>구간별 혼잡도</b> <small>혼잡 시간대 기준. 막대를 누르면 역 시간표가 열립니다.</small>'+profile(m)+'</div><details class="modelnote"><summary>계산 방법과 설정</summary><p>1. 역별 승차·하차 기록을 노선별로 나누고, 구간마다 몇 명이 타고 있는지 복원합니다.</p><p>2. 게임에 표시되는 편성 정원과 비교해 구간마다 평균 재차율을 구합니다. 정원이 다른 편성이 섞인 노선은 편성별로 나누어 계산합니다. 정원을 아직 모르는 노선은 구매가가 같은 편성의 정원을 쓰고, 그런 편성도 없으면 만차 출발률에서 거꾸로 추정합니다.</p><p>3. 실제 만차 출발률이 나오도록 하루 중 수요가 몰리는 정도를 노선마다 맞추고, 양 끝 역의 만차 기록도 함께 써서 수요 상위 10% 시점의 혼잡도를 구합니다. 100%를 넘는 값은 정원보다 타려는 사람이 많다는 뜻이며, 실제 초과 탑승은 아닙니다.</p><p>만차로 못 탄 사람의 수는 원본에 없으므로, 200%를 넘는 값은 심한 정도를 비교하는 용도로 보세요. 신뢰도는 정원을 알고 계산한 만차율이 실제 기록과 잘 맞는지를 나타냅니다.</p><div class="row loadform"><label>편성 정원 <input id="basecap" type="number" min="1" max="100000" placeholder="'+m.cap+'" value="'+(cap||'')+'"> 명</label><label>관찰값 <input id="seenLoad" type="number" min="0" max="1000" step="0.1" placeholder="선택" value="'+(ref??'')+'"> %</label><button onclick="applyLoad(false)">적용</button><button onclick="applyLoad(true)">기본값</button></div><p id="loaderror" role="status">'+(canSave?'설정은 이 브라우저에 노선별로 저장됩니다.':'설정은 현재 화면에서만 유지됩니다.')+'</p></details>'
 }
 let trimGoal=80,trimMax=.3,trimSort=0
 const trimMemo=new Map()
@@ -1635,21 +1681,21 @@ async function readPack(base,progress,part=false){
  }
  await progress('운행 데이터를 내려받고 있습니다.')
  const dayKeys=Object.keys(list.days),past=list.showHistory.filter(k=>k!==list.timetable.slice(0,8))
- const [core,tracks,ledger,stations,old,now,rails,registry,routes]=await Promise.all([get(list.core),get(list.tracks),get(list.accounts),Promise.all(dayKeys.map(k=>get(list.days[k]))),Promise.all(past.map(k=>get(list.history[k]))),get(list.history[list.timetable.slice(0,8)]),list.rails?get(list.rails):null,list.lines?get(list.lines):null,list.routes?get(list.routes):null])
+ const [core,tracks,ledger,stations,old,now,rails,registry,routes,capacity]=await Promise.all([get(list.core),get(list.tracks),get(list.accounts),Promise.all(dayKeys.map(k=>get(list.days[k]))),Promise.all(past.map(k=>get(list.history[k]))),get(list.history[list.timetable.slice(0,8)]),list.rails?get(list.rails):null,list.lines?get(list.lines):null,list.routes?get(list.routes):null,list.capacity?get(list.capacity):null])
  await progress('운행 계획을 펼치고 있습니다.')
  const meta=x=>[...x.stations.map(([id,name,lonlat])=>({class:'Station',id,name,lonlat})),...x.lines.map(([id,name,stops,color])=>({class:'Line',id,name,color,stops:stops.map(station_id=>({station_id}))}))]
  const all={fleet:Object.fromEntries(core.trains.filter(x=>x[3]).map(x=>[x[0],x[3]]))}
  for(const [d,rows] of Object.entries(ledger))all[d]=Object.fromEntries(Object.entries(rows).map(([k,v])=>[k,[list.dayStamps[d],v]]))
  dayKeys.forEach((d,i)=>{for(const [k,v] of Object.entries(stations[i]))all[d][k]=[list.dayStamps[d],v]})
  const history={};past.forEach((k,i)=>history[k]=networkOf(parseTimetable(meta(old[i]),k,true),packedOps(old[i])))
- if(part)return {stamp:list.timetable,all,tracks,rails,registry,history:{...history,[list.timetable.slice(0,8)]:networkOf(parseTimetable(meta(now),list.timetable,true),packedOps(now))}}
+ if(part)return {stamp:list.timetable,all,capacity,tracks,rails,registry,history:{...history,[list.timetable.slice(0,8)]:networkOf(parseTimetable(meta(now),list.timetable,true),packedOps(now))}}
  const schedules=core.schedules.map(([tz_delta_s,trains,shifts])=>({class:'Schedule',tz_delta_s,trains,shifts:shifts.map(([id,r])=>{
   const runs=[]
   for(let i=0;i<r.length;i+=4){let t=r[i+3];const times=[t];for(const d of core.shapes[r[i+2]])times.push(t+=d);runs.push({line_id:core.lines[r[i]][0],enter_stop_idx:r[i+1],arrival_departure:times})}
   return {id,runs}
  })}))
  const o=parseTimetable([...meta(core),...core.trains.map(([id,name,code])=>({class:'Train',id,name,code})),...schedules],list.timetable)
- o.tracks=tracks;o.routes=routes;o.history=history;o.rails=rails
+ o.tracks=tracks;o.routes=routes;o.capacity=capacity;o.history=history;o.rails=rails
  o.history[list.timetable.slice(0,8)]=networkOf(o);keepPastLines(o,registry)
  return mergeLedger(o,all)
 }
@@ -1684,7 +1730,7 @@ async function readARN(files,ledger,progress,snapshots={}){
   await progress('회계 기록을 합치고 있습니다. '+(i+1)+' / '+byType.Accounting.length)
   parseLedger(await f.text(),stamp,ledger)
  }
- o.history={}
+ o.history={};o.capacity=saved?.capacity
  const past=byType.Timetable.slice(0,-1)
  for(const [file,stamp] of past){
   if(stamp.slice(0,8)===timetable[1].slice(0,8))continue

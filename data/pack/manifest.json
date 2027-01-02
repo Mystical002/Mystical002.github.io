@@ -90,6 +90,10 @@
   "file": "accounts.json.gz",
   "v": "b153f2d0f147"
  },
+ "capacity": {
+  "file": "capacity.json.gz",
+  "v": "ecb658b91247"
+ },
  "routes": {
   "file": "routes.json.gz",
   "v": "388b5383b27d"
